@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.67
+reach = 1.82
+half_angle = 54.0
+
+[resource]
+resource_name = "Reflux Snap"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"tallow_reflux"
+display_name = "Reflux Snap"
+icon_key = "cut"
+description = "Curls its eyestalks, opens its mantle, and snaps forward in a short arc. It spits backward off the floor as it recovers, pulling its body out of close range even if the bite misses."
+action_key = "tallow_reflux"
+damage_type = "physical"
+cooldown = 3.0
+windup = 0.62
+recovery = 1.07
+damage_multiplier = 1.12
+stun_buildup = 18.0
+execution_profile = {
+"recoil_speed": 4.0
+}

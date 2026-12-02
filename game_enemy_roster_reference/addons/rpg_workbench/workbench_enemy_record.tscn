@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_enemy_record.gd" id="1_record"]
+
+[node name="EnemyAbilities" type="VBoxContainer"]
+theme_override_constants/separation = 12
+script = ExtResource("1_record")
+
+[node name="AbilityHeading" type="Label" parent="."]
+unique_name_in_owner = true
+theme_type_variation = &"WorkbenchHeading"
+text = "Abilities"
+mouse_filter = 1
+tooltip_text = "Ability presets assigned in the enemy scene's authored combat loadout."
+
+[node name="AbilityColumns" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+
+[node name="Ability" type="Label" parent="AbilityColumns"]
+size_flags_horizontal = 3
+theme_type_variation = &"WorkbenchSectionLabel"
+text = "Ability"
+mouse_filter = 1
+tooltip_text = "The preset name and its stable gameplay ID."
+
+[node name="Role" type="Label" parent="AbilityColumns"]
+custom_minimum_size = Vector2(116, 0)
+theme_type_variation = &"WorkbenchSectionLabel"
+text = "Role"
+mouse_filter = 1
+tooltip_text = "The action or hit shape used during combat."
+
+[node name="Source" type="Label" parent="AbilityColumns"]
+custom_minimum_size = Vector2(80, 0)
+theme_type_variation = &"WorkbenchSectionLabel"
+text = "Source"
+mouse_filter = 1
+tooltip_text = "Where the ability settings are stored. Hover a source for its full resource path."
+
+[node name="ActionColumn" type="Control" parent="AbilityColumns"]
+custom_minimum_size = Vector2(62, 0)
+mouse_filter = 2
+
+[node name="Rule" type="HSeparator" parent="."]
+
+[node name="AbilityRows" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 9
+
+[node name="EmptyLoadout" type="Label" parent="."]
+unique_name_in_owner = true
+theme_type_variation = &"WorkbenchMuted"
+text = "This enemy has no authored ability presets."
+autowrap_mode = 3

@@ -1,8 +1,10 @@
 extends SceneTree
 ## Plays the real Q card, then proves pursuit, melee contact and lifecycle in the arena.
 
-const Game := preload("res://main.tscn")
-const Catalog := preload("res://data/card_catalog.gd")
+const Game := preload("res://scenes/game/main.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const Catalog := preload("res://script/catalogs/card_catalog.gd")
+const Floaters := preload("res://shared/combat/effects/combat_floaters.gd")
 const CARD_ID := "oathbound_three"
 
 var _game: Node3D
@@ -11,6 +13,7 @@ var _events: Array[Dictionary] = []
 var _checks := 0
 var _failures := 0
 var _enemy_deaths := 0
+var _saw_orange_damage := false
 var _captures := ""
 
 
@@ -27,9 +30,10 @@ func _run() -> void:
 	root.add_child(_game)
 	current_scene = _game
 	_game._start_training_from_title()
+	_game._reset_training_combat()
 	await _ticks(6)
 	_player = _game.player
-	_player.combat_event.connect(_events.append)
+	_player.combat_event.connect(_record_event)
 	_player.place_at(Vector3(0.0, 0.06, 4.4), 0.0, -0.15)
 	if not await _equip_from_training_cards():
 		_finish()
@@ -48,7 +52,8 @@ func _run() -> void:
 			"The card raises exactly three allies and consumes one hand slot"):
 		_finish()
 		return
-	_check(get_nodes_in_group("enemies").is_empty() and not _game._remaining_cards().has(CARD_ID)
+	_check(get_nodes_in_group("companions").size() == 3 and get_nodes_in_group("enemies").is_empty()
+		and not _game._remaining_cards().has(CARD_ID)
 		and is_equal_approx(_player.mana, mana), "Allies are outside the hostile roster, and the card costs no Mana")
 	var actors := get_nodes_in_group("friendly_skeletons")
 	for actor in actors:
@@ -64,14 +69,19 @@ func _run() -> void:
 	_player.place_at(Vector3(0.0, 0.06, 6.35), 0.0, -0.15)
 	await _ticks(12)
 	await _capture("oathbound_formation")
-	var enemy := _place_thrall(Vector3(0.0, 0.06, -1.35))
+	var enemy := _place_target(Vector3(0.0, 0.06, -1.35))
 	enemy.died.connect(func(_enemy: CharacterBody3D) -> void: _enemy_deaths += 1)
 	var original_life: float = enemy.health
 	await _ticks(120)
 	await _capture("oathbound_engagement")
 	await _ticks(105)
-	_check(enemy.health < original_life and _has_skeleton_hit("Grave Thrall"),
+	_check(enemy.health < original_life and _has_skeleton_hit(enemy.display_name),
 		"The companions pursue a real hostile and resolve Physical damage without player attack input")
+	_check(_saw_orange_damage, "Companion hits show an orange damage number in the player view")
+	_game.combat_log.present(_events)
+	_check(_game.combat_log.get_node("%Filter_ally").visible,
+		"The Combat Log exposes the Allies source filter when a companion casts or hits")
+	_game.combat_log.close()
 	_check(_timeline_ordered(), "The allied melee log records windup, completion and damage in order")
 	await _ticks(108)
 	_check(enemy.health <= 0.0 and _enemy_deaths == 1,
@@ -94,7 +104,7 @@ func _test_pillar_route() -> void:
 	_game._reset_training_combat()
 	await _ticks(3)
 	_player.place_at(Vector3(-7.25, 0.06, -3.50), PI)
-	var enemy := _place_thrall(Vector3(-7.25, 0.06, 3.40))
+	var enemy := _place_target(Vector3(-7.25, 0.06, 3.40))
 	var life: float = enemy.health
 	await _tap_key(KEY_Q)
 	if not _check(_game._card_hand_open and not _game.card_screen._hand.is_empty(), "A reset training session refreshes the card"):
@@ -114,8 +124,8 @@ func _test_pillar_route() -> void:
 		"An ally routes around the real arena pillar before landing a clear melee hit")
 
 
-func _place_thrall(point: Vector3) -> CharacterBody3D:
-	var enemy: CharacterBody3D = _game.EnemyCatalog.instantiate(0)
+func _place_target(point: Vector3) -> CharacterBody3D:
+	var enemy: CharacterBody3D = CombatActor.new_actor()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1024
 	enemy.setup(_player, 1, "normal", rng, _game.training_ground.navigation_route, _game.BestiaryData.combat_ability)
@@ -129,8 +139,15 @@ func _place_thrall(point: Vector3) -> CharacterBody3D:
 func _has_skeleton_hit(target: String) -> bool:
 	return _events.any(func(entry: Dictionary) -> bool:
 		return (entry.kind == &"damage" and entry.ability_id == &"oathbound_slash"
-			and entry.target == target and entry.side == &"player" and entry.actor == "Oathbound Skeleton")
+			and entry.target == target and entry.side == &"ally" and entry.actor == "Oathbound Skeleton")
 	)
+
+
+func _record_event(entry: Dictionary) -> void:
+	_events.append(entry)
+	if entry.side == &"ally" and entry.kind == &"damage":
+		_saw_orange_damage = _saw_orange_damage or get_nodes_in_group(Floaters.FLOAT_GROUP).any(
+			func(label: Label3D) -> bool: return label.modulate.is_equal_approx(Floaters.ALLY_TINT))
 
 
 func _timeline_ordered() -> bool:

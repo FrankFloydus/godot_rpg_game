@@ -1,0 +1,33 @@
+# Portable workspace setup
+
+## First launch on another Windows computer
+
+1. Install Git with Git LFS and **Godot 4.7 for Windows x86-64, standard single precision**. Use the console executable in a terminal. If it is outside `PATH`, bind its actual path to a session variable such as `$GodotConsole` and invoke it with `& $GodotConsole`.
+2. Clone the published workspace revision into any directory and open that checkout. Run `git lfs install --local`, `git lfs pull`, and `git lfs fsck` there. Confirm that Git shows the expected branch and that `game/`, `docs/`, `source_assets/`, and `codex/` are present.
+3. Import [game/project.godot](../../game/project.godot) in the editor or run the commands below from the workspace. Keep the two Godot projects' user data separate. [Verification guide](engineering-and-verification.md) · [Archived project](../../game_enemy_roster_reference/project.godot)
+
+```powershell
+godot --headless --path game --import
+godot --headless --path game --quit-after 20 -- --test-no-mouse-capture
+godot --headless --path game --fixed-fps 60 --script res://tests/training_ground.gd
+```
+
+If the first Windows scan fails to register the native extension classes, open the editor once or run `godot --headless --editor --path game --quit-after 180`, then repeat import and startup. Inspect warnings and errors in the output as well as the process exit code. The bundled x64 DLLs are the normal runtime setup. Upstream C++ rebuild tooling is a separate install. [Native addon diagnostics](../../game/addons/godot-ai-system/docs/diagnostics-and-verification.md)
+
+## Open the clone in Codex
+
+Open the Git root in a current Codex client and review and trust the checkout. The repository provides skill discovery entries and a local plugin configured for the trusted project. [Codex setup and plugin fallback](../../codex/README.md)
+
+Follow [Blender and Tripo setup](../../dependencies/blender/README.md) for a new authoring workstation. The current project name selects `%APPDATA%/Godot/app_userdata/Godot_RPG_Game` on Windows. The roster reference uses the separate `%APPDATA%/Godot_RPG_Game_Enemy_Roster_Reference` folder. Transfer any needed checkpoints and preferences separately from Git.
+
+## Repository assets
+
+- The [root `.gitattributes`](../../.gitattributes) normalizes text to LF and routes large models, Godot binary resources, images, fonts, media, native binaries, and DCC files through LFS. `.spp` and `.spsm` cover Painter, `.sbs` and `.sbsar` cover Designer, and `.psd` and `.psb` cover Photoshop. Readable Godot `.tscn`, `.tres`, scripts, and metadata keep normal diffs. [Godot version control](https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html) · [Git LFS tracking](https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-track.adoc)
+- The [root `.gitignore`](../../.gitignore) covers both Godot caches, imported translation binaries, local credentials, hot-reload copies, recovery files, local saves, and build output directories. Version the runtime `.uid` and `.import` sidecars, intentional export presets, and shipped addon libraries. Keep the author's `.blend1` files local.
+- LFS rules apply when files enter the index. The earlier committed history retains its original objects. Review a release commit in a fresh clone after pushing its LFS objects. The [project audit](project-audit.md) records the current publication boundary.
+
+## Optional authoring and research
+
+Open the relevant files from [source_assets](../../source_assets/README.md) with a Blender release that can read them. Magus authoring uses Auto-Rig Pro tools for changes to its rig. The exported Godot scene and material are published independently. Painter, Designer, Photoshop, and UVPackmaster are authoring tools when the requested asset uses them. [Rigging guide](../art/humanoid-rigging.md) · [UV and texture authoring](../art/uv-and-texture-authoring.md)
+
+The research notes describe local game installations, scratch outputs, external viewers, and Ghidra sessions. Treat those paths as evidence for the original investigation. Use the corresponding project guide for current behavior and verification. [Reference systems](../research/reference-game-systems.md) · [Weapon motion workflow](../combat/weapon-motion-reference.md)

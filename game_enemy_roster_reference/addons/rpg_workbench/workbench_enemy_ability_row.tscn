@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[node name="EnemyAbilityRow" type="HBoxContainer"]
+theme_override_constants/separation = 14
+
+[node name="RecordLabel" type="VBoxContainer" parent="."]
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="AbilityName" type="Label" parent="RecordLabel"]
+unique_name_in_owner = true
+mouse_filter = 1
+text_overrun_behavior = 3
+
+[node name="AbilityID" type="Label" parent="RecordLabel"]
+unique_name_in_owner = true
+mouse_filter = 1
+theme_type_variation = &"WorkbenchMuted"
+text_overrun_behavior = 3
+
+[node name="AbilityRole" type="Label" parent="."]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(116, 0)
+text_overrun_behavior = 3
+
+[node name="AbilitySource" type="Label" parent="."]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(80, 0)
+theme_type_variation = &"WorkbenchMuted"
+text_overrun_behavior = 3
+
+[node name="Actions" type="HBoxContainer" parent="."]
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="OpenBinding" type="Button" parent="Actions"]
+unique_name_in_owner = true
+visible = false
+size_flags_vertical = 4
+text = "Binding"
+
+[node name="EditAbility" type="Button" parent="Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 0)
+size_flags_vertical = 4
+text = "Edit"

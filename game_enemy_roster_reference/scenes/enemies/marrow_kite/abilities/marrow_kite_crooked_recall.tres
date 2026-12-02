@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.72
+reach = 1.77
+half_angle = 28.0
+
+[resource]
+resource_name = "Carcass Pin"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"marrow_kite_crooked_recall"
+display_name = "Carcass Pin"
+icon_key = "cut"
+description = "Plants a talon, draws its neck back, then strikes through with its hooked beak. Step aside from the narrow thrust or meet it with a guard."
+action_key = "marrow_kite_crooked_recall"
+damage_type = "physical"
+cooldown = 2.45
+windup = 0.65
+recovery = 0.82
+damage_multiplier = 1.22
+stun_buildup = 12.0

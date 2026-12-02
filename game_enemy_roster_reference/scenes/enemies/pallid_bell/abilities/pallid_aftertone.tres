@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Script" path="res://data/combat/effect_definition.gd" id="Effect"]
+[ext_resource type="Resource" path="res://shared/combat/effects/chilled.tres" id="Chill"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+[ext_resource type="Resource" path="res://shared/combat/effects/shell_shard_ability_projectile.tres" id="ProjectilePreset"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 2
+projectile = ExtResource("ProjectilePreset")
+start_range = 6.40
+reach = 8.0
+projectile_speed = 10.1
+
+[resource]
+resource_name = "Rime Crossfire"
+script = ExtResource("Ability")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"pallid_aftertone"
+display_name = "Rime Crossfire"
+icon_key = "bolt"
+description = "Cocks its crown and spits two rime shards from opposite edges of its mouth. They converge on its locked aim. Strafe as the mouth opens."
+action_key = "pallid_aftertone"
+damage_type = "cold"
+cooldown = 3.4
+windup = 0.80
+recovery = 0.82
+damage_multiplier = 1.16
+stun_buildup = 6.0
+execution_profile = {
+"cheek_spacing": 0.26,
+"projectile_style": "shell_shard"
+}
+on_hit_effects = Array[ExtResource("Effect")]([ExtResource("Chill")])
+

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Resource" path="res://shared/combat/effects/bleed.tres" id="2"]
+[ext_resource type="Script" path="res://data/combat/effect_definition.gd" id="3"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+[ext_resource type="Resource" path="res://shared/combat/effects/silk_needle_ability_projectile.tres" id="ProjectilePreset"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 2
+projectile = ExtResource("ProjectilePreset")
+start_range = 7.0
+reach = 8.10
+projectile_speed = 11.6
+
+[resource]
+resource_name = "Suture Barb"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"spindle_tendon_line"
+display_name = "Suture Barb"
+icon_key = "bolt"
+description = "Pulls its spinneret back like a spring and fires a bone spine. Sidestep the shot. A landed hit can cause Bleeding."
+action_key = "spindle_tendon_line"
+damage_type = "physical"
+windup = 0.78
+recovery = 0.80
+cooldown = 3.1
+damage_multiplier = 1.10
+on_hit_effects = Array[ExtResource("3")]([ExtResource("2")])
+execution_profile = {
+"projectile_style": "silk_needle"
+}

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://pclapee8c4j6"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Resource" path="res://shared/combat/effects/restore_life.tres" id="effect1"]
+[ext_resource type="Resource" path="res://shared/combat/effects/fire_damage.tres" id="effect2"]
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 0.55
+
+[sub_resource type="Resource" id="EffectItem2"]
+script = ExtResource("2_application")
+effect = ExtResource("effect2")
+magnitude = 5.0
+area = 6.0
+weapon_damage_multiplier = 2.5
+
+[resource]
+resource_name = "The Last Hearth"
+script = ExtResource("1_card")
+id = &"last_hearth"
+display_name = "The Last Hearth"
+description = "Restore 55% maximum Life. Deal 250% average weapon damage + 5 as Fire within 6 m."
+art_index = 8
+rarity = "legendary"
+minimum_depth = 7
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1"), SubResource("EffectItem2")])

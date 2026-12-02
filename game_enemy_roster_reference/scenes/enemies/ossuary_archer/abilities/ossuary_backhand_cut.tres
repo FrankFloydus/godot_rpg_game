@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.82
+reach = 1.97
+attack_cost = 0.76
+strike_seconds = 0.84
+half_angle = 58.0
+
+[resource]
+resource_name = "Ossuary Backhand Cut"
+script = ExtResource("1_definition")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"ossuary_backhand_cut"
+display_name = "Backhand Cut"
+icon_key = "sweep"
+description = "Sets the blade low, then cuts back across a wider arc. Step out of reach before the return stroke."
+action_key = "ossuary_backhand_cut"
+damage_type = "physical"
+windup = 0.67
+recovery = 0.83
+cooldown = 2.10
+damage_multiplier = 0.91
+stun_buildup = 10.0

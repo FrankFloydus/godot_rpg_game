@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dfrmppi2sn3ap"]
+
+[ext_resource type="PackedScene" uid="uid://dnemfo5lv2ljm" path="res://scenes/enemies/boneworn/magus/models/boneworn_magus_staff.glb" id="1_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_shaft"]
+radius = 0.028
+height = 0.745
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ornament"]
+radius = 0.109
+height = 0.315
+
+[node name="NecroStaff" unique_id=1672540768 instance=ExtResource("1_model")]
+
+[node name="ShaftContact" type="Marker3D" parent="."]
+position = Vector3(-0.004, -0.095, 0)
+gizmo_extents = 0.028
+metadata/ragdoll_attachment_shape = SubResource("CapsuleShape3D_shaft")
+
+[node name="OrnamentContact" type="Marker3D" parent="."]
+position = Vector3(0.021, 0.417, -0.012)
+gizmo_extents = 0.04
+metadata/ragdoll_attachment_shape = SubResource("CapsuleShape3D_ornament")

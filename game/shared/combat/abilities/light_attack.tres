@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3 uid="uid://blm80xx0lmcv1"]
+
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Script" uid="uid://bhtfhm1ksm0i8" path="res://data/combat/ability_impact_action.gd" id="1_v2x2j"]
+[ext_resource type="Script" uid="uid://vwpgt8m4nfgc" path="res://data/combat/effect_definition.gd" id="2_ljb4o"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="3_13eqx"]
+[ext_resource type="Script" uid="uid://ljsngc4f7ls3" path="res://data/combat/ability_cue.gd" id="6_e8wt0"]
+[ext_resource type="Resource" path="res://shared/combat/effects/physical_damage.tres" id="DamageEffect"]
+[ext_resource type="Script" uid="uid://dpmrsp8p3ayhu" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/light_attack.tres" id="icon_art"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 9
+
+[sub_resource type="Resource" id="PrimaryDamage"]
+script = ExtResource("3_13eqx")
+effect = ExtResource("DamageEffect")
+magnitude = 0.0
+weapon_damage_multiplier = 1.0
+
+[resource]
+resource_name = "Light Attack"
+script = ExtResource("1_definition")
+id = &"light_attack"
+display_name = "Light Attack"
+icon = ExtResource("icon_art")
+icon_key = "cut"
+description = "A quick strike with your equipped melee weapon."
+effect_applications = Array[ExtResource("3_13eqx")]([SubResource("PrimaryDamage")])
+delivery = SubResource("DeliveryRecord")
+uses_effect_items = true

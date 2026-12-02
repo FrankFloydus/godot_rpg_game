@@ -1,0 +1,102 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_effect_items.gd" id="1_items"]
+
+[node name="EffectItems" type="VBoxContainer"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 9
+script = ExtResource("1_items")
+
+[node name="Toolbar" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Toolbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Effect items"
+tooltip_text = "The effects applied by this record, in the order shown. Each row owns its parameters and can share a Magic Effect."
+
+[node name="AddEffect" type="Button" parent="Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add effect"
+tooltip_text = "Choose a shared Magic Effect and append a new local application."
+
+[node name="Items" type="Tree" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 145)
+layout_mode = 2
+columns = 5
+column_titles_visible = true
+hide_root = true
+tooltip_text = "Select an application to edit its local parameters."
+
+[node name="Empty" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text = "No effects"
+
+[node name="Detail" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Actions" type="HBoxContainer" parent="Detail"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ChooseEffect" type="Button" parent="Detail/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Change effect"
+tooltip_text = "Choose which shared Magic Effect this application uses."
+
+[node name="OpenEffect" type="Button" parent="Detail/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Edit shared effect"
+tooltip_text = "Open the separate Magic Effect record. Changes there affect every application that references it."
+
+[node name="Order" type="HBoxContainer" parent="Detail/Actions"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 4
+
+[node name="MoveUp" type="Button" parent="Detail/Actions/Order"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "↑"
+tooltip_text = "Apply this effect earlier in the list."
+accessibility_name = "Move effect up"
+
+[node name="MoveDown" type="Button" parent="Detail/Actions/Order"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "↓"
+tooltip_text = "Apply this effect later in the list."
+accessibility_name = "Move effect down"
+
+[node name="RemoveEffect" type="Button" parent="Detail/Actions/Order"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Remove"
+tooltip_text = "Remove this application from the draft. The shared Magic Effect record stays available."
+
+[node name="Ownership" type="Label" parent="Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+autowrap_mode = 2
+
+[node name="Problem" type="Label" parent="Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+autowrap_mode = 2
+
+[node name="Properties" type="VBoxContainer" parent="Detail"]
+unique_name_in_owner = true
+layout_mode = 2

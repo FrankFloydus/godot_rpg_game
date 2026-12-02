@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://b0fwkr7tfnxjf"]
+
+[ext_resource type="Script" uid="uid://be8g3wlafqete" path="res://scenes/player/effects/camera/camera_feedback.gd" id="1_feedback"]
+[ext_resource type="Material" path="res://scenes/player/effects/camera/camera_scene_material.tres" id="2_scene"]
+[ext_resource type="PackedScene" path="res://scenes/player/effects/camera/lens_blood.tscn" id="3_lens"]
+[ext_resource type="PackedScene" path="res://scenes/player/effects/camera/damage_vignette.tscn" id="4_vignette"]
+[ext_resource type="PackedScene" path="res://scenes/player/effects/camera/damage_indicator.tscn" id="5_indicator"]
+[ext_resource type="Shader" uid="uid://gcfwp4wfi232" path="res://scenes/player/effects/camera/damage_indicator.gdshader" id="6_31fox"]
+[ext_resource type="Shader" uid="uid://cnop5wbkwwpcj" path="res://scenes/player/effects/camera/scene_contours.gdshader" id="7_contours"]
+
+[sub_resource type="ShaderMaterial" id="SceneContoursMaterial"]
+resource_local_to_scene = true
+render_priority = -127
+shader = ExtResource("7_contours")
+shader_parameter/outline_width = 1.25
+shader_parameter/outline_threshold = 0.075
+shader_parameter/outline_strength = 0.86
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_fade_start = 14.0
+shader_parameter/outline_fade_end = 30.0
+
+[sub_resource type="QuadMesh" id="SceneContoursQuad"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cxdkk"]
+resource_local_to_scene = true
+shader = ExtResource("6_31fox")
+shader_parameter/crest_opacity = 0.79
+shader_parameter/edge_softness = 4.5
+shader_parameter/feather_opacity = 0.35
+shader_parameter/feather_length = 46.0
+
+[node name="CameraFeedback" type="CanvasLayer" unique_id=541452917]
+layer = 0
+script = ExtResource("1_feedback")
+
+[node name="SceneContours" type="MeshInstance3D" parent="." unique_id=994883924]
+visible = false
+material_override = SubResource("SceneContoursMaterial")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("SceneContoursQuad")
+
+[node name="SceneEffects" type="Control" parent="." unique_id=155262011]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Capture" type="BackBufferCopy" parent="SceneEffects" unique_id=1923100400]
+copy_mode = 2
+
+[node name="Filter" type="ColorRect" parent="SceneEffects" unique_id=1328334917]
+material = ExtResource("2_scene")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LensBlood" parent="." unique_id=1983971890 instance=ExtResource("3_lens")]
+
+[node name="DamageVignette" parent="." unique_id=2036628575 instance=ExtResource("4_vignette")]
+peak_opacity = 1.0
+fade_time = 1.0
+low_health_pulse_enabled = true
+low_health_pulse_color = Color(0.25230777, 0, 0.0077416147, 1)
+low_health_pulse_speed = 0.9
+
+[node name="DamageIndicator" parent="." unique_id=271153094 instance=ExtResource("5_indicator")]
+z_index = 1
+material = SubResource("ShaderMaterial_cxdkk")
+preview_marker_count = 1
+marker_distance = 224.0
+fade_time = 1.05

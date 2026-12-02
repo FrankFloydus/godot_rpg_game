@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MeleeAbilityDefinition" format=3 uid="uid://d3ugn20ketuy1"]
+
+[ext_resource type="Script" uid="uid://bwmpxesbxhokm" path="res://data/combat/melee_ability_definition.gd" id="1_action"]
+[ext_resource type="Script" uid="uid://bhtfhm1ksm0i8" path="res://data/combat/ability_impact_action.gd" id="1_w5yl4"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="3_goiao"]
+[ext_resource type="Script" uid="uid://vwpgt8m4nfgc" path="res://data/combat/effect_definition.gd" id="4_5c408"]
+[ext_resource type="Script" uid="uid://ljsngc4f7ls3" path="res://data/combat/ability_cue.gd" id="5_o1oh8"]
+[ext_resource type="Resource" path="res://shared/combat/effects/physical_damage.tres" id="DamageEffect"]
+[ext_resource type="Script" uid="uid://dpmrsp8p3ayhu" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 11
+
+[sub_resource type="Resource" id="PrimaryDamage"]
+script = ExtResource("3_goiao")
+effect = ExtResource("DamageEffect")
+magnitude = 1.0
+caster_damage_multiplier = 0.43
+
+[resource]
+resource_name = "Oathbound Slash"
+script = ExtResource("1_action")
+reach = 1.72
+start_range = 1.49
+id = &"oathbound_slash"
+display_name = "Oathbound Slash"
+description = "An allied skeleton's short sword deals Physical damage to a hostile it can reach."
+effect_applications = Array[ExtResource("3_goiao")]([SubResource("PrimaryDamage")])
+cooldown = 1.33
+delivery = SubResource("DeliveryRecord")
+windup = 0.42
+recovery = 0.48
+uses_effect_items = true

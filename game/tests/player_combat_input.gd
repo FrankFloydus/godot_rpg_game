@@ -1,11 +1,14 @@
 extends SceneTree
-## Exercises the held mouse controls and guard timing in the real Training Ground.
+## Exercises Classic and mouse-directed combat inputs in the real Training Ground.
 
-const Game = preload("res://main.tscn")
-const Items = preload("res://systems/items.gd")
-const StatusCatalog = preload("res://combat/effects/status_catalog.gd")
-const WeaponView = preload("res://player/weapon_view.gd")
-const CARRION_BRUTE := 12
+const Game = preload("res://scenes/game/main.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const Items = preload("res://script/items/items.gd")
+const AttackAnimation = preload("res://script/combat/attack_animation.gd")
+const StatusCatalog = preload("res://script/catalogs/status_catalog.gd")
+const WeaponView = preload("res://scenes/player/weapon_view.gd")
+const Pointer := preload("res://script/services/game_pointer.gd")
+const COMBAT_FIXTURE_POINT := Vector3(0.0, 0.08, -3.0)
 
 var _game: Node3D
 var _player: CharacterBody3D
@@ -23,22 +26,21 @@ func _run() -> void:
 	_game.save_enabled = false
 	root.add_child(_game)
 	_game.title_screen.training_requested.emit()
+	_game._reset_training_combat()
 	await _ticks(3)
 	_player = _game.player
+	_check(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and Pointer.gameplay_aim_enabled(),
+		"Scripted play leaves the desktop pointer free and accepts synthetic first-person aim")
 	if _check(is_instance_valid(_game.training_ground), "A fresh game enters the real Training Ground"):
-		_game.training_roster.present()
-		_game._spawn_training_enemy(0)
-		for actor in _game._training_actors.get_children():
-			if actor is CharacterBody3D:
-				_target = actor
-				_target.set_physics_process(false)
-				break
+		_target = CombatActor.mount(_game._training_actors, _player, COMBAT_FIXTURE_POINT)
 		if _check(is_instance_valid(_target), "The Training Ground spawns a stationary combat target"):
+			_player.update_equipment({"main_hand": Items.starter_weapon()})
 			_player.stats.merge({"damage_min": 4.0, "damage_max": 4.0, "crit_chance": 0.0,
 				"dodge_chance": 0.0, "mana_regen": 0.0}, true)
 			await _check_attacks()
 			await _check_charged_chain()
 			await _check_maul_combo()
+			await _check_mouse_directed_charge()
 			await _check_directional_chain("axe_1h", 0.53)
 			await _check_directional_chain("axe_2h", 0.40)
 			await _check_directional_chain("sword_2h", 0.40)
@@ -49,12 +51,15 @@ func _run() -> void:
 			await _check_world_warnings()
 	_game.free()
 	await _ticks(2)
-	print("Hearth Below combat input: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game combat input: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
 func _check_attacks() -> void:
 	await _reset()
+	var tick_rate := float(Engine.physics_ticks_per_second)
+	var opener := AttackAnimation.read(_player._weapon.attack_animation(false, 1))
+	var followup := AttackAnimation.read(_player._weapon.attack_animation(false, 2))
 	var cues: Array[StringName] = []
 	var record_swing := func(_message: String, event: String) -> void:
 		if event == "swing":
@@ -65,30 +70,28 @@ func _check_attacks() -> void:
 	await _ticks(3)
 	_check(cues.is_empty() and _damage_hits() == 0,
 		"Melee windup stays silent until its authored contact window")
-	await _ticks(14)
+	await _wait_for_damage_hits(1, ceili(opener.trace_end * tick_rate) + 2)
 	_check(_damage_hits() == 1 and is_equal_approx(_target.health, 296.0),
 		"A real click that starts and ends in one tick lands a single Light Attack")
 	_check(cues.size() == 1, "The active melee clip plays one swing cue")
-	_check(not _player._can_buffer_attack(), "The early recovery frames precede the editable buffer marker")
+	var link := maxf(opener.trace_end, opener.input_buffer)
+	var at: float = _player._current_clip_time()
+	_check(at < link and _player._can_buffer_attack(), "The sword accepts a tap before the next attack can start")
 	_mouse(MOUSE_BUTTON_LEFT, true)
 	_mouse(MOUSE_BUTTON_LEFT, false)
-	_check(is_zero_approx(_player._light_buffer), "A tap before Input Buffer does not queue a strike")
-	for frame in 30:
-		if _player._can_buffer_attack():
-			break
-		await _ticks(1)
-	_mouse(MOUSE_BUTTON_LEFT, true)
-	_mouse(MOUSE_BUTTON_LEFT, false)
-	await _ticks(31)
+	_check(_player._melee_followup_time > 0.0 and _player._strike_animation == &"light",
+		"A buffered tap leaves the first cut active until the authored gate")
+	await _wait_for_damage_hits(2, ceili((link - at + followup.trace_end) * tick_rate) + 3)
 	_check(_damage_hits() == 2 and is_equal_approx(_target.health, 292.0),
-		"A tap after Input Buffer is held through recovery and then lands")
+		"The queued follow-up starts at the link and lands through its own trace window")
 	_check(cues == [&"light", &"light_2"], "A buffered light queues the opposite clip and plays its own cue once")
-	await _wait_for_chain_input()
-	_mouse(MOUSE_BUTTON_LEFT, true)
-	_mouse(MOUSE_BUTTON_LEFT, false)
-	await _wait_for_damage_hits(3, 60)
-	_check(cues == [&"light", &"light_2", &"light"] and _damage_hits() == 3,
-		"The light attack chain returns to the opener on its third committed swing")
+	for count in range(3, 6):
+		await _wait_for_chain_input()
+		_mouse(MOUSE_BUTTON_LEFT, true)
+		_mouse(MOUSE_BUTTON_LEFT, false)
+		await _wait_for_damage_hits(count, 60)
+	_check(cues == [&"light", &"light_2", &"light_3", &"light_4", &"light"] and _damage_hits() == 5,
+		"The one-handed sword completes its four-light chain and returns to the opener")
 
 	await _reset()
 	Input.action_press("attack")
@@ -109,9 +112,9 @@ func _check_attacks() -> void:
 	await _ticks(16)
 	_mouse(MOUSE_BUTTON_LEFT, false)
 	_check(_player._strike_animation == &"light" and is_zero_approx(_player.attack_charge_fraction())
-		and is_zero_approx(_player._weapon._transition_remaining) and _damage_hits() == 0,
-		"Releasing a charge selects the light immediately with zero blend and respects Trace Start")
-	await _wait_for_damage_hits(1, 32)
+		and _player._weapon._transition_remaining > 0.0 and _damage_hits() == 0,
+		"Releasing a charge blends from the loaded pose into the light and respects Trace Start")
+	await _wait_for_damage_hits(1, ceili(opener.trace_end * tick_rate) + 2)
 	_check(_damage_hits() == 1 and is_equal_approx(_target.health, 296.0)
 		and _saw_cancel("Released before full charge") and is_equal_approx(_player.mana, 12.0),
 		"A partial charge release lands a single Light Attack for normal damage and no Mana")
@@ -133,11 +136,11 @@ func _check_attacks() -> void:
 	_mouse(MOUSE_BUTTON_LEFT, true)
 	_check(_player.guard_is_held() and not _player.is_blocking(),
 		"LMB drops an active guard before the next physics tick")
-	await _ticks(18)
+	await _wait_for_damage_hits(1, ceili(opener.trace_end * tick_rate) + 2)
 	_check(_damage_hits() == 1 and is_equal_approx(_target.health, 296.0)
 		and is_equal_approx(_player.mana, 12.0) and not _player.is_blocking(),
 		"Attacking through guard yields one light hit with no Mana cost and exposes recovery")
-	await _ticks(30)
+	await _ticks(ceili(_player._attack_timer * tick_rate) + 3)
 	_check(_player.is_blocking() and _damage_hits() == 1,
 		"Held RMB automatically guards again when the attack finishes")
 	_mouse(MOUSE_BUTTON_LEFT, false)
@@ -149,7 +152,8 @@ func _check_attacks() -> void:
 
 func _check_charged_chain() -> void:
 	await _reset()
-	var expected: Array[StringName] = [&"heavy", &"heavy_2", &"heavy"]
+	var expected: Array[StringName] = [&"heavy", &"heavy_2", &"heavy_3"]
+	var expected_charges: Array[StringName] = [&"charge", &"charge_2", &"charge_3"]
 	var releases: Array[StringName] = []
 	var record_swing := func(_message: String, event: String) -> void:
 		if event == "swing":
@@ -162,15 +166,15 @@ func _check_charged_chain() -> void:
 			await _ticks(1)
 			if _player.attack_charge_fraction() > 0.10:
 				break
-		var expected_charge := &"charge_2" if expected[index] == &"heavy_2" else &"charge"
 		_check(_player._strike_animation == expected[index]
-			and _player._weapon._main_animation.current_animation == expected_charge,
+			and _player._weapon._main_animation.current_animation == expected_charges[index],
 			"Charged step %d winds into %s before release" % [index + 1, expected[index]])
 		await _wait_for_damage_hits(index + 1, 60)
 		Input.action_release("attack")
 		await _ticks(1)
-	_check(releases == expected and _damage_hits() == 3 and is_equal_approx(_player.mana, 3.0),
-		"Three auto-releases alternate through the real Heavy Attack cooldown and spend Mana once each")
+	_check(releases == expected and _damage_hits() == 3 and _player._next_chain_stage == 1
+		and is_equal_approx(_player.mana, 3.0),
+		"Three auto-releases cycle left, right, and down, then reset, spending Mana once each")
 	for _frame in 180:
 		if _player._chain_time_left <= 0.0:
 			break
@@ -234,11 +238,291 @@ func _check_maul_combo() -> void:
 		or releases == [&"heavy_right", &"heavy_left"] and charges == [&"charge_right", &"charge_left"])
 		and _damage_hits() == 2, "The default Quarry Maul holds into alternating directional charge and release pairs")
 	_player.feedback.disconnect(record_swing)
+	await _check_maul_overhead()
 	await _check_strafe_charge("mace_2h", 0.25)
 	await _check_mace_surge()
 	await _check_mace_wall_stops()
 	_player.update_equipment(equipment)
 	_player.stats.merge(stats, true)
+
+
+func _check_mouse_directed_charge() -> void:
+	var equipment: Dictionary = _player._equipment
+	var stats: Dictionary = _player.stats.duplicate()
+	var tick_rate := float(Engine.physics_ticks_per_second)
+	var indicator: Array[Array] = [[false, &""]]
+	var record_indicator := func(active: bool, direction: StringName) -> void:
+		indicator.append([active, direction])
+	_check(not _player.directional_charge_enabled, "Classic combat is the default")
+	_player.update_equipment({"main_hand": {"type": "mace_2h", "base_id": "quarry_maul"}})
+	_player.stats.merge(stats, true)
+	_player.directional_charge_enabled = true
+	_player.melee_direction_indicator_changed.connect(record_indicator)
+	await _reset()
+
+	_mouse(MOUSE_BUTTON_RIGHT, true)
+	await _ticks(3)
+	_check(not _player.guard_is_held() and not _player.is_blocking() and not _player._charging_attack,
+		"Directional RMB without a gesture does not guard or start an attack")
+	var life: float = _player.life
+	var stamina: float = _player.stamina
+	_check(_player.receive_enemy_hit(2.0, "physical") and is_equal_approx(_player.life, life - 2.0)
+		and is_equal_approx(_player.stamina, stamina),
+		"An ordinary hit reaches Life with RMB held in directional mode")
+	_mouse(MOUSE_BUTTON_RIGHT, false)
+	await _reset()
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	await _ticks(ceili(1.8 * tick_rate))
+	_check(not _player._charging_attack and _damage_hits() == 0 and is_equal_approx(_player.mana, 12.0),
+		"Holding LMB cannot wind up or cast a heavy in directional mode")
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	await _wait_for_damage_hits(1, ceili(tick_rate))
+	_check(_player._strike_animation == &"light_left" and _damage_hits() == 1
+		and is_equal_approx(_player.mana, 12.0), "Releasing a held LMB plays one ordinary light")
+	await _wait_for_chain_input()
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	await _wait_for_damage_hits(2, ceili(tick_rate))
+	_check(_player._strike_animation == &"light_right" and _damage_hits() == 2,
+		"Directional mode preserves the ordinary light follow-up")
+
+	# Headless DisplayServer cannot capture the mouse. The native fixture covers its live input route.
+	if DisplayServer.get_name() != "headless":
+		await _check_captured_melee_gestures(indicator, tick_rate)
+
+	_player.update_equipment({"main_hand": {"type": "staff"}})
+	await _reset()
+	_mouse(MOUSE_BUTTON_RIGHT, true)
+	_check(not _game.hud._melee_direction.is_visible_in_tree() and not _player.is_blocking(),
+		"An equipped staff offers no melee selector in directional mode")
+	_mouse(MOUSE_BUTTON_RIGHT, false)
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	await _ticks(ceili((_player.tap_seconds + 0.12) * tick_rate))
+	_check(_player._charging_attack, "The staff keeps its existing charged LMB cast")
+	_mouse(MOUSE_BUTTON_LEFT, false)
+
+	_player.directional_charge_enabled = false
+	_player.melee_direction_indicator_changed.disconnect(record_indicator)
+	await _reset()
+	_mouse(MOUSE_BUTTON_RIGHT, true)
+	_check(_player.is_blocking(), "Switching back to Classic restores RMB guard")
+	_mouse(MOUSE_BUTTON_RIGHT, false)
+	_player.update_equipment(equipment)
+	_player.stats.merge(stats, true)
+
+
+func _check_captured_melee_gestures(indicator: Array[Array], tick_rate: float) -> void:
+	await _reset()
+	var initial_aim: Transform3D = _player.get_aim_transform()
+	var initial_camera_basis: Basis = _player.camera.global_basis
+	_mouse(MOUSE_BUTTON_RIGHT, true)
+	_check(indicator.back() == [true, &""] and _game.hud._melee_direction.is_visible_in_tree(),
+		"Directional RMB opens an unselected HUD indicator")
+	_mouse_motion(Vector2(5.0, -3.0))
+	_check(indicator.back() == [true, &""], "Small motion stays below the selection threshold")
+	_mouse_motion(Vector2(0.0, 64.0))
+	_check(indicator.back() == [true, &""], "A downward flick leaves the direction unselected")
+	_check(_player.get_aim_transform().basis.is_equal_approx(initial_aim.basis)
+		and _player.camera.global_basis.is_equal_approx(initial_camera_basis),
+		"RMB locks aim and the rendered camera before a direction is chosen")
+	_mouse(MOUSE_BUTTON_RIGHT, false)
+	_mouse_motion(Vector2(32.0, 0.0))
+	_check(not _player.get_aim_transform().basis.is_equal_approx(initial_aim.basis),
+		"Releasing RMB immediately restores mouse look")
+	await _ticks(ceili(0.6 * tick_rate))
+	_check(not _player._charging_attack and not _player._strike_pending and _damage_hits() == 0
+		and is_equal_approx(_player.mana, 12.0), "Releasing RMB without a choice leaves combat idle")
+
+	var releases: Array[StringName] = []
+	var record_swing := func(_message: String, event: String) -> void:
+		if event == "swing":
+			releases.append(_player._strike_animation)
+	_player.feedback.connect(record_swing)
+	var routes := [
+		[Vector2.UP, &"up", &"heavy_down", &"charge_down", &"right"],
+		[Vector2.LEFT, &"left", &"heavy_right", &"charge_right", &"left"],
+		[Vector2.RIGHT, &"right", &"heavy_left", &"charge_left", &"right"],
+	]
+	for route in routes:
+		await _reset()
+		releases.clear()
+		_mouse(MOUSE_BUTTON_RIGHT, true)
+		var selection_aim: Transform3D = _player.get_aim_transform()
+		var selection_camera_basis: Basis = _player.camera.global_basis
+		var axis: Vector2 = route[0]
+		Input.action_press(route[4])
+		_mouse_motion(axis * 64.0)
+		_check(indicator.back() == [true, route[1]]
+			and _player.get_aim_transform().basis.is_equal_approx(selection_aim.basis)
+			and _player.camera.global_basis.is_equal_approx(selection_camera_basis),
+			"A single %s flick immediately selects its heavy while keeping the view still" % route[1])
+		var competing_axis := Vector2.LEFT if route[1] == &"right" else Vector2.RIGHT
+		_mouse_motion(competing_axis * 32.0)
+		_check(indicator.back() == [true, route[1]]
+			and not _player.get_aim_transform().basis.is_equal_approx(selection_aim.basis)
+			and not _player.camera.global_basis.is_equal_approx(selection_camera_basis),
+			"Mouse look resumes while RMB is still held and keeps the %s choice" % route[1])
+		# Keep the target in the swing's reach while preserving a new aim direction.
+		_mouse_motion(-competing_axis * 25.0)
+		if route[1] != &"right":
+			await _ticks(4)
+			var displayed_charge: StringName = _player._weapon._main_animation.current_animation
+			_check(_player._charging_attack and _player._strike_animation == route[2]
+				and displayed_charge == route[3],
+				"The %s gesture winds up its authored strike with an opposite strafe (%s → %s)" %
+				[route[1], displayed_charge, _player._strike_animation])
+		Input.action_release(route[4])
+		if route[1] == &"up":
+			await _ticks(ceili(2.0 * tick_rate))
+			_check(_player._charging_attack and _player.attack_charge_fraction() >= 0.99,
+				"The overhead keeps its windup after a full hold")
+			var full_charge_aim: Transform3D = _player.get_aim_transform()
+			_mouse_motion(Vector2(-32.0, 0.0))
+			_check(indicator.back() == [true, &"up"] and _player._strike_animation == &"heavy_down"
+				and not _player.get_aim_transform().basis.is_equal_approx(full_charge_aim.basis),
+				"Mouse look remains active after full charge and keeps the selected overhead")
+			_mouse_motion(Vector2(39.0, 0.0))
+			Input.action_release("block")
+			await _ticks(3)
+			_check(_player._charging_attack and indicator.back() == [true, &"up"] and releases.is_empty(),
+				"A cleared polled RMB state cannot commit without a button-up event")
+		_check(_cast_starts() == 0 and releases.is_empty() and _damage_hits() == 0
+			and is_equal_approx(_player.mana, 12.0), "A held %s gesture commits only on release" % route[1])
+		var release_aim: Transform3D = _player.get_aim_transform()
+		_mouse(MOUSE_BUTTON_RIGHT, false)
+		_check(not bool(indicator.back()[0]) and not _game.hud._melee_direction.is_visible_in_tree(),
+			"Releasing RMB hides the direction indicator")
+		await _ticks(2)
+		_check(_player._strike_sweep != null and
+			_player._strike_sweep._view.basis.z.dot(release_aim.basis.z) > 0.99998,
+			"The %s heavy starts its sweep along the adjusted aim at release" % route[1])
+		await _wait_for_damage_hits(1, ceili(2.0 * tick_rate))
+		await _ticks(ceili(0.25 * tick_rate))
+		_check(_cast_starts() == 1 and releases == [route[2]] and _damage_hits() == 1 and is_equal_approx(_player.mana, 9.0),
+			"RMB release casts one %s heavy without LMB (%s, %d hits)" % [route[1], releases, _damage_hits()])
+
+	await _reset()
+	releases.clear()
+	_mouse(MOUSE_BUTTON_RIGHT, true)
+	_check(indicator.back() == [true, &""], "A new RMB hold starts with no prior selection")
+	_mouse_motion(Vector2(0.0, -64.0))
+	await _ticks(4)
+	_check(indicator.back() == [true, &"up"] and _player._charging_attack,
+		"The overhead is being prepared before opening a modal")
+	_game._suspend()
+	_check(not bool(indicator.back()[0]), "Opening a modal closes an active direction indicator")
+	_mouse(MOUSE_BUTTON_RIGHT, false)
+	_game._resume()
+	await _ticks(ceili(0.6 * tick_rate))
+	_check(releases.is_empty() and not _player._charging_attack and not _player._strike_pending
+		and _cast_starts() == 0 and _damage_hits() == 0 and is_equal_approx(_player.mana, 12.0),
+		"Releasing RMB during a modal cannot cast the interrupted heavy")
+	_player.feedback.disconnect(record_swing)
+	var aim: Transform3D = _player.get_aim_transform()
+	_mouse_motion(Vector2(32.0, 0.0))
+	_check(not _player.get_aim_transform().is_equal_approx(aim),
+		"Mouse look remains live once the indicator is closed")
+
+
+func _check_maul_overhead() -> void:
+	var tick_rate := float(Engine.physics_ticks_per_second)
+	var view: WeaponView = _player._weapon
+	var releases: Array[StringName] = []
+	var record_swing := func(_message: String, event: String) -> void:
+		if event == "swing":
+			releases.append(_player._strike_animation)
+	_player.feedback.connect(record_swing)
+	for manual in [true, false]:
+		await _reset()
+		releases.clear()
+		var mana: float = _player.mana
+		await _start_maul_forward_hold()
+		await _ticks(4)
+		_check(_player._charging_attack and _player._strike_animation == &"heavy_down"
+			and view._main_animation.current_animation == &"charge_down" and _damage_hits() == 0
+			and releases.is_empty() and is_equal_approx(_player.mana, mana),
+			"Forward at hold acceptance latches the overhead windup after W release")
+		if manual:
+			for _frame in ceili(1.5 * tick_rate):
+				if not _player._charging_attack or _player.attack_charge_fraction() >= _player._manual_charge_release_phase:
+					break
+				await _ticks(1)
+			_check(_player._charging_attack and _player.attack_charge_fraction() < 0.98
+				and _player.attack_charge_fraction() >= _player._manual_charge_release_phase,
+				"The forward overhead reaches manual release readiness during its hold")
+			_mouse(MOUSE_BUTTON_LEFT, false)
+		await _wait_for_damage_hits(1, ceili(2.0 * tick_rate))
+		await _ticks(ceili(0.3 * tick_rate))
+		_mouse(MOUSE_BUTTON_LEFT, false)
+		_check(releases == [&"heavy_down"] and _damage_hits() == 1 and _target.health < _target.max_health
+			and is_equal_approx(_player.mana, mana - 3.0),
+			"%s lands one charged overhead and spends Mana once (%s, %d hits, %.2f health, %.2f Mana spent)" %
+			["Manual release" if manual else "A full hold", releases, _damage_hits(), _target.health, mana - _player.mana])
+
+	await _reset()
+	await _start_maul_forward_hold()
+	_check(_player._charging_attack and _player._strike_animation == &"heavy_down",
+		"The overhead accepts the forward hold before it can be released early")
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	await _wait_for_damage_hits(1, ceili(tick_rate))
+	_check(_player._strike_animation == &"light_left" and not _player._charging_attack
+		and _damage_hits() == 1 and is_equal_approx(_player.mana, 12.0),
+		"An early overhead release becomes the ordinary light opener")
+
+	await _reset()
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	var opener := AttackAnimation.read(view.attack_animation(false, 2))
+	for _frame in ceili(tick_rate):
+		if _player._strike_clip != null and _player._current_clip_time() >= opener.input_buffer - _player.tap_seconds * 0.75:
+			break
+		await _ticks(1)
+	await _start_maul_forward_hold()
+	_check(_player._strike_animation == &"heavy_down" and _player._linked_charge_light_stage > 0,
+		"The light opener can link into the overhead windup")
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	await _wait_for_damage_hits(2, ceili(tick_rate))
+	_check(_player._strike_animation == &"light_right" and _damage_hits() == 2 and is_equal_approx(_player.mana, 12.0),
+		"A premature linked overhead release preserves the queued right light")
+
+	await _reset()
+	await _start_maul_forward_hold()
+	_mouse(MOUSE_BUTTON_RIGHT, true)
+	_check(_player.is_blocking() and not _player._charging_attack and _saw_cancel("Guard raised"),
+		"Guard cancels the raised overhead windup immediately")
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	_mouse(MOUSE_BUTTON_RIGHT, false)
+	await _ticks(ceili(0.25 * tick_rate))
+	_check(_damage_hits() == 0 and is_equal_approx(_player.mana, 12.0),
+		"Guarding during the overhead windup costs no Mana and causes no hit")
+
+	for strafe: StringName in [&"left", &"right"]:
+		await _reset()
+		await _start_maul_forward_hold(strafe)
+		var expected := &"heavy_left" if strafe == &"left" else &"heavy_right"
+		_check(_player._charging_attack and _player._strike_animation == expected,
+			"Strafing %s takes priority over forward for the next heavy attack" % strafe)
+		_mouse(MOUSE_BUTTON_RIGHT, true)
+		_mouse(MOUSE_BUTTON_LEFT, false)
+		_mouse(MOUSE_BUTTON_RIGHT, false)
+	_player.feedback.disconnect(record_swing)
+
+
+func _start_maul_forward_hold(strafe := &"") -> void:
+	var tick_rate := float(Engine.physics_ticks_per_second)
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	# Select the direction at the hold threshold with minimal change to the test stand-off.
+	await _ticks(maxi(0, floori(_player.tap_seconds * tick_rate) - 2))
+	Input.action_press("forward")
+	if not strafe.is_empty():
+		Input.action_press(strafe)
+	for _frame in ceili(0.35 * tick_rate):
+		await _ticks(1)
+		if _player._charging_attack:
+			break
+	Input.action_release("forward")
+	if not strafe.is_empty():
+		Input.action_release(strafe)
 
 
 func _check_mace_surge() -> void:
@@ -306,6 +590,15 @@ func _check_mace_wall_stops() -> void:
 				"%s released at Heavy Ready waits for Impact against the close pillar (%.3fs)" % [clip, manual])
 	var side := await _mace_wall_stop_time(stand, PI + deg_to_rad(70.0), 2, false, &"light_left")
 	_check(side < 0.0, "The left opener carries through a pillar beside its armed cut")
+	var animator: AnimationPlayer = _player._weapon._main_animation
+	if not _check(animator.has_animation(&"heavy_down"), "The Maul has an authored overhead release"):
+		return
+	var overhead := animator.get_animation(&"heavy_down")
+	for manual in [true, false]:
+		var stop := await _mace_wall_stop_time(stand, PI, 1, true, &"heavy_down", manual)
+		var impact := overhead.get_marker_time(&"Impact")
+		_check(stop >= impact - 0.001 and stop <= impact + 0.033,
+			("Manual" if manual else "Full hold") + " forward overhead stops on the pillar at Impact")
 
 
 func _mace_wall_stop_time(stand: Vector3, heading: float, stage: int, heavy: bool, clip: StringName,
@@ -313,15 +606,19 @@ func _mace_wall_stop_time(stand: Vector3, heading: float, stage: int, heavy: boo
 	_player.place_at(stand, heading)
 	_player.restore_full()
 	await _ticks(4)
-	_player._next_chain_stage = stage
-	_player._chain_time_left = 1.0
-	_mouse(MOUSE_BUTTON_LEFT, true)
-	if not heavy:
-		_mouse(MOUSE_BUTTON_LEFT, false)
+	if clip == &"heavy_down":
+		await _start_maul_forward_hold()
+	else:
+		_player._next_chain_stage = stage
+		_player._chain_time_left = 1.0
+		_mouse(MOUSE_BUTTON_LEFT, true)
+		if not heavy:
+			_mouse(MOUSE_BUTTON_LEFT, false)
 	var view: WeaponView = _player._weapon
 	var length := view._main_animation.get_animation(clip).length
 	var at := -1.0
-	for _frame in (150 if heavy else 45):
+	var seconds := 2.5 if heavy else 0.75
+	for _frame in ceili(seconds * Engine.physics_ticks_per_second):
 		await _ticks(1)
 		if (manual and _player._charging_attack
 				and _player.attack_charge_fraction() >= _player._manual_charge_release_phase):
@@ -345,9 +642,9 @@ func _check_maul_buffer() -> void:
 	await _ticks(2)
 	_mouse(MOUSE_BUTTON_LEFT, true)
 	_mouse(MOUSE_BUTTON_LEFT, false)
-	_check(_player._mace_followup_time > 0.0, "The mace captures a fresh tap during windup")
+	_check(_player._melee_followup_time > 0.0, "The mace captures a fresh tap during windup")
 	await _ticks(64)
-	_check(_player._mace_followup_time == 0.0 and _damage_hits() == 1,
+	_check(_player._melee_followup_time == 0.0 and _damage_hits() == 1,
 		"An isolated early tap expires before the late gate and does not become a second swing")
 
 	await _reset()
@@ -358,6 +655,9 @@ func _check_maul_buffer() -> void:
 	var old_gate_color := down_right.get_marker_color(&"Input Buffer")
 	down_right.remove_marker(&"Input Buffer")
 	down_right.add_marker(&"Input Buffer", down_right.length)
+	# Isolate the uninterrupted link. Other cases in this fixture exercise contact and rebound.
+	var target_layer := _target.collision_layer
+	_target.collision_layer = 0
 	var expected: Array[StringName] = [&"light_left", &"light_right", &"light_down_left", &"light_down_right", &"light_left"]
 	var starts: Array[StringName] = []
 	var no_idle := true
@@ -369,7 +669,7 @@ func _check_maul_buffer() -> void:
 			_mouse(MOUSE_BUTTON_LEFT, true)
 			_mouse(MOUSE_BUTTON_LEFT, false)
 		var before: float = _player._current_clip_time() if _player._strike_clip != null else 0.0
-		var gate: float = _player._mace_light_link_time() if _player._strike_clip != null else 0.0
+		var gate: float = _player._melee_followup_link_time() if _player._strike_clip != null else 0.0
 		var outgoing_pose: Vector3 = view._main_pose.position
 		await _ticks(1)
 		var current: StringName = _player._strike_animation
@@ -391,6 +691,7 @@ func _check_maul_buffer() -> void:
 	down_right.remove_marker(&"Input Buffer")
 	down_right.add_marker(&"Input Buffer", old_gate)
 	down_right.set_marker_color(&"Input Buffer", old_gate_color)
+	_target.collision_layer = target_layer
 	_check(starts == expected and no_idle and used_linked_entries and wrapped_from_follow_through,
 		"Mashing taps links all four mace swings back to Left with no idle, even at a clip-end gate")
 	_check(respected_gates, "Linked mace swings honor the outgoing gate and preserve the incoming attack clock")
@@ -408,7 +709,7 @@ func _check_maul_buffer() -> void:
 		if _player._charging_attack:
 			break
 	_check(_player._charging_attack and _player._strike_animation == &"heavy_right"
-		and _player._mace_followup_time == 0.0 and _player._weapon._main_transition_channels.size() > 0,
+		and _player._melee_followup_time == 0.0 and _player._weapon._main_transition_channels.size() > 0,
 		"A fresh held press opens the right charge at the mace link and bridges from the outgoing pose")
 	_mouse(MOUSE_BUTTON_LEFT, false)
 	await _ticks(3)
@@ -896,6 +1197,8 @@ func _check_camera_impacts() -> void:
 	Input.action_release("attack")
 	_check(_damage_hits() == 1 and heavy.x > light.x * 2.2 and heavy.x < 1.5 and heavy.y < 0.001,
 		"A real charged strike gives one bounded camera kick without turning the combat aim")
+	var shake_remaining: float = maxf(0.0, _player.camera._shake_duration - _player.camera._shake_elapsed)
+	await _ticks(ceili(shake_remaining * Engine.physics_ticks_per_second) + 2)
 	_check(_player.camera._shake_offset.is_zero_approx(), "The view settles after the charged strike")
 
 	var side: Vector3 = heavy_aim.basis.x
@@ -971,15 +1274,10 @@ func _check_world_warnings() -> void:
 	_game.player.place_at(Vector3(0.0, 0.08, -0.75))
 	_player.restore_full()
 	_game._combat_events.clear()
-	_game.training_roster.present()
-	_game._spawn_training_enemy(CARRION_BRUTE)
-	var brute: CharacterBody3D
-	for actor in _game._training_actors.get_children():
-		if actor is CharacterBody3D:
-			brute = actor
-			break
-	if not _check(is_instance_valid(brute), "The real Training Ground spawns a Carrion Brute"):
-		return
+	var brute := CombatActor.new_actor()
+	var slam := CombatActor.attack(AbilityDelivery.Kind.AREA)
+	brute.ability_loadout = [slam] as Array[AbilityDefinition]
+	_game._prepare_training_enemy(brute, 1, "normal", [] as Array[String], COMBAT_FIXTURE_POINT)
 	_mouse(MOUSE_BUTTON_RIGHT, true)
 	var starting_life: float = _player.life
 	var stamina: float = _player.stamina
@@ -989,13 +1287,13 @@ func _check_world_warnings() -> void:
 		await _ticks(1)
 		warned = warned or (is_instance_valid(brute._attack_warning) and brute._attack_warning.visible)
 		for event: Dictionary in _game._combat_events:
-			if event["kind"] == &"damage" and event["ability_id"] == &"butchers_slam":
+			if event["kind"] == &"damage" and event["ability_id"] == slam.id:
 				slam_landed = true
 				break
 		if slam_landed:
 			break
 	_check(warned and slam_landed and _player.is_blocking() and _player.life < starting_life
-		and is_equal_approx(_player.stamina, stamina), "The Brute's visible ground warning leads to a hit that bypasses guard")
+		and is_equal_approx(_player.stamina, stamina), "The visible ground warning leads to a hit that bypasses guard")
 	_mouse(MOUSE_BUTTON_RIGHT, false)
 
 
@@ -1019,6 +1317,14 @@ func _damage_hits() -> int:
 	return total
 
 
+func _cast_starts() -> int:
+	var total := 0
+	for event: Dictionary in _game._combat_events:
+		if event["kind"] == &"cast_start" and event["side"] == &"player":
+			total += 1
+	return total
+
+
 func _saw_cancel(reason: String) -> bool:
 	for event: Dictionary in _game._combat_events:
 		if event["kind"] == &"cast_cancel" and event["side"] == &"player" and event["detail"] == reason:
@@ -1030,6 +1336,14 @@ func _mouse(button: MouseButton, pressed: bool) -> void:
 	var event := InputEventMouseButton.new()
 	event.button_index = button
 	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func _mouse_motion(delta: Vector2) -> void:
+	var event := InputEventMouseMotion.new()
+	event.relative = delta
+	event.screen_relative = delta
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
 

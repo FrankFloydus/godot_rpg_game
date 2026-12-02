@@ -1,12 +1,13 @@
 extends SceneTree
 ## Covers native weapon strikes and blocking collision for the new floor props.
 
-const Player := preload("res://player/player.tscn")
-const Crate := preload("res://world/modules/breakable_crate.tscn")
-const Pottery := preload("res://world/modules/breakable_pottery.tscn")
-const Urn := preload("res://world/modules/breakable_urn.tscn")
-const Candles := preload("res://world/modules/floor_votive_cluster.tscn")
-const Thrall := preload("res://combat/enemies/grave_thrall/grave_thrall.tscn")
+const Player := preload("res://scenes/player/player.tscn")
+const Crate := preload("res://shared/world/props/breakables/crate/breakable_crate.tscn")
+const Pottery := preload("res://shared/world/props/breakables/pottery/breakable_pottery.tscn")
+const Urn := preload("res://shared/world/props/breakables/urn/breakable_urn.tscn")
+const Candles := preload("res://shared/world/props/floor_votives/floor_votive_cluster.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const MELEE_TIMEOUT_TICKS := 120
 
 var _player: CharacterBody3D
 var _stage := Node3D.new()
@@ -35,7 +36,7 @@ func _run() -> void:
 	await _ticks(4)
 	_check(_hits_solid(crate), "Intact crate blocks movement and line of sight")
 	_player.attack(false)
-	await _ticks(18)
+	await _wait_for_melee_result(crate)
 	_check(_events == 1 and not crate.get_node("Intact").visible, "Normal sword contact shatters the crate once")
 	_check(_shards(crate) == 13 and not _hits_solid(crate), "Crate fragments scatter without blocking the player")
 	crate.break_from(Vector3.FORWARD)
@@ -46,7 +47,7 @@ func _run() -> void:
 	_aim_at(jar.aim_point())
 	await _ticks(3)
 	_player.attack(false)
-	await _ticks(19)
+	await _wait_for_melee_result()
 	_check(_events == 1 and _hits_solid(obstruction), "A melee strike cannot break a distant jar behind a wall")
 	_player.update_equipment({"main_hand": {"type": "staff"}})
 	_aim_at(jar.aim_point())
@@ -76,7 +77,7 @@ func _run() -> void:
 	await _test_melee_contact_policy()
 	_stage.free()
 	await _ticks(2)
-	print("Hearth Below breakable props: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game breakable props: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
@@ -117,7 +118,7 @@ func _test_melee_contact_policy() -> void:
 
 func _strike_through_prop(mass: float) -> float:
 	var start := Vector3(3, 0, 0)
-	var enemy := Thrall.instantiate() as CharacterBody3D
+	var enemy := CombatActor.new_actor()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 45021
 	enemy.setup(_player, 1, "normal", rng)
@@ -134,7 +135,7 @@ func _strike_through_prop(mass: float) -> float:
 	_aim_at(enemy.aim_point() - Vector3.UP * 0.26, start)
 	await _ticks(4)
 	_player.attack(false)
-	await _ticks(30)
+	await _wait_for_melee_result()
 	_check(break_health.size() == 1 and is_equal_approx(break_health[0], life),
 		"A hit-through prop receives one contact before the covered enemy")
 	var damage: float = life - enemy.health
@@ -147,10 +148,16 @@ func _strike_until_break(prop: StaticBody3D) -> bool:
 	_aim_at(prop.aim_point())
 	await _ticks(4)
 	_player.attack(false)
-	for _tick in range(18):
+	return await _wait_for_melee_result(prop)
+
+
+func _wait_for_melee_result(prop: StaticBody3D = null) -> bool:
+	for _tick in MELEE_TIMEOUT_TICKS:
 		await physics_frame
-		if not prop.get_node("Intact").visible:
-			return _player.get("_strike_pending") == true
+		var active: bool = _player._strike_pending
+		if not active or (prop != null and not prop.get_node("Intact").visible):
+			return active
+	_check(false, "The melee swing reaches contact or completes before the fixture timeout")
 	return false
 
 

@@ -1,0 +1,256 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_ragdoll_preview.gd" id="1_preview"]
+
+[sub_resource type="Environment" id="Environment_stage"]
+background_mode = 1
+background_color = Color(0.074, 0.083, 0.104, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.83, 0.87, 0.97, 1)
+ambient_light_energy = 0.66
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.13, 0.147, 0.181, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="Mesh_floor"]
+material = SubResource("Material_floor")
+size = Vector2(16, 16)
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(16, 0.1, 16)
+
+[node name="WorkbenchRagdollPreview" type="VBoxContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+script = ExtResource("1_preview")
+
+[node name="SimulationSidebar" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Simulation" type="HFlowContainer" parent="SimulationSidebar"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="Drop" type="Button" parent="SimulationSidebar/Simulation"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchPrimary"
+text = "Simulate"
+tooltip_text = "Run the current draft with gameplay physics. Click again to pause or resume."
+
+[node name="Impulse" type="Button" parent="SimulationSidebar/Simulation"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Impulse"
+tooltip_text = "Push the selected body away from the camera. Uses the first body if no body is selected."
+
+[node name="Reset" type="Button" parent="SimulationSidebar/Simulation"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset"
+tooltip_text = "Stop physics, clear manual pins, and restore the starting pose."
+
+[node name="Frame" type="Button" parent="SimulationSidebar/Simulation"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Frame"
+tooltip_text = "Recenter the camera and frame the full enemy."
+
+[node name="Scope" type="HBoxContainer" parent="SimulationSidebar"]
+layout_mode = 2
+
+[node name="ScopeLabel" type="Label" parent="SimulationSidebar/Scope"]
+layout_mode = 2
+text = "Test Mode"
+tooltip_text = "Choose which physical bodies can move during the test."
+
+[node name="TestMode" type="OptionButton" parent="SimulationSidebar/Scope"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+tooltip_text = "Simulate the whole ragdoll, the selected body only, or the selected body and its physical descendants."
+
+[node name="Pins" type="HFlowContainer" parent="SimulationSidebar"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="PinSelected" type="CheckBox" parent="SimulationSidebar/Pins"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pin Selected Body"
+tooltip_text = "Hold the selected body at its current position and rotation during the test."
+
+[node name="ClearPins" type="Button" parent="SimulationSidebar/Pins"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear Pins"
+tooltip_text = "Release manually pinned bodies. The test mode still fixes bodies outside its scope."
+
+[node name="Setup" type="HFlowContainer" parent="SimulationSidebar"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="HeightLabel" type="Label" parent="SimulationSidebar/Setup"]
+layout_mode = 2
+text = "Drop Height"
+tooltip_text = "Extra height in metres above the floor when a test begins."
+
+[node name="DropHeight" type="SpinBox" parent="SimulationSidebar/Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 3.0
+step = 0.05
+value = 0.5
+suffix = "m"
+tooltip_text = "Extra height in metres above the floor when a test begins."
+
+[node name="PoseAndDisplay" type="HFlowContainer" parent="SimulationSidebar"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="StartPoseLabel" type="Label" parent="SimulationSidebar/PoseAndDisplay"]
+layout_mode = 2
+text = "Starting Pose"
+tooltip_text = "Choose the pose that the ragdoll starts from."
+
+[node name="StartPose" type="OptionButton" parent="SimulationSidebar/PoseAndDisplay"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text_overrun_behavior = 3
+fit_to_longest_item = false
+tooltip_text = "Choose the pose that the ragdoll starts from."
+
+[node name="PoseTime" type="SpinBox" parent="SimulationSidebar/PoseAndDisplay"]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.01
+suffix = "s"
+tooltip_text = "Time in seconds to sample from the chosen animation."
+
+[node name="Display" type="HFlowContainer" parent="SimulationSidebar"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="Bones" type="CheckBox" parent="SimulationSidebar/Display"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Bones"
+tooltip_text = "Show deform bones and their hierarchy in the current pose."
+
+[node name="Shapes" type="CheckBox" parent="SimulationSidebar/Display"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Shapes"
+tooltip_text = "Show the collision volume for each physical body."
+
+[node name="Joints" type="CheckBox" parent="SimulationSidebar/Display"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Joints"
+tooltip_text = "Show connections between physical bodies and the selected joint's anchor and limits."
+
+[node name="GizmoControls" type="HFlowContainer" parent="SimulationSidebar"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="GizmoMode" type="OptionButton" parent="SimulationSidebar/GizmoControls"]
+unique_name_in_owner = true
+layout_mode = 2
+fit_to_longest_item = false
+custom_minimum_size = Vector2(130, 0)
+tooltip_text = "Drag a local axis in the viewport to edit the selected collider or joint."
+
+[node name="StageSurface" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="View" type="SubViewportContainer" parent="StageSurface"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 335)
+layout_mode = 2
+focus_mode = 1
+mouse_default_cursor_shape = 6
+stretch = true
+tooltip_text = "Left-click a body to select it. During simulation, hold and drag a body to pull it. Middle-drag to orbit, Shift+middle-drag to pan, and scroll to zoom."
+
+[node name="Stage" type="SubViewport" parent="StageSurface/View"]
+unique_name_in_owner = true
+process_mode = 3
+own_world_3d = true
+gui_disable_input = true
+size = Vector2i(640, 480)
+render_target_update_mode = 2
+
+[node name="World" type="Node3D" parent="StageSurface/View/Stage"]
+
+[node name="Environment" type="WorldEnvironment" parent="StageSurface/View/Stage/World"]
+environment = SubResource("Environment_stage")
+
+[node name="Key" type="DirectionalLight3D" parent="StageSurface/View/Stage/World"]
+rotation_degrees = Vector3(-38, 145, 0)
+light_energy = 1.34
+shadow_enabled = true
+
+[node name="Fill" type="DirectionalLight3D" parent="StageSurface/View/Stage/World"]
+rotation_degrees = Vector3(-24, -45, 0)
+light_color = Color(0.66, 0.73, 1, 1)
+light_energy = 0.61
+
+[node name="Floor" type="StaticBody3D" parent="StageSurface/View/Stage/World"]
+collision_mask = 0
+
+[node name="Surface" type="MeshInstance3D" parent="StageSurface/View/Stage/World/Floor"]
+mesh = SubResource("Mesh_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="StageSurface/View/Stage/World/Floor"]
+position = Vector3(0, -0.05, 0)
+shape = SubResource("Shape_floor")
+
+[node name="Grid" type="MeshInstance3D" parent="StageSurface/View/Stage/World"]
+unique_name_in_owner = true
+cast_shadow = 0
+
+[node name="Camera" type="Camera3D" parent="StageSurface/View/Stage/World"]
+unique_name_in_owner = true
+current = true
+fov = 42.0
+near = 0.025
+far = 68.0
+
+[node name="PreviewActor" type="Node3D" parent="StageSurface/View/Stage/World"]
+unique_name_in_owner = true
+
+[node name="BodyWires" type="Node3D" parent="StageSurface/View/Stage/World"]
+unique_name_in_owner = true
+
+[node name="JointWires" type="MeshInstance3D" parent="StageSurface/View/Stage/World"]
+unique_name_in_owner = true
+cast_shadow = 0
+
+[node name="BoneWires" type="MeshInstance3D" parent="StageSurface/View/Stage/World"]
+unique_name_in_owner = true
+cast_shadow = 0
+
+[node name="GizmoWires" type="MeshInstance3D" parent="StageSurface/View/Stage/World"]
+unique_name_in_owner = true
+cast_shadow = 0
+
+[node name="Status" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text_overrun_behavior = 3

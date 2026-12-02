@@ -124,4 +124,4 @@ The driver receives phase `reposition`, the supplied `goal`, and an empty `data`
 
 ## Demo
 
-Walk through the **Combat** gate in the hub, or open `res://ai_demo/block_labs/combat_lab.tscn` and press **F6**. Pick **1–5** and press **E** to begin. The objective tells you when to open the shutter, block a route, or interrupt a channel. **R** resets the exercise. The saved trees under `res://ai_demo/block_labs/combat/` contain the editable parameters and fixture data. [Lab controls](native-block-labs.md)
+Walk through the **Combat** gate in the hub, or open `res://ai_demo/block_labs/combat_lab.tscn` and press **F6**. Pick **1–5** and press **E** to begin. The objective tells you when to open the shutter, block a route, or interrupt a channel. **R** resets the exercise. The saved trees under `res://ai_demo/block_labs/shared/combat/` contain the editable parameters and fixture data. [Lab controls](native-block-labs.md)

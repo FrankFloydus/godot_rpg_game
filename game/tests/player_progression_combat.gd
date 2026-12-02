@@ -1,10 +1,10 @@
 extends SceneTree
 ## Exercises the player scene's attribute, level-gap, and stun integration.
 
-const PlayerScene := preload("res://player/player.tscn")
-const ThrallScene := preload("res://combat/enemies/grave_thrall/grave_thrall.tscn")
-const Progression := preload("res://systems/character_progression.gd")
-const HeavyAttack := preload("res://combat/abilities/heavy_attack.tres")
+const PlayerScene := preload("res://scenes/player/player.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const Progression := preload("res://script/campaign/character_progression.gd")
+const HeavyAttack := preload("res://shared/combat/abilities/heavy_attack.tres")
 
 var _checks := 0
 var _failures := 0
@@ -22,7 +22,7 @@ func _run() -> void:
 	_check_incoming(player)
 	_check_outgoing(player)
 	player.free()
-	print("Hearth Below player progression combat: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game player progression combat: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
@@ -66,7 +66,7 @@ func _check_outgoing(player: CharacterBody3D) -> void:
 	_check(player.combat_ability_level() == 25 and is_equal_approx(player.life, 49.0)
 		and is_equal_approx(player.mana, 16.0) and is_equal_approx(player.stamina, 13.6),
 		"Character level, Strength, and Intelligence adjust the player's effective resource caps")
-	var enemy := ThrallScene.instantiate() as CharacterBody3D
+	var enemy := CombatActor.new_actor()
 	enemy.base_life = 1000.0
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1337

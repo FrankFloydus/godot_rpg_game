@@ -1,11 +1,11 @@
 extends SceneTree
 
-const Items := preload("res://systems/items.gd")
-const Data := preload("res://data/items/legendaries.gd")
-const Bases := preload("res://data/items/bases.gd")
-const Names := preload("res://data/items/item_name_records.tres")
-const Inventory := preload("res://systems/inventory.gd")
-const Supplies := preload("res://systems/pack_supplies.gd")
+const Items := preload("res://script/items/items.gd")
+const Data := preload("res://script/items/legendaries.gd")
+const Bases := preload("res://script/items/bases.gd")
+const Names := preload("res://shared/catalogs/equipment/item_name_records.tres")
+const Inventory := preload("res://script/inventory/inventory.gd")
+const Supplies := preload("res://script/inventory/pack_supplies.gd")
 
 var _failures := 0
 var _checks := 0

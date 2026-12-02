@@ -1,13 +1,12 @@
 extends SceneTree
-## Exercises the authored enemy level curve with live F1 spawns and weapon inputs.
+## Exercises the authored enemy level curve with a synthetic actor and live weapon inputs.
 
-const Game := preload("res://main.tscn")
-const Enemy := preload("res://combat/enemies/enemy.gd")
-const Items := preload("res://systems/items.gd")
+const Game := preload("res://scenes/game/main.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const Items := preload("res://script/items/items.gd")
 
 const LEVELS := [1, 5, 10, 15, 20, 25]
 const HIGH_LEVEL := 25
-const THRALL_ID := 0
 const EARLY_RAPIER_ID := "practice_balance_rapier"
 const ARENA_ENEMY_POINT := Vector3(0.0, 0.08, 0.0)
 const ARENA_PLAYER_POINT := Vector3(0.0, 0.08, 1.52)
@@ -39,7 +38,7 @@ func _run() -> void:
 		await _check_training_progression_isolation()
 	_game.free()
 	await _ticks(2)
-	print("Hearth Below enemy level balance: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game enemy level balance: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
@@ -49,7 +48,7 @@ func _check_level_progression() -> void:
 	var starting_life := 0.0
 	var starting_damage := 0.0
 	for level: int in LEVELS:
-		var enemy := await _spawn_thrall(level)
+		var enemy := await _spawn_target(level)
 		if enemy == null:
 			return
 		enemy.set_physics_process(false)
@@ -57,7 +56,7 @@ func _check_level_progression() -> void:
 		var life := float(summary.life)
 		var damage := float(summary.attack_damage)
 		_check(enemy.enemy_level == level and summary.level == level and enemy.rarity == "normal"
-			and is_equal_approx(enemy.health, life), "F1 spawns a full-Life normal enemy at level %d" % level)
+			and is_equal_approx(enemy.health, life), "The fixture has full Life for a normal enemy at level %d" % level)
 		_check(life > previous_life and damage > previous_damage,
 			"Level %d increases both combat stats (%.2f Life, %.2f Attack Damage)" % [level, life, damage])
 		if level == 1:
@@ -72,12 +71,12 @@ func _check_level_progression() -> void:
 func _check_weapon_progression() -> void:
 	var starter := await _count_real_swings(1)
 	_check(starter.defeated and starter.hits >= 2 and starter.hits <= 7,
-		"The level 1 Thrall remains a short fight for a level 1 starter (%d swings)" % starter.hits)
+		"The level 1 target remains a short fight for a level 1 starter (%d swings)" % starter.hits)
 	var level_ten_reference := await _count_real_swings(10, 10, 1)
 	var level_ten_gap := await _count_real_swings(10, 1, 3)
 	_check(level_ten_reference.first_damage > 0.0 and level_ten_gap.hits == 3 and not level_ten_gap.defeated
 		and is_zero_approx(level_ten_gap.total_damage),
-		"A level 1 starter can contact a level 10 Thrall but its damage rounds to zero")
+		"A level 1 starter can contact a level 10 target but its damage rounds to zero")
 	var practice: RefCounted = _game._training_inventory
 	var early_rapier := Items.training_weapon_item("funeral_rapier", EARLY_RAPIER_ID)
 	if not _check(practice.add_item(early_rapier) and practice.equip_item(StringName(EARLY_RAPIER_ID), "main_hand").is_empty()
@@ -116,7 +115,7 @@ func _find_rapier_from_level_stock() -> Dictionary:
 
 
 func _count_real_swings(level: int, player_level := 1, hit_limit := 60) -> Dictionary:
-	var enemy := await _spawn_thrall(level, player_level)
+	var enemy := await _spawn_target(level, player_level)
 	if enemy == null:
 		return {"hits": 0, "seconds": 0.0, "first_damage": 0.0, "total_damage": 0.0, "defeated": false}
 	enemy.set_physics_process(false)
@@ -153,7 +152,7 @@ func _check_guard_pressure() -> void:
 
 
 func _measure_first_block(level: int) -> float:
-	var enemy := await _spawn_thrall(level)
+	var enemy := await _spawn_target(level)
 	if enemy == null:
 		return -1.0
 	_aim_duel(enemy)
@@ -171,7 +170,7 @@ func _check_training_progression_isolation() -> void:
 	var campaign_before: Dictionary = _game.progression.snapshot()
 	_check(_game._training_progression.xp == 0 and campaign_before.level == 1 and campaign_before.xp == 0,
 		"Live arena kills and player level overrides grant no campaign experience")
-	await _spawn_thrall(HIGH_LEVEL, HIGH_LEVEL)
+	await _spawn_target(HIGH_LEVEL, HIGH_LEVEL)
 	_game._open_inventory("inventory")
 	var allocate := _game.inventory_ui.find_child("Strength", true, false).get_node_or_null("Controls/Allocate") as Button
 	if _check(is_instance_valid(allocate) and not allocate.disabled, "Training character sheet offers level-earned points"):
@@ -185,7 +184,7 @@ func _check_training_progression_isolation() -> void:
 		"Leaving Training restores the campaign player's own level, XP and attributes")
 
 
-func _spawn_thrall(level: int, player_level := 1) -> CharacterBody3D:
+func _spawn_target(level: int, player_level := 1) -> CharacterBody3D:
 	_game._reset_training_combat()
 	for pressed in [true, false]:
 		var event := InputEventKey.new()
@@ -197,20 +196,15 @@ func _spawn_thrall(level: int, player_level := 1) -> CharacterBody3D:
 	await _ticks(3)
 	if not _check(_game.training_roster.is_open(), "F1 opens the production arena roster"):
 		return null
-	var level_selector := _game.training_roster.find_child("EnemyLevel", true, false) as SpinBox
 	var player_level_selector := _game.training_roster.find_child("PlayerLevel", true, false) as SpinBox
-	var thrall_card := _game.training_roster.find_child("Enemy%d" % THRALL_ID, true, false) as Button
 	player_level_selector.get_line_edit().text = str(player_level)
 	player_level_selector.apply()
-	level_selector.get_line_edit().text = str(level)
-	thrall_card.pressed.emit()
+	_game._close_training_roster()
 	if not _check(_player.combat_ability_level() == player_level, "F1 applies independent player level %d" % player_level):
 		return null
-	for actor: Node in _game._training_actors.get_children():
-		if actor is Enemy:
-			return actor
-	_check(false, "The roster should create a real Grave Thrall")
-	return null
+	var actor := CombatActor.new_actor()
+	_game._prepare_training_enemy(actor, level, "normal", [] as Array[String], ARENA_ENEMY_POINT)
+	return actor
 
 
 func _aim_duel(enemy: CharacterBody3D) -> void:

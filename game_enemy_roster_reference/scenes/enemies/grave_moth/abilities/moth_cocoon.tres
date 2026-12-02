@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3 uid="uid://c3rwpe0tjtqyq"]
+
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Script" uid="uid://vwpgt8m4nfgc" path="res://data/combat/effect_definition.gd" id="2_qowya"]
+[ext_resource type="Texture2D" path="res://scenes/enemies/grave_moth/abilities/icons/moth_cocoon.tres" id="icon_art"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 8
+cocoon_hatch_seconds = 4.0
+cocoon_health_fraction = 0.34
+
+[resource]
+resource_name = "Metamorphosis"
+script = ExtResource("1_definition")
+delivery = SubResource("DeliveryRecord")
+id = &"moth_cocoon"
+display_name = "Metamorphosis"
+icon = ExtResource("icon_art")
+icon_key = "cocoon"
+description = "Forms a cocoon upon defeat and revives stronger if it hatches. Destroy the cocoon to finish the kill."
+action_key = "cocoon"

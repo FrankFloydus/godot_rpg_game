@@ -1,8 +1,8 @@
 extends SceneTree
 ## Targets the longer visual acquisition range and the old ambush wall bypass.
 
-const Game := preload("res://main.tscn")
-const Catalog := preload("res://combat/enemies/enemy_catalog.gd")
+const Game := preload("res://scenes/game/main.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
 
 var _game: Node3D
 var _checks := 0
@@ -20,18 +20,19 @@ func _run() -> void:
 	_game._create_character(0, "Perception Tester")
 	_game._enter_training_ground()
 	await _ticks(6)
-	await _check_approach(0, 14.0, false, &"graveknife_cut")
-	await _check_approach(1, 16.4, true, &"ossuary_shot")
+	await _check_approach(false, 14.0, false)
+	await _check_approach(true, 16.4, true)
 	await _check_around_a_wall()
 	_game.free()
 	await _ticks(2)
-	print("Hearth Below enemy vision: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game enemy vision: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
-func _check_approach(archetype: int, distance: float, corridor: bool, attack: StringName) -> void:
-	var enemy := _spawn(archetype, Vector3(0.0, 0.05, -distance * 0.5),
+func _check_approach(ranged: bool, distance: float, corridor: bool) -> void:
+	var enemy := _spawn(ranged, Vector3(0.0, 0.05, -distance * 0.5),
 		Vector3(0.0, 0.05, distance * 0.5), corridor)
+	var attack: StringName = enemy.ability_loadout[0].id
 	var starting_position := enemy.position
 	await _ticks(22)
 	_check(enemy._engaged and enemy._sight, "%s notices a clear player at %.1f m" % [enemy.display_name, distance])
@@ -56,7 +57,7 @@ func _check_around_a_wall() -> void:
 	collider.shape = box
 	wall.add_child(collider)
 	_game.training_ground.add_child(wall)
-	var enemy := _spawn(0, Vector3(0.0, 0.05, -2.3), Vector3(0.0, 0.05, 2.3), false)
+	var enemy := _spawn(false, Vector3(0.0, 0.05, -2.3), Vector3(0.0, 0.05, 2.3), false)
 	await _ticks(54)
 	_check(not enemy._engaged and not enemy._sight, "A close ambush stays idle behind a solid wall")
 	_game.player.place_at(Vector3(3.4, 0.05, 2.3))
@@ -65,12 +66,12 @@ func _check_around_a_wall() -> void:
 	wall.queue_free()
 
 
-func _spawn(archetype: int, at: Vector3, target: Vector3, corridor: bool) -> CharacterBody3D:
+func _spawn(ranged: bool, at: Vector3, target: Vector3, corridor: bool) -> CharacterBody3D:
 	_game._reset_training_combat()
 	_game.player.place_at(target)
 	_game.player.restore_full()
 	_game._combat_events.clear()
-	var enemy := Catalog.instantiate(archetype)
+	var enemy := CombatActor.new_actor(ranged)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 8491
 	enemy.setup(_game.player, 1, "normal", rng, Callable(_game.training_ground, "navigation_route"))

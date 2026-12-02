@@ -1,0 +1,108 @@
+extends SceneTree
+## Targets the longer visual acquisition range and the old ambush wall bypass.
+
+const Game := preload("res://scenes/game/main.tscn")
+const Catalog := preload("res://script/catalogs/enemy_catalog.gd")
+const AbilityDefinition := preload("res://data/combat/ability_definition.gd")
+const CrossbowShot := preload("res://scenes/enemies/gutter_marksman/abilities/crossbow_shot.tres")
+
+var _game: Node3D
+var _checks := 0
+var _failures := 0
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	_game = Game.instantiate()
+	_game.save_enabled = false
+	root.add_child(_game)
+	_game._create_character(0, "Perception Tester")
+	_game._enter_training_ground()
+	await _ticks(6)
+	await _check_approach(0, 14.0, false, &"graveknife_cut")
+	await _check_approach(8, 16.4, true, &"crossbow_shot", CrossbowShot)
+	await _check_around_a_wall()
+	_game.free()
+	await _ticks(2)
+	print("Godot_RPG_Game enemy vision: %d checks, %d failures" % [_checks, _failures])
+	quit(0 if _failures == 0 else 1)
+
+
+func _check_approach(archetype: int, distance: float, corridor: bool, attack: StringName,
+		ability: AbilityDefinition = null) -> void:
+	var enemy := _spawn(archetype, Vector3(0.0, 0.05, -distance * 0.5),
+		Vector3(0.0, 0.05, distance * 0.5), corridor, ability)
+	var starting_position := enemy.position
+	await _ticks(22)
+	_check(enemy._engaged and enemy._sight, "%s notices a clear player at %.1f m" % [enemy.display_name, distance])
+	var attacked := false
+	for frame in 430:
+		if _started(attack):
+			attacked = true
+			break
+		await _ticks(1)
+	_check(attacked and enemy.position.distance_to(starting_position) > 2.0,
+		"%s pursues from long range and uses its authored attack" % enemy.display_name)
+
+
+func _check_around_a_wall() -> void:
+	var wall := StaticBody3D.new()
+	wall.position.y = 1.5
+	wall.collision_layer = 1
+	wall.collision_mask = 0
+	var collider := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(2.5, 3.0, 0.32)
+	collider.shape = box
+	wall.add_child(collider)
+	_game.training_ground.add_child(wall)
+	var enemy := _spawn(0, Vector3(0.0, 0.05, -2.3), Vector3(0.0, 0.05, 2.3), false)
+	await _ticks(54)
+	_check(not enemy._engaged and not enemy._sight, "A close ambush stays idle behind a solid wall")
+	_game.player.place_at(Vector3(3.4, 0.05, 2.3))
+	await _ticks(25)
+	_check(enemy._engaged and enemy._sight, "The ambush wakes when the player rounds the edge")
+	wall.queue_free()
+
+
+func _spawn(archetype: int, at: Vector3, target: Vector3, corridor: bool,
+		ability: AbilityDefinition = null) -> CharacterBody3D:
+	_game._reset_training_combat()
+	_game.player.place_at(target)
+	_game.player.restore_full()
+	_game._combat_events.clear()
+	var enemy := Catalog.instantiate(archetype)
+	if ability != null:
+		enemy.ability_loadout = [ability] as Array[AbilityDefinition]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8491
+	enemy.setup(_game.player, 1, "normal", rng, Callable(_game.training_ground, "navigation_route"))
+	enemy.configure_encounter(0, true, 6.0, PackedVector3Array(), 18.0 if corridor else 16.0)
+	enemy.configure_ai(_game._training_encounter, _game._training_pressure)
+	enemy.combat_event.connect(_game._record_combat_event)
+	enemy.position = at
+	_game._training_actors.add_child(enemy)
+	return enemy
+
+
+func _started(ability: StringName) -> bool:
+	for event: Dictionary in _game._combat_events:
+		if event.get("kind") == &"cast_start" and event.get("ability_id") == ability:
+			return true
+	return false
+
+
+func _ticks(count: int) -> void:
+	for frame in count:
+		await physics_frame
+		await process_frame
+
+
+func _check(condition: bool, label: String) -> void:
+	_checks += 1
+	if not condition:
+		_failures += 1
+		push_error(label)

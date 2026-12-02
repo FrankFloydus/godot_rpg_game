@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c33r5yeiwk5ma"]
+
+[ext_resource type="Script" uid="uid://c0yipwfytekt3" path="res://scenes/locations/dungeon_preview/dungeon_preview.gd" id="1_preview"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.018, 0.021, 0.027, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.66, 0.69, 0.75, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.29
+tonemap_mode = 2
+tonemap_white = 3.0
+ssao_enabled = true
+ssao_radius = 0.75
+ssao_intensity = 1.1
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.19, 0.21, 0.24, 1)
+fog_density = 0.18
+fog_sky_affect = 0.0
+fog_depth_begin = 3.5
+fog_depth_end = 21.0
+adjustment_enabled = true
+adjustment_saturation = 0.82
+
+[node name="DungeonPreview" type="Node3D" unique_id=333428110]
+script = ExtResource("1_preview")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=481167821]
+environment = SubResource("Environment_preview")
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="." unique_id=452075772]
+transform = Transform3D(0.92718387, 0.295194, -0.23063084, 0, 0.6156615, 0.7880107, 0.37460658, -0.7306308, 0.5708314, 0, 0, 0)
+light_color = Color(0.86, 0.89, 0.94, 1)
+light_energy = 0.18
+shadow_enabled = true
+directional_shadow_max_distance = 130.0
+
+[node name="OverviewCamera" type="Camera3D" parent="." unique_id=848554878]
+transform = Transform3D(0.8, -0.5257294, 0.28915104, 0, 0.48191842, 0.87621576, -0.59999996, -0.7009726, 0.38553476, 56.42125, 73.37349, 42.228333)
+projection = 1
+size = 85.2
+far = 500.0
+
+[node name="EntranceCamera" type="Camera3D" parent="." unique_id=32621502]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 44, 1.65, 4)
+fov = 72.0
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=218632758]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 44, 0.04, 4)

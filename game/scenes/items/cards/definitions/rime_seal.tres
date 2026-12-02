@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://7wn3or188n8q"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Resource" uid="uid://datikky5ifl1p" path="res://shared/combat/effects/chilled.tres" id="effect1"]
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 0.32
+duration = 4.0
+area = 4.0
+
+[resource]
+resource_name = "Rime Seal"
+script = ExtResource("1_card")
+id = &"rime_seal"
+display_name = "Rime Seal"
+description = "Chill nearby enemies within 4 m for 4 seconds. Training Ground only."
+art_index = 4
+training_only = true
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1")])

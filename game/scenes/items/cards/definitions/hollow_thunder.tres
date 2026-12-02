@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://78obkkr0brg5"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Resource" path="res://shared/combat/effects/lightning_damage.tres" id="effect1"]
+[ext_resource type="Resource" path="res://shared/combat/effects/stun_buildup.tres" id="effect2"]
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 4.0
+area = 7.0
+weapon_damage_multiplier = 3.2
+
+[sub_resource type="Resource" id="EffectItem2"]
+script = ExtResource("2_application")
+effect = ExtResource("effect2")
+magnitude = 100.0
+area = 7.0
+damaging_hit_only = true
+
+[resource]
+resource_name = "Hollow Thunder"
+script = ExtResource("1_card")
+id = &"hollow_thunder"
+display_name = "Hollow Thunder"
+description = "Deal 320% average weapon damage + 4 as Lightning and apply 100 stun buildup within 7 m."
+art_index = 9
+rarity = "legendary"
+minimum_depth = 9
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1"), SubResource("EffectItem2")])

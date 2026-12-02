@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3 uid="uid://dxmy0c7kvml6b"]
+
+[ext_resource type="Script" uid="uid://yt3kntyl08ws" path="res://data/combat/caster_legendary_rules.gd" id="1"]
+
+[resource]
+resource_name = "Staff Legendary Effects"
+script = ExtResource("1")

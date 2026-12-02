@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/saltjaw_croaker/saltjaw_croaker_ai.gd" id="1_ai"]
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="2_ability_def"]
+[ext_resource type="Resource" path="res://scenes/enemies/saltjaw_croaker/abilities/saltjaw_split_spit.tres" id="3_spit"]
+[ext_resource type="Resource" path="res://scenes/enemies/saltjaw_croaker/abilities/saltjaw_belly_drop.tres" id="4_drop"]
+[ext_resource type="Script" path="res://shared/combat/enemies/enemy_model.gd" id="5_enemy_model"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/saltjaw_croaker/models/saltjaw_croaker.glb" id="6_skin"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/saltjaw_croaker/saltjaw_croaker_motion.tres" id="7_motion"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.45
+height = 0.96
+
+[node name="SaltjawCroaker" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+floor_snap_length = 0.22
+script = ExtResource("1_ai")
+base_life = 13.0
+base_attack_damage = 2.05
+base_move_speed = 2.64
+ability_loadout = Array[ExtResource("2_ability_def")]([ExtResource("3_spit"), ExtResource("4_drop")])
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("5_enemy_model")
+
+[node name="Rig" parent="Model" instance=ExtResource("6_skin")]
+
+[node name="AnimationPlayer" parent="Model/Rig" index="1"]
+libraries/ = ExtResource("7_motion")
+
+[editable path="Model/Rig"]

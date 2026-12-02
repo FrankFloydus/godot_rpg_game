@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+floor_warning = true
+start_range = 6.1
+reach = 6.1
+half_angle = 33.0
+
+[resource]
+resource_name = "Sevenfold Volley"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"sevenfold_volley"
+display_name = "Sevenfold Volley"
+icon_key = "volley"
+description = "Seven mouths draw back and each fires one glob of venom. The fixed fan is hardest to dodge up close."
+action_key = "sevenfold_volley"
+damage_type = "poison"
+windup = 1.04
+recovery = 1.42
+cooldown = 3.15
+damage_multiplier = 1.20
+execution_profile = {
+"speed": 10.9
+}

@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/marrow_kite/marrow_kite_ai.gd" id="AI"]
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Resource" path="res://scenes/enemies/marrow_kite/abilities/marrow_kite_husk_scissor.tres" id="Scissor"]
+[ext_resource type="Resource" path="res://scenes/enemies/marrow_kite/abilities/marrow_kite_crooked_recall.tres" id="Recall"]
+[ext_resource type="Script" path="res://shared/combat/enemies/enemy_model.gd" id="Model"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/marrow_kite/models/marrow_kite.glb" id="Rig"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/marrow_kite/marrow_kite_motion.tres" id="Motion"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.46
+height = 1.73
+
+[node name="OssuaryShrike" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+floor_snap_length = 0.26
+script = ExtResource("AI")
+base_life = 17.7
+base_attack_damage = 3.27
+base_move_speed = 2.92
+stun_threshold = 91.0
+turn_speed = 640.0
+ability_loadout = Array[ExtResource("Ability")]([ExtResource("Scissor"), ExtResource("Recall")])
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.865, 0)
+shape = SubResource("Body")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("Model")
+metadata/ragdoll_visual_only_branches = Array[StringName]([&"Bill", &"WingTipLeft", &"WingTipRight"])
+
+[node name="Rig" parent="Model" instance=ExtResource("Rig")]
+
+[node name="AnimationPlayer" parent="Model/Rig" index="1"]
+libraries/ = ExtResource("Motion")
+
+[editable path="Model/Rig"]

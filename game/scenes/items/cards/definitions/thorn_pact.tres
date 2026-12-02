@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://c5j0h87638j4g"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Resource" path="res://shared/combat/effects/physical_damage.tres" id="effect1"]
+[ext_resource type="Resource" path="res://shared/combat/effects/rooted.tres" id="effect2"]
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 0.0
+area = 4.0
+weapon_damage_multiplier = 1.6
+
+[sub_resource type="Resource" id="EffectItem2"]
+script = ExtResource("2_application")
+effect = ExtResource("effect2")
+magnitude = 1.0
+duration = 3.0
+area = 4.0
+damaging_hit_only = true
+
+[resource]
+resource_name = "Thorn Pact"
+script = ExtResource("1_card")
+id = &"thorn_pact"
+display_name = "Thorn Pact"
+description = "Deal 160% average weapon damage as Physical within 4 m. Root for 3 s."
+art_index = 7
+rarity = "rare"
+minimum_depth = 4
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1"), SubResource("EffectItem2")])

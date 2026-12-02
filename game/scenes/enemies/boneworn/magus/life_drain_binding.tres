@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyAbilityBinding" format=3 uid="uid://bbsu3c1qaab5d"]
+
+[ext_resource type="Script" uid="uid://b2vc3wrll5wfd" path="res://data/combat/enemy_ability_binding.gd" id="1_source"]
+[ext_resource type="Resource" uid="uid://dvgjgyudns34m" path="res://scenes/enemies/boneworn/magus/life_drain.tres" id="2_ability"]
+
+[resource]
+resource_name = "Boneworn Magus Life Drain binding"
+script = ExtResource("1_source")
+ability = ExtResource("2_ability")
+cast_bone = &"life_drain_origin"
+channel_bone = &"life_drain_origin"
+windup_clip = &"Life Drain Windup"
+channel_clip = &"Life Drain Channel"

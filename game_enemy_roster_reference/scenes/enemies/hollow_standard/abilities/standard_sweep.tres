@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+floor_warning = true
+start_range = 2.53
+reach = 2.75
+half_angle = 66.0
+
+[resource]
+resource_name = "Standard Sweep"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"standard_sweep"
+display_name = "Standard Sweep"
+icon_key = "sweep"
+description = "Drags the blade of its standard through the marked arc. Step around the flank or beyond the tip."
+action_key = "standard_sweep"
+damage_type = "physical"
+windup = 0.68
+recovery = 0.98
+damage_multiplier = 1.26
+stun_buildup = 22.0

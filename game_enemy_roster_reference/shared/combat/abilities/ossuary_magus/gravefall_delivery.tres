@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityDelivery" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ossuary_magus/magus_meteor_storm.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://shared/combat/effects/enemy_telegraph.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ossuary_magus/magus_falling_meteor.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ossuary_magus/magus_meteor_impact.tscn" id="5"]
+
+[resource]
+resource_name = "Gravefall delivery"
+script = ExtResource("1")
+kind = 6
+start_range = 10.5
+reach = 2.0
+barrage_scene = ExtResource("2")
+warning_scene = ExtResource("3")
+meteor_scene = ExtResource("4")
+impact_scene = ExtResource("5")
+meteor_count = 6
+meteor_interval = 0.7999999999999999
+impact_warning = 0.8
+attack_cost = 1.15

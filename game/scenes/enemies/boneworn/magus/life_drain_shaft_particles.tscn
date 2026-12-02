@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" uid="uid://cdv5decapjp38" path="res://scenes/enemies/boneworn/magus/life_drain_shaft_process.gdshader" id="1_process"]
+[ext_resource type="Shader" uid="uid://bbc0u2pqfd47d" path="res://scenes/enemies/boneworn/magus/life_drain_shaft_draw.gdshader" id="2_draw"]
+
+[sub_resource type="ShaderMaterial" id="ShaftProcess"]
+resource_local_to_scene = true
+shader = ExtResource("1_process")
+
+[sub_resource type="ShaderMaterial" id="ShaftDraw"]
+shader = ExtResource("2_draw")
+
+[sub_resource type="QuadMesh" id="ShaftQuad"]
+material = SubResource("ShaftDraw")
+size = Vector2(2, 2)
+
+[node name="Shaft" type="GPUParticles3D"]
+cast_shadow = 0
+amount = 192
+lifetime = 8.0
+preprocess = 0.017
+explosiveness = 1.0
+local_coords = true
+fixed_fps = 0
+visibility_aabb = AABB(-0.45, -0.45, -32, 0.9, 0.9, 32.45)
+process_material = SubResource("ShaftProcess")
+draw_pass_1 = SubResource("ShaftQuad")

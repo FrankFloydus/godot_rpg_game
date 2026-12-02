@@ -1,0 +1,9 @@
+{
+  "name": "godot-rpg-game",
+  "version": "1.0.0",
+  "description": "Godot_RPG_Game workflows for the Godot Workbench, Blender animation, rigging, and texture authoring.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Godot_RPG_Game"
+  }
+}

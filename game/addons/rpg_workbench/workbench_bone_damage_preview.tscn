@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_bone_damage_preview.gd" id="1_preview"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.11, 0.12, 0.145, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.9, 0.92, 0.98, 1)
+ambient_light_energy = 0.78
+
+[node name="BoneDamagePreview" type="PanelContainer"]
+custom_minimum_size = Vector2(188, 350)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"WorkbenchCard"
+script = ExtResource("1_preview")
+
+[node name="ViewportFrame" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+clip_contents = true
+
+[node name="View" type="SubViewportContainer" parent="ViewportFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="Stage" type="SubViewport" parent="ViewportFrame/View"]
+unique_name_in_owner = true
+own_world_3d = true
+gui_disable_input = true
+size = Vector2i(250, 350)
+msaa_3d = 1
+render_target_update_mode = 2
+
+[node name="ModelRoot" type="Node3D" parent="ViewportFrame/View/Stage"]
+unique_name_in_owner = true
+
+[node name="Environment" type="WorldEnvironment" parent="ViewportFrame/View/Stage"]
+environment = SubResource("Environment_preview")
+
+[node name="Key" type="DirectionalLight3D" parent="ViewportFrame/View/Stage"]
+rotation_degrees = Vector3(-29, 154, 0)
+light_energy = 1.25
+
+[node name="Fill" type="DirectionalLight3D" parent="ViewportFrame/View/Stage"]
+rotation_degrees = Vector3(-18, -147, 0)
+light_energy = 0.48
+
+[node name="Camera" type="Camera3D" parent="ViewportFrame/View/Stage"]
+unique_name_in_owner = true
+current = true
+projection = 1
+size = 2.1
+near = 0.03
+
+[node name="Markers" type="Control" parent="ViewportFrame"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Empty" type="Label" parent="ViewportFrame"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"WorkbenchMuted"
+text = "No renderable model preview"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

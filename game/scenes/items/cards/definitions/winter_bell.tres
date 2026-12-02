@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://dmp14n1k0xlnq"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Resource" path="res://shared/combat/effects/cold_damage.tres" id="effect1"]
+[ext_resource type="Resource" uid="uid://datikky5ifl1p" path="res://shared/combat/effects/chilled.tres" id="effect2"]
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 0.0
+area = 5.0
+weapon_damage_multiplier = 1.4
+
+[sub_resource type="Resource" id="EffectItem2"]
+script = ExtResource("2_application")
+effect = ExtResource("effect2")
+magnitude = 0.32
+duration = 4.0
+area = 5.0
+damaging_hit_only = true
+
+[resource]
+resource_name = "Winter Bell"
+script = ExtResource("1_card")
+id = &"winter_bell"
+display_name = "Winter Bell"
+description = "Deal 140% average weapon damage as Cold within 5 m. Chill for 4 s."
+art_index = 4
+rarity = "magic"
+minimum_depth = 2
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1"), SubResource("EffectItem2")])

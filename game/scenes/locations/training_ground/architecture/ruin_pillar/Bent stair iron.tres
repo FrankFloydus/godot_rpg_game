@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cv1knni3rmes5"]
+
+[ext_resource type="Texture2D" uid="uid://bduw3mkyoi1m4" path="res://scenes/locations/training_ground/architecture/ruin_pillar/training_ruin_pillar_hammered_iron.jpg" id="1_shjb0"]
+
+[resource]
+resource_name = "Bent stair iron"
+cull_mode = 2
+albedo_texture = ExtResource("1_shjb0")
+metallic_specular = 0.0
+metadata/_gltf_primary_texture_coord = 0

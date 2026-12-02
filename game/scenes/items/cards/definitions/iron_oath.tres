@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://23cfvelg7opc"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Resource" path="res://shared/combat/effects/empowered_strikes.tres" id="effect1"]
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 0.35
+duration = 20.0
+charges = 3
+
+[resource]
+resource_name = "Iron Oath"
+script = ExtResource("1_card")
+id = &"iron_oath"
+display_name = "Iron Oath"
+description = "Your next 3 landed attacks deal 35% more damage. Expires after 20 s."
+art_index = 2
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1")])

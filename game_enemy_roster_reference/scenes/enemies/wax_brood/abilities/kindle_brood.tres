@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/flame_offering.tres" id="2_icon"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+[ext_resource type="Resource" path="res://shared/combat/effects/standard_ability_projectile.tres" id="ProjectilePreset"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 2
+projectile = ExtResource("ProjectilePreset")
+start_range = 8.5
+reach = 8.5
+projectile_speed = 10.0
+
+[resource]
+resource_name = "Kindle Brood"
+script = ExtResource("1_definition")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"kindle_brood"
+display_name = "Kindle Brood"
+icon = ExtResource("2_icon")
+icon_key = "fan"
+description = "Hatches up to two waxlings. They chase briefly and stop to light a fuse. Strike them apart before they flare, or leave the marked area. Any surviving waxlings go cold if the hive dies."
+action_key = "kindle_brood"
+damage_type = "fire"
+windup = 0.63
+recovery = 0.87
+cooldown = 5.5
+damage_multiplier = 0.0

@@ -1,0 +1,210 @@
+[gd_resource type="Resource" script_class="EnemyRagdollProfile" format=3 uid="uid://g00kulmmc553"]
+
+[ext_resource type="Script" uid="uid://vvmvmccmqfs6" path="res://data/presentation/enemy_ragdoll_body.gd" id="1_body"]
+[ext_resource type="Script" uid="uid://bghbfg657iani" path="res://data/presentation/enemy_ragdoll_profile.gd" id="2_profile"]
+
+[sub_resource type="Resource" id="pelvis"]
+script = ExtResource("1_body")
+bone = &"root.x"
+offset = Vector3(0, 0.132, 0)
+radius = 0.129
+height = 0.342
+mass = 5.0
+followers = Array[StringName]([&"spine_01.x"])
+
+[sub_resource type="Resource" id="chest"]
+script = ExtResource("1_body")
+bone = &"spine_02.x"
+parent_bone = &"root.x"
+offset = Vector3(0, 0.04, 0)
+radius = 0.121
+height = 0.344
+mass = 5.1
+joint_offset = Vector3(0, -0.131, 0)
+swing_y_degrees = 34.0
+swing_z_degrees = 34.0
+twist_min_degrees = -22.0
+twist_max_degrees = 22.0
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("1_body")
+bone = &"head.x"
+parent_bone = &"spine_02.x"
+combat_region = 1
+offset = Vector3(0, 0.101, 0)
+radius = 0.103
+height = 0.282
+mass = 1.7
+joint_offset = Vector3(0, -0.043, 0)
+swing_y_degrees = 37.0
+swing_z_degrees = 37.0
+twist_min_degrees = -26.0
+twist_max_degrees = 26.0
+
+[sub_resource type="Resource" id="upper_arm_left"]
+script = ExtResource("1_body")
+bone = &"arm_stretch.l"
+parent_bone = &"spine_02.x"
+radius = 0.057
+height = 0.281
+mass = 1.55
+joint_offset = Vector3(0, -0.122, 0)
+swing_y_degrees = 63.0
+swing_z_degrees = 63.0
+twist_min_degrees = -28.0
+twist_max_degrees = 28.0
+followers = Array[StringName]([&"c_arm_twist_offset.l"])
+
+[sub_resource type="Resource" id="forearm_left"]
+script = ExtResource("1_body")
+bone = &"forearm_stretch.l"
+parent_bone = &"arm_stretch.l"
+offset = Vector3(0, 0.109, 0)
+radius = 0.045
+height = 0.259
+mass = 1.03
+swing_y_degrees = 62.0
+swing_z_degrees = 62.0
+twist_min_degrees = -14.0
+twist_max_degrees = 14.0
+
+[sub_resource type="Resource" id="hand_left"]
+script = ExtResource("1_body")
+bone = &"hand.l"
+parent_bone = &"forearm_stretch.l"
+offset = Vector3(0, 0.071, 0)
+radius = 0.036
+height = 0.159
+mass = 0.55
+swing_y_degrees = 39.0
+swing_z_degrees = 39.0
+twist_min_degrees = -20.0
+twist_max_degrees = 20.0
+
+[sub_resource type="Resource" id="thigh_left"]
+script = ExtResource("1_body")
+bone = &"thigh_stretch.l"
+parent_bone = &"root.x"
+radius = 0.074
+height = 0.492
+mass = 2.55
+joint_offset = Vector3(0, -0.231, 0)
+swing_y_degrees = 48.0
+swing_z_degrees = 48.0
+twist_min_degrees = -19.0
+twist_max_degrees = 19.0
+followers = Array[StringName]([&"thigh_twist.l", &"c_robe_front.l", &"c_robe_back.l"])
+
+[sub_resource type="Resource" id="shin_left"]
+script = ExtResource("1_body")
+bone = &"leg_stretch.l"
+parent_bone = &"thigh_stretch.l"
+offset = Vector3(0, 0.214, 0)
+radius = 0.052
+height = 0.462
+mass = 1.62
+swing_y_degrees = 57.0
+swing_z_degrees = 57.0
+twist_min_degrees = -11.0
+twist_max_degrees = 11.0
+
+[sub_resource type="Resource" id="foot_left"]
+script = ExtResource("1_body")
+bone = &"foot.l"
+parent_bone = &"leg_stretch.l"
+offset = Vector3(0, 0.095, -0.016)
+rotation_degrees = Vector3(22, 0, 0)
+radius = 0.047
+height = 0.327
+mass = 0.67
+swing_y_degrees = 37.0
+swing_z_degrees = 37.0
+twist_min_degrees = -14.0
+twist_max_degrees = 14.0
+
+[sub_resource type="Resource" id="upper_arm_right"]
+script = ExtResource("1_body")
+bone = &"arm_stretch.r"
+parent_bone = &"spine_02.x"
+radius = 0.057
+height = 0.281
+mass = 1.55
+joint_offset = Vector3(0, -0.122, 0)
+swing_y_degrees = 63.0
+swing_z_degrees = 63.0
+twist_min_degrees = -28.0
+twist_max_degrees = 28.0
+followers = Array[StringName]([&"c_arm_twist_offset.r"])
+
+[sub_resource type="Resource" id="forearm_right"]
+script = ExtResource("1_body")
+bone = &"forearm_stretch.r"
+parent_bone = &"arm_stretch.r"
+offset = Vector3(0, 0.109, 0)
+radius = 0.045
+height = 0.259
+mass = 1.03
+swing_y_degrees = 62.0
+swing_z_degrees = 62.0
+twist_min_degrees = -14.0
+twist_max_degrees = 14.0
+
+[sub_resource type="Resource" id="hand_right"]
+script = ExtResource("1_body")
+bone = &"hand.r"
+parent_bone = &"forearm_stretch.r"
+offset = Vector3(0, 0.071, 0)
+radius = 0.036
+height = 0.159
+mass = 0.55
+swing_y_degrees = 39.0
+swing_z_degrees = 39.0
+twist_min_degrees = -20.0
+twist_max_degrees = 20.0
+
+[sub_resource type="Resource" id="thigh_right"]
+script = ExtResource("1_body")
+bone = &"thigh_stretch.r"
+parent_bone = &"root.x"
+radius = 0.074
+height = 0.492
+mass = 2.55
+joint_offset = Vector3(0, -0.231, 0)
+swing_y_degrees = 48.0
+swing_z_degrees = 48.0
+twist_min_degrees = -19.0
+twist_max_degrees = 19.0
+followers = Array[StringName]([&"thigh_twist.r", &"c_robe_front.r", &"c_robe_back.r"])
+
+[sub_resource type="Resource" id="shin_right"]
+script = ExtResource("1_body")
+bone = &"leg_stretch.r"
+parent_bone = &"thigh_stretch.r"
+offset = Vector3(0, 0.214, 0)
+radius = 0.052
+height = 0.462
+mass = 1.62
+swing_y_degrees = 57.0
+swing_z_degrees = 57.0
+twist_min_degrees = -11.0
+twist_max_degrees = 11.0
+
+[sub_resource type="Resource" id="foot_right"]
+script = ExtResource("1_body")
+bone = &"foot.r"
+parent_bone = &"leg_stretch.r"
+offset = Vector3(0, 0.095, -0.016)
+rotation_degrees = Vector3(22, 0, 0)
+radius = 0.047
+height = 0.327
+mass = 0.67
+swing_y_degrees = 37.0
+swing_z_degrees = 37.0
+twist_min_degrees = -14.0
+twist_max_degrees = 14.0
+
+[resource]
+script = ExtResource("2_profile")
+bodies = Array[ExtResource("1_body")]([SubResource("pelvis"), SubResource("chest"), SubResource("head"), SubResource("upper_arm_left"), SubResource("forearm_left"), SubResource("hand_left"), SubResource("thigh_left"), SubResource("shin_left"), SubResource("foot_left"), SubResource("upper_arm_right"), SubResource("forearm_right"), SubResource("hand_right"), SubResource("thigh_right"), SubResource("shin_right"), SubResource("foot_right")])
+linear_damp = 0.8
+angular_damp = 3.8

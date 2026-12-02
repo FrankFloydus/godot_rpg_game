@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3 uid="uid://bryc12dxvkyp2"]
+
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Script" uid="uid://bhtfhm1ksm0i8" path="res://data/combat/ability_impact_action.gd" id="1_ry7hi"]
+[ext_resource type="Script" uid="uid://vwpgt8m4nfgc" path="res://data/combat/effect_definition.gd" id="2_tbkng"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="3_d77i0"]
+[ext_resource type="Script" uid="uid://ljsngc4f7ls3" path="res://data/combat/ability_cue.gd" id="6_2fu2l"]
+[ext_resource type="Resource" path="res://shared/combat/effects/physical_damage.tres" id="DamageEffect"]
+[ext_resource type="Script" uid="uid://dpmrsp8p3ayhu" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/heavy_attack.tres" id="icon_art"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 9
+
+[sub_resource type="Resource" id="PrimaryDamage"]
+script = ExtResource("3_d77i0")
+effect = ExtResource("DamageEffect")
+magnitude = 0.0
+weapon_damage_multiplier = 1.75
+
+[resource]
+resource_name = "Heavy Attack"
+script = ExtResource("1_definition")
+id = &"heavy_attack"
+display_name = "Heavy Attack"
+icon = ExtResource("icon_art")
+icon_key = "sweep"
+description = "A stronger, wider strike with your equipped melee weapon that can hit nearby enemies."
+effect_applications = Array[ExtResource("3_d77i0")]([SubResource("PrimaryDamage")])
+mana_cost = 3.0
+cooldown = 1.45
+delivery = SubResource("DeliveryRecord")
+uses_effect_items = true
+execution_profile = {
+"heavy": true
+}

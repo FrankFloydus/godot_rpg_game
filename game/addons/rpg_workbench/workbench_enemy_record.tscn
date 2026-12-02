@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_enemy_record.gd" id="1_record"]
+
+[node name="EnemyAbilities" type="VBoxContainer"]
+theme_override_constants/separation = 12
+script = ExtResource("1_record")
+
+[node name="Toolbar" type="HBoxContainer" parent="."]
+theme_override_constants/separation = 8
+
+[node name="AbilityHeading" type="Label" parent="Toolbar"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_type_variation = &"WorkbenchHeading"
+text = "Abilities"
+mouse_filter = 1
+tooltip_text = "Ability presets assigned to this actor."
+
+[node name="AddAbility" type="Button" parent="Toolbar"]
+unique_name_in_owner = true
+text = "Add existing"
+tooltip_text = "Search the shared ability catalogue and assign an existing ability to this actor."
+
+[node name="CreateAbility" type="Button" parent="Toolbar"]
+unique_name_in_owner = true
+text = "Create ability"
+tooltip_text = "Create a standalone ability in the shared editor. Saving that ability adds it to this actor's assignment draft."
+
+[node name="Rule" type="HSeparator" parent="."]
+
+[node name="AbilityRows" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 9
+
+[node name="EmptyLoadout" type="Label" parent="."]
+unique_name_in_owner = true
+theme_type_variation = &"WorkbenchMuted"
+text = "Add an existing ability or create one for this actor."
+autowrap_mode = 3
+
+[node name="AbilityPicker" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+title = "Add ability"
+initial_position = 1
+size = Vector2i(530, 405)
+min_size = Vector2i(370, 310)
+exclusive = true
+transient = true
+ok_button_text = "Add"
+dialog_hide_on_ok = false
+
+[node name="Content" type="VBoxContainer" parent="AbilityPicker"]
+theme_override_constants/separation = 8
+
+[node name="AbilitySearch" type="LineEdit" parent="AbilityPicker/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Search abilities by name or ID"
+tooltip_text = "Filter the abilities that are available to add."
+
+[node name="AbilityPickerList" type="ItemList" parent="AbilityPicker/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Select the shared ability to assign. Double-click to add it."
+
+[node name="AbilityPickerEmpty" type="Label" parent="AbilityPicker/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text = "No available abilities match this search."

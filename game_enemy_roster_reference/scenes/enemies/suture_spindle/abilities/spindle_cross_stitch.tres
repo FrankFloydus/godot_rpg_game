@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.75
+reach = 1.94
+half_angle = 52.0
+
+[resource]
+resource_name = "Needle Cross"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"spindle_cross_stitch"
+display_name = "Needle Cross"
+icon_key = "cut"
+description = "Spreads both hooked forelimbs and carves inward as their tips cross. Step away from the head as the hooks open."
+action_key = "spindle_cross_stitch"
+damage_type = "physical"
+windup = 0.53
+recovery = 0.68
+cooldown = 2.0
+damage_multiplier = 1.00
+stun_buildup = 12.0

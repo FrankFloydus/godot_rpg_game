@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_ragdoll_editor.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://addons/rpg_workbench/workbench_ragdoll_preview.tscn" id="2_preview"]
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_resource_form.gd" id="3_properties"]
+
+[node name="RagdollEditor" type="HSplitContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_script")
+
+[node name="BonesPane" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(245, 0)
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Heading" type="HBoxContainer" parent="BonesPane"]
+layout_mode = 2
+
+[node name="BonesLabel" type="Label" parent="BonesPane/Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bones"
+
+[node name="BodyCount" type="Label" parent="BonesPane/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text = "0 bodies"
+
+[node name="Selection" type="HBoxContainer" parent="BonesPane"]
+layout_mode = 2
+
+[node name="SelectAll" type="Button" parent="BonesPane/Selection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Select All"
+tooltip_text = "Check every bone for the next body generation."
+
+[node name="ClearSelection" type="Button" parent="BonesPane/Selection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear Selection"
+tooltip_text = "Clear inclusion checkboxes. With none checked, Generate All Bodies uses every bone."
+
+[node name="GenerateBodies" type="Button" parent="BonesPane"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchPrimary"
+text = "Generate All Bodies"
+tooltip_text = "Replace this draft's bodies with capsules fitted from the source rig's rest pose. Uses only checked bones when the selection is nonempty."
+
+[node name="BodyActions" type="HBoxContainer" parent="BonesPane"]
+layout_mode = 2
+
+[node name="AddBody" type="Button" parent="BonesPane/BodyActions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add Body"
+tooltip_text = "Fit a body to the highlighted bone and reconnect its branches. Keeps the settings of existing bodies."
+
+[node name="RemoveBody" type="Button" parent="BonesPane/BodyActions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Remove Body"
+tooltip_text = "Remove the highlighted bone's body and reconnect its branches. Keeps the settings of the other bodies."
+
+[node name="BoneTree" type="Tree" parent="BonesPane"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+hide_root = true
+select_mode = 1
+tooltip_text = "Imported skeleton and its authored links across disconnected deform branches. Check bones for generation, or select a row to inspect it."
+
+[node name="StageAndInspector" type="HSplitContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RagdollPreview" parent="StageAndInspector" instance=ExtResource("2_preview")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Inspector" type="VSplitContainer" parent="StageAndInspector"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(365, 0)
+layout_mode = 2
+
+[node name="SimulationSidebar" type="ScrollContainer" parent="StageAndInspector/Inspector"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PropertySidebar" type="VBoxContainer" parent="StageAndInspector/Inspector"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 7
+
+[node name="PropertiesLabel" type="Label" parent="StageAndInspector/Inspector/PropertySidebar"]
+layout_mode = 2
+text = "Properties"
+
+[node name="PropertyScroll" type="ScrollContainer" parent="StageAndInspector/Inspector/PropertySidebar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PropertyContents" type="VBoxContainer" parent="StageAndInspector/Inspector/PropertySidebar/PropertyScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MotionProperties" type="VBoxContainer" parent="StageAndInspector/Inspector/PropertySidebar/PropertyScroll/PropertyContents"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_properties")
+
+[node name="BoneBinding" type="Label" parent="StageAndInspector/Inspector/PropertySidebar/PropertyScroll/PropertyContents"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text_overrun_behavior = 3
+
+[node name="LockBoxProportions" type="CheckButton" parent="StageAndInspector/Inspector/PropertySidebar/PropertyScroll/PropertyContents"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+text = "Lock box proportions"
+tooltip_text = "Change all three box dimensions by the same ratio when one axis is edited."
+
+[node name="Properties" type="VBoxContainer" parent="StageAndInspector/Inspector/PropertySidebar/PropertyScroll/PropertyContents"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_properties")

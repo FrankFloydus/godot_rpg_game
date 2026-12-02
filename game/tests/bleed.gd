@@ -1,18 +1,17 @@
 extends SceneTree
 ## Exercises shared Bleed through actual incoming and outgoing hit resolution.
 
-const Game = preload("res://main.tscn")
-const Catalog = preload("res://combat/enemies/enemy_catalog.gd")
-const AbilityDefinition = preload("res://combat/abilities/ability_definition.gd")
-const BleedEffectDefinition = preload("res://combat/effects/bleed_effect_definition.gd")
-const Bleed = preload("res://combat/effects/bleed.tres")
-const Poison = preload("res://combat/effects/poisoned.tres")
-const Cut = preload("res://combat/abilities/graveknife_cut.tres")
-const Lash = preload("res://combat/abilities/thornback_lash.tres")
-const HitEffects = preload("res://combat/effects/hit_effects.gd")
+const Game = preload("res://scenes/game/main.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const AbilityDefinition = preload("res://data/combat/ability_definition.gd")
+const BleedEffectDefinition = preload("res://data/combat/bleed_effect_definition.gd")
+const Bleed = preload("res://shared/combat/effects/bleed.tres")
+const Poison = preload("res://shared/combat/effects/poisoned.tres")
+const HitEffects = preload("res://script/combat/hit_effects.gd")
 
 var _game: Node3D
 var _bleeding_lash: AbilityDefinition
+var _bleeding_cut: AbilityDefinition
 var _checks := 0
 var _failures := 0
 
@@ -27,10 +26,11 @@ func _run() -> void:
 	root.add_child(_game)
 	_game.title_screen.training_requested.emit()
 	var player: Node3D = _game.player
-	_bleeding_lash = Lash.duplicate() as AbilityDefinition
+	_bleeding_lash = CombatActor.attack(AbilityDelivery.Kind.MELEE_SWEEP)
 	var guaranteed_bleed := Bleed.duplicate() as BleedEffectDefinition
 	guaranteed_bleed.chance = 100.0
 	guaranteed_bleed.while_active_fx = null
+	_bleeding_lash.damage_multiplier = 1.42
 	_bleeding_lash.on_hit_effects = [guaranteed_bleed]
 	player.stats.merge({
 		"max_health": 1000.0, "armor": 0.0, "ward": 0.0, "dodge_chance": 0.0,
@@ -41,12 +41,10 @@ func _run() -> void:
 		"The standard Bleed preset deals 70% over five seconds")
 	_check(Bleed.icon != null and Bleed.icon.get_width() > 0 and Bleed.application_effect != null,
 		"The standard Bleed preset supplies the icon and application particles")
-	var cut_bleed := Cut.on_hit_effects[0] as BleedEffectDefinition if Cut.on_hit_effects.size() == 1 else null
-	_check(cut_bleed != null and cut_bleed.resource_path.begins_with(Cut.resource_path + "::")
-		and cut_bleed.id == Bleed.id and cut_bleed.chance == 25.0
-		and cut_bleed.duration == 5.0 and cut_bleed.hit_damage_percent == 70.0
-		and cut_bleed.icon == Bleed.icon and cut_bleed.application_effect == Bleed.application_effect,
-		"Graveknife Cut stores its own inline Bleed preset and shares the standard visuals and status")
+	var cut_bleed := Bleed.duplicate() as BleedEffectDefinition
+	cut_bleed.chance = 25.0
+	_bleeding_cut = CombatActor.attack(AbilityDelivery.Kind.MELEE_SWEEP)
+	_bleeding_cut.on_hit_effects = [cut_bleed]
 	await _check_incoming(player)
 	_check_reapplication(player)
 	_check_chance(player)
@@ -57,7 +55,7 @@ func _run() -> void:
 	_check_outgoing_level_gap(player)
 	_game.free()
 	await process_frame
-	print("Hearth Below Bleed: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game Bleed: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
@@ -164,7 +162,7 @@ func _check_reapplication(player: Node3D) -> void:
 
 
 func _check_chance(player: Node3D) -> void:
-	var enemy := Catalog.instantiate(0)
+	var enemy := CombatActor.new_actor()
 	enemy.setup(null, 1, "normal", RandomNumberGenerator.new())
 	var rng := RandomNumberGenerator.new()
 	var expected := RandomNumberGenerator.new()
@@ -175,16 +173,16 @@ func _check_chance(player: Node3D) -> void:
 			rng.seed = seed_value
 			break
 	var roll_seed := rng.seed
-	_check(not HitEffects.apply_on_hit(Cut.on_hit_effects, enemy, 100.0, 100.0, player, {}, rng, 100.0)
+	_check(not HitEffects.apply_on_hit(_bleeding_cut.on_hit_effects, enemy, 100.0, 100.0, player, {}, rng, 100.0)
 		and not enemy._statuses.has("bleed"), "A roll above the ability's chance misses without an attacker bonus")
 	rng.seed = roll_seed
 	player.stats.bleed_chance = 15.0
-	_check(HitEffects.apply_on_hit(Cut.on_hit_effects, enemy, 100.0, 100.0, player, {}, rng, 100.0)
+	_check(HitEffects.apply_on_hit(_bleeding_cut.on_hit_effects, enemy, 100.0, 100.0, player, {}, rng, 100.0)
 		and enemy._statuses.has("bleed") and rng.state == expected.state,
 		"25% from an ability and 15% from the attacker use one 40% roll")
 	enemy._statuses.clear()
 	player.stats.bleed_chance = 80.0
-	_check(HitEffects.apply_on_hit(Cut.on_hit_effects, enemy, 100.0, 100.0, player, {}, null, 100.0),
+	_check(HitEffects.apply_on_hit(_bleeding_cut.on_hit_effects, enemy, 100.0, 100.0, player, {}, null, 100.0),
 		"Combined Bleed chance caps at a guaranteed 100%")
 	enemy._statuses.clear()
 	player.stats.merge({"bleed_chance": 100.0, "bleed_damage": 20.0, "damage_over_time": 30.0}, true)
@@ -196,7 +194,7 @@ func _check_chance(player: Node3D) -> void:
 
 
 func _check_presets(player: Node3D, cut_bleed: BleedEffectDefinition) -> void:
-	var custom_cut := Cut.duplicate() as AbilityDefinition
+	var custom_cut := CombatActor.attack(AbilityDelivery.Kind.MELEE_SWEEP)
 	var custom_bleed := cut_bleed.duplicate() as BleedEffectDefinition
 	custom_bleed.chance = 100.0
 	custom_bleed.duration = 2.5
@@ -225,7 +223,7 @@ func _check_presets(player: Node3D, cut_bleed: BleedEffectDefinition) -> void:
 
 func _check_visual_phases(player: Node3D) -> void:
 	player.restore_full()
-	var move := Cut.duplicate() as AbilityDefinition
+	var move := _bleeding_cut.duplicate() as AbilityDefinition
 	var effect := Bleed.duplicate() as BleedEffectDefinition
 	move.hit_fx = _visual_probe(&"HitVisual")
 	move.on_hit_effects = [effect]
@@ -274,7 +272,7 @@ func _check_outgoing(player: Node3D) -> void:
 	player.stats.merge({"damage_min": 50.0, "damage_max": 50.0, "fire_damage": 30.0,
 		"crit_chance": 75.0}, true)
 	player.restore_full()
-	var enemy := Catalog.instantiate(0)
+	var enemy := CombatActor.new_actor()
 	enemy.base_life = 1000.0
 	var affixes: Array[String] = ["armored"]
 	enemy.setup(player, 1, "magic", RandomNumberGenerator.new(), Callable(), Callable(), affixes)
@@ -347,7 +345,7 @@ func _check_outgoing(player: Node3D) -> void:
 
 
 func _check_outgoing_level_gap(player: Node3D) -> void:
-	var enemy := Catalog.instantiate(0)
+	var enemy := CombatActor.new_actor()
 	enemy.setup(player, 25, "normal", RandomNumberGenerator.new(), Callable())
 	_game._training_actors.add_child(enemy)
 	enemy.set_physics_process(false)

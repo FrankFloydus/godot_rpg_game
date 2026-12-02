@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shared/combat/effects/enemy_bolt.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="CastMaterial"]
+shader = ExtResource("1")
+
+[sub_resource type="SphereMesh" id="CastMesh"]
+material = SubResource("CastMaterial")
+radial_segments = 12
+rings = 6
+
+[node name="CastLight" type="MeshInstance3D"]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("CastMesh")
+
+[node name="CastGlow" type="OmniLight3D" parent="."]
+top_level = true
+visible = false
+light_energy = 0.12
+light_volumetric_fog_energy = 0.0
+omni_range = 2.45
+omni_attenuation = 1.30

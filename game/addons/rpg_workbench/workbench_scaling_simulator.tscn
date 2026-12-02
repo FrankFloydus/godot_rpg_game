@@ -1,0 +1,226 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_scaling_simulator.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/rpg_workbench/workbench_curve_editor.tscn" id="2"]
+
+[node name="ScalingSimulator" type="ScrollContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("1")
+
+[node name="Stack" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Source" type="Label" parent="Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text = "Sandbox changes stay in this simulator."
+autowrap_mode = 2
+tooltip_text = "The simulator starts from the authored resources. Its controls never change a project file or a Workbench draft."
+
+[node name="PlayerCard" type="PanelContainer" parent="Stack"]
+layout_mode = 2
+theme_type_variation = &"WorkbenchCard"
+
+[node name="Player" type="VBoxContainer" parent="Stack/PlayerCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Stack/PlayerCard/Player"]
+layout_mode = 2
+theme_type_variation = &"WorkbenchRecordHeading"
+text = "Player"
+
+[node name="Inputs" type="HFlowContainer" parent="Stack/PlayerCard/Player"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+
+[node name="Level" type="VBoxContainer" parent="Stack/PlayerCard/Player/Inputs"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Stack/PlayerCard/Player/Inputs/Level"]
+layout_mode = 2
+text = "Level"
+
+[node name="PlayerLevel" type="SpinBox" parent="Stack/PlayerCard/Player/Inputs/Level"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 100.0
+step = 1.0
+value = 1.0
+
+[node name="Hit" type="VBoxContainer" parent="Stack/PlayerCard/Player/Inputs"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Stack/PlayerCard/Player/Inputs/Hit"]
+layout_mode = 2
+text = "Base hit"
+
+[node name="PlayerHit" type="SpinBox" parent="Stack/PlayerCard/Player/Inputs/Hit"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 10000.0
+step = 0.1
+value = 8.0
+allow_greater = true
+
+[node name="Attribute" type="VBoxContainer" parent="Stack/PlayerCard/Player/Inputs"]
+custom_minimum_size = Vector2(115, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Stack/PlayerCard/Player/Inputs/Attribute"]
+layout_mode = 2
+text = "Attribute points"
+
+[node name="PlayerPoints" type="SpinBox" parent="Stack/PlayerCard/Player/Inputs/Attribute"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 0.0
+step = 1.0
+
+[node name="Bonus" type="VBoxContainer" parent="Stack/PlayerCard/Player/Inputs"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Stack/PlayerCard/Player/Inputs/Bonus"]
+layout_mode = 2
+text = "Bonus Life"
+
+[node name="PlayerBonusLife" type="SpinBox" parent="Stack/PlayerCard/Player/Inputs/Bonus"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 4000.0
+step = 0.1
+allow_greater = true
+
+[node name="PlayerResult" type="Label" parent="Stack/PlayerCard/Player"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchRecordHeading"
+autowrap_mode = 2
+tooltip_text = "Maximum Life from the current level and Bonus Life. The base hit shown here already includes the attribute multiplier."
+
+[node name="Actions" type="HFlowContainer" parent="Stack"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+
+[node name="AddEnemy" type="Button" parent="Stack/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchPrimary"
+disabled = true
+text = "Add enemy"
+tooltip_text = "Add another enemy to compare. You can compare the same enemy at several levels or select a different enemy scene."
+
+[node name="Tune" type="Button" parent="Stack/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchQuiet"
+disabled = true
+toggle_mode = true
+text = "Tune scaling"
+tooltip_text = "Open the sandbox copies of the scaling controls. The matchup summary updates as you edit."
+
+[node name="Reset" type="Button" parent="Stack/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchQuiet"
+disabled = true
+text = "Reset tuning"
+tooltip_text = "Restore the scaling values from the resources and drafts captured when the simulator opened. Keep the player inputs and enemy matchups."
+
+[node name="Tuning" type="PanelContainer" parent="Stack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"WorkbenchCard"
+
+[node name="Content" type="VBoxContainer" parent="Stack/Tuning"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LiveSummary" type="Label" parent="Stack/Tuning/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+autowrap_mode = 2
+tooltip_text = "Live view of the same Life and hit estimates as the comparison cards."
+
+[node name="TuningSelect" type="OptionButton" parent="Stack/Tuning/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Choose which group of combat scaling parameters to edit."
+fit_to_longest_item = false
+text_overrun_behavior = 3
+item_count = 4
+selected = 0
+popup/item_0/text = "Enemy level curves"
+popup/item_0/id = 0
+popup/item_1/text = "Enemy Life and damage beyond last curve level"
+popup/item_1/id = 1
+popup/item_2/text = "Player Life by level"
+popup/item_2/id = 2
+popup/item_3/text = "Player damage and level difference"
+popup/item_3/id = 3
+
+[node name="EnemyCurves" type="VBoxContainer" parent="Stack/Tuning/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CurveSelect" type="OptionButton" parent="Stack/Tuning/Content/EnemyCurves"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Select the enemy stat to edit across levels."
+
+[node name="EnemyGraph" parent="Stack/Tuning/Content/EnemyCurves" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EnemyTail" type="VBoxContainer" parent="Stack/Tuning/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PlayerLifeGraph" parent="Stack/Tuning/Content" instance=ExtResource("2")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PlayerRules" type="VBoxContainer" parent="Stack/Tuning/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Empty" type="Label" parent="Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text = "Add an enemy to compare Life and damage at different levels."
+autowrap_mode = 2
+
+[node name="Comparisons" type="VBoxContainer" parent="Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Assumptions" type="Label" parent="Stack"]
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text = "Estimates use level and rarity before defenses, critical hits, random affixes, and conditional effects."
+autowrap_mode = 2
+tooltip_text = "Character-specific equipment, part damage, resistances, guard, and random encounter modifiers are outside this comparison."

@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[node name="ReferenceEditor" type="Window"]
+initial_position = 2
+size = Vector2i(700, 660)
+visible = false
+transient = true
+exclusive = true
+title = "Edit linked record"
+
+[node name="Surface" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Stack" type="VBoxContainer" parent="Surface"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="MarginContainer" parent="Surface/Stack"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 12
+
+[node name="Heading" type="VBoxContainer" parent="Surface/Stack/Header"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ReferenceContext" type="Label" parent="Surface/Stack/Header/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text_overrun_behavior = 3
+
+[node name="ReferenceTitle" type="Label" parent="Surface/Stack/Header/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchHeading"
+text_overrun_behavior = 3
+
+[node name="ReferenceSource" type="Label" parent="Surface/Stack/Header/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text_overrun_behavior = 3
+
+[node name="ReferenceUsage" type="Label" parent="Surface/Stack/Header/Heading"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text_overrun_behavior = 3
+
+[node name="ReferenceFilter" type="LineEdit" parent="Surface/Stack/Header/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Filter properties"
+clear_button_enabled = true
+tooltip_text = "Find a property by label or field name within this linked record. Ctrl+F"
+
+[node name="HeaderRule" type="HSeparator" parent="Surface/Stack"]
+layout_mode = 2
+
+[node name="ReferenceScroll" type="ScrollContainer" parent="Surface/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="FormInset" type="MarginContainer" parent="Surface/Stack/ReferenceScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 19
+
+[node name="ReferenceForm" type="VBoxContainer" parent="Surface/Stack/ReferenceScroll/FormInset"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FooterRule" type="HSeparator" parent="Surface/Stack"]
+layout_mode = 2
+
+[node name="Footer" type="MarginContainer" parent="Surface/Stack"]
+layout_mode = 2
+theme_override_constants/margin_left = 17
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 17
+theme_override_constants/margin_bottom = 10
+
+[node name="Actions" type="HBoxContainer" parent="Surface/Stack/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ReferenceBack" type="Button" parent="Surface/Stack/Footer/Actions"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Back"
+tooltip_text = "Return to the previous linked record."
+
+[node name="ReferenceStatus" type="Label" parent="Surface/Stack/Footer/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+theme_type_variation = &"WorkbenchMuted"
+
+[node name="ReferenceReload" type="Button" parent="Surface/Stack/Footer/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reload"
+
+[node name="ReferenceSave" type="Button" parent="Surface/Stack/Footer/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchPrimary"
+text = "Save changes"

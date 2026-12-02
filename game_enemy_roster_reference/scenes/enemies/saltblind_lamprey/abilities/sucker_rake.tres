@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Script" path="res://data/combat/effect_definition.gd" id="Effect"]
+[ext_resource type="Resource" path="res://shared/combat/effects/bleed.tres" id="Bleed"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 2.35
+reach = 2.45
+half_angle = 67.0
+
+[resource]
+resource_name = "Sucker Rake"
+script = ExtResource("Ability")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"sucker_rake"
+display_name = "Sucker Rake"
+icon_key = "sweep"
+description = "Recoils to one side and whips its toothed sucker across a wide arc. A landed hit can cause Bleeding."
+action_key = "sucker_rake"
+damage_type = "physical"
+cooldown = 1.35
+windup = 0.58
+recovery = 0.88
+damage_multiplier = 1.12
+on_hit_effects = Array[ExtResource("Effect")]([ExtResource("Bleed")])

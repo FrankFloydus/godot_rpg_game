@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://c4b78kfuej5ty"]
+
+[ext_resource type="Script" uid="uid://o81cl01svi6f" path="res://data/presentation/combat_feedback.gd" id="1"]
+[ext_resource type="PackedScene" path="res://shared/combat/effects/status_loops/thornback.tscn" id="2"]
+
+[resource]
+resource_name = "Enemy Status Visuals"
+script = ExtResource("1")
+thornback_guard_loop = ExtResource("2")

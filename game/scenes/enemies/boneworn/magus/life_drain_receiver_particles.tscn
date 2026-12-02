@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://scenes/enemies/boneworn/magus/necrotic_receiver_smoke_particles.gdshader" id="1_particle"]
+[ext_resource type="Shader" path="res://scenes/enemies/boneworn/magus/necrotic_receiver_smoke.gdshader" id="2_volume"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+noise_type = 1
+seed = 435
+frequency = 0.045
+fractal_octaves = 4
+fractal_gain = 0.52
+
+[sub_resource type="NoiseTexture3D" id="Density"]
+width = 64
+height = 64
+depth = 64
+seamless = true
+seamless_blend_skirt = 0.15
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="ParticleMotion"]
+shader = ExtResource("1_particle")
+
+[sub_resource type="ShaderMaterial" id="SmokeVolume"]
+render_priority = -2
+shader = ExtResource("2_volume")
+shader_parameter/density_field = SubResource("Density")
+
+[sub_resource type="QuadMesh" id="VolumeProxy"]
+material = SubResource("SmokeVolume")
+size = Vector2(1, 1)
+
+[node name="DrainReceiverParticles" type="GPUParticles3D"]
+cast_shadow = 0
+amount = 26
+lifetime = 1.96
+preprocess = 1.23
+randomness = 0.22
+fixed_fps = 60
+visibility_aabb = AABB(-1.28, -1.03, -0.46, 2.48, 2.34, 0.92)
+local_coords = true
+draw_order = 3
+process_material = SubResource("ParticleMotion")
+draw_pass_1 = SubResource("VolumeProxy")

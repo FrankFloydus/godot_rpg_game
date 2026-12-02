@@ -1,12 +1,12 @@
 extends SceneTree
 ## Checks real legendary items through the player's guard, health and stun entry points.
 
-const PlayerScene := preload("res://player/player.tscn")
-const Items := preload("res://systems/items.gd")
-const Bases := preload("res://data/items/bases.gd")
-const Legendaries := preload("res://data/items/legendaries.gd")
-const Rules := preload("res://data/defensive_legendary_rules.tres")
-const Stunned := preload("res://combat/effects/stunned.tres")
+const PlayerScene := preload("res://scenes/player/player.tscn")
+const Items := preload("res://script/items/items.gd")
+const Bases := preload("res://script/items/bases.gd")
+const Legendaries := preload("res://script/items/legendaries.gd")
+const Rules := preload("res://shared/catalogs/equipment/defensive_legendary_rules.tres")
+const Stunned := preload("res://shared/combat/effects/stunned.tres")
 
 var _checks := 0
 var _failures := 0

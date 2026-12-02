@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://cpjmm7h17sid5"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Resource" path="res://shared/combat/effects/restore_stamina.tres" id="effect1"]
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 1.0
+
+[resource]
+resource_name = "Pilgrim’s Reserve"
+script = ExtResource("1_card")
+id = &"pilgrim_reserve"
+display_name = "Pilgrim’s Reserve"
+description = "Refill Stamina and recover immediately from a broken guard."
+art_index = 3
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1")])

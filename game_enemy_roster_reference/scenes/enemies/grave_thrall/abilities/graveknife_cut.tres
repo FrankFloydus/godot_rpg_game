@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="MeleeAbilityDefinition" format=3 uid="uid://b4t3yteb0uebx"]
+
+[ext_resource type="Script" uid="uid://bwmpxesbxhokm" path="res://data/combat/melee_ability_definition.gd" id="1_definition"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/bleed.tres" id="2_8ymyd"]
+[ext_resource type="Script" uid="uid://vwpgt8m4nfgc" path="res://data/combat/effect_definition.gd" id="2_effect_definition"]
+[ext_resource type="PackedScene" path="res://shared/combat/effects/bleed_application_particles.tscn" id="3_bhxqy"]
+[ext_resource type="Script" uid="uid://bh5qtisc30taa" path="res://data/combat/bleed_effect_definition.gd" id="3_bleed_definition"]
+[ext_resource type="Texture2D" path="res://scenes/enemies/grave_thrall/abilities/icons/graveknife_cut.tres" id="icon_art"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="Bleeding"]
+resource_name = "Bleeding"
+script = ExtResource("3_bleed_definition")
+id = &"bleed"
+display_name = "Bleeding"
+icon = ExtResource("2_8ymyd")
+chance = 25.0
+duration = 5.0
+stacking = 1
+damage_type = "physical"
+on_applied_fx = ExtResource("3_bhxqy")
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 11
+
+[resource]
+resource_name = "Graveknife Cut"
+script = ExtResource("1_definition")
+delivery = SubResource("DeliveryRecord")
+reach = 2.0
+start_range = 1.5
+half_angle = 25.0
+follow_up_delay = 0.35
+id = &"graveknife_cut"
+display_name = "Graveknife Cut"
+icon = ExtResource("icon_art")
+icon_key = "cut"
+description = "A knife slash across the caster's front. Can follow with a second slash."
+cooldown = 2.0
+action_key = "graveknife_cut"
+damage_type = "physical"
+windup = 0.2
+damage_multiplier = 1.12
+stun_buildup = 14.0
+on_hit_effects = Array[ExtResource("2_effect_definition")]([SubResource("Bleeding")])

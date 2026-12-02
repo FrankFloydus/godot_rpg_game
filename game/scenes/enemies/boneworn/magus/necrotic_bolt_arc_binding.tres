@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_binding.gd" id="1_script"]
+[ext_resource type="Resource" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_arc.tres" id="2_ability"]
+
+[resource]
+resource_name = "Boneworn Magus Necrotic Bolt (Arc) binding"
+script = ExtResource("1_script")
+ability = ExtResource("2_ability")
+cast_bone = &"bolt_origin"
+release_clip = &"Necrotic Bolt"
+release_time = 0.7322

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3 uid="uid://jqsfafpuva3w"]
+
+[ext_resource type="Script" uid="uid://bstrxrm1f6wkj" path="res://data/campaign/combat_lifetime_rules.gd" id="1"]
+
+[resource]
+resource_name = "Combat Lifetime Rules"
+script = ExtResource("1")
+player_trace_seconds = 0.5

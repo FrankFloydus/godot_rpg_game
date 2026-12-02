@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/saltblind_lamprey/saltblind_lamprey_ai.gd" id="AI"]
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Resource" path="res://scenes/enemies/saltblind_lamprey/abilities/sucker_rake.tres" id="Rake"]
+[ext_resource type="Resource" path="res://scenes/enemies/saltblind_lamprey/abilities/salt_funnel.tres" id="Funnel"]
+[ext_resource type="Script" path="res://shared/combat/enemies/enemy_model.gd" id="Model"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/saltblind_lamprey/models/saltblind_lamprey.glb" id="Rig"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/saltblind_lamprey/saltblind_lamprey_motion.tres" id="Motion"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.45
+height = 0.92
+
+[node name="SaltblindLamprey" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+floor_snap_length = 0.22
+script = ExtResource("AI")
+base_life = 15.0
+base_attack_damage = 2.8
+base_move_speed = 2.65
+ability_loadout = Array[ExtResource("Ability")]([ExtResource("Rake"), ExtResource("Funnel")])
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.46, 0)
+shape = SubResource("Body")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("Model")
+
+[node name="Rig" parent="Model" instance=ExtResource("Rig")]
+
+[node name="AnimationPlayer" parent="Model/Rig" index="1"]
+libraries/ = ExtResource("Motion")
+
+[editable path="Model/Rig"]

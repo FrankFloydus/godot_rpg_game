@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[node name="WeaponBaseItems" type="VBoxContainer"]
+theme_override_constants/separation = 10
+
+[node name="ChooseBase" type="HBoxContainer" parent="."]
+theme_override_constants/separation = 10
+
+[node name="BaseLabel" type="Label" parent="ChooseBase"]
+unique_name_in_owner = true
+mouse_filter = 1
+text = "Base item"
+
+[node name="Base" type="OptionButton" parent="ChooseBase"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+
+[node name="Form" type="VBoxContainer" parent="."]
+unique_name_in_owner = true

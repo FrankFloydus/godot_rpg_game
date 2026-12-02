@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EffectDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/effect_definition.gd" id="1_effect"]
+
+[resource]
+resource_name = "Cold Damage"
+script = ExtResource("1_effect")
+id = &"cold_damage"
+display_name = "Cold Damage"
+description = "Deals a direct Cold hit."
+archetype = 1
+damage_type = "cold"

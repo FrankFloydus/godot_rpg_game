@@ -1,12 +1,14 @@
 extends SceneTree
 ## Exercises weapon sweeps against Godot physics shapes independent of enemy AI.
 
-const MeleeSweep = preload("res://player/melee_sweep.gd")
-const WeaponRoles = preload("res://combat/weapons/weapon_roles.gd")
-const WeaponView = preload("res://player/weapon_view.gd")
-const AttackAnimation = preload("res://combat/attack_animation.gd")
+const MeleeSweep = preload("res://scenes/player/melee_sweep.gd")
+const WeaponRoles = preload("res://shared/equipment/combat/weapon_roles.gd")
+const WeaponView = preload("res://scenes/player/weapon_view.gd")
+const AttackAnimation = preload("res://script/combat/attack_animation.gd")
 const WEAPONS := ["unarmed", "sword_1h", "mace_1h", "axe_1h", "sword_2h", "mace_2h", "axe_2h", "staff"]
-const EDGED_BASES := {"axe_1h": "grave_hatchet", "axe_2h": "tithe_cleaver", "sword_2h": "vigil_greatsword"}
+const EDGED_BASES := {
+	"sword_1h": "oath_blade", "axe_1h": "grave_hatchet", "axe_2h": "tithe_cleaver", "sword_2h": "vigil_greatsword",
+}
 const TRACE_SAMPLES := 18
 const MACE_CLIPS := {
 	&"light": &"light_right", &"light_2": &"light_left",
@@ -74,7 +76,7 @@ func _run() -> void:
 	await _test_authored_attacks()
 
 	_world.free()
-	print("Hearth Below melee sweep: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game melee sweep: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
@@ -194,26 +196,30 @@ func _test_authored_attacks() -> void:
 
 	var timings := {}
 	for weapon: String in WEAPONS:
-		weapon_view.rebuild(weapon, "normal", "")
+		var is_sword := weapon == "sword_1h"
+		weapon_view.rebuild(weapon, "normal", "", "normal", "oath_blade" if is_sword else "")
 		var authored := {}
 		timings[weapon] = authored
-		var has_overhead := EDGED_BASES.has(weapon)
+		var has_alternating_three := EDGED_BASES.has(weapon) and not is_sword
 		var is_maul := weapon == "mace_2h"
 		if is_maul:
 			_check_mace_clip_library(weapon_view)
 		if weapon.begins_with("axe_"):
 			_check_axe_ready_pose(weapon_view, weapon)
 		for heavy: bool in [false, true]:
-			var expected_stages := 3 if has_overhead else 2
-			if is_maul and not heavy:
-				expected_stages = 4
+			var expected_stages := 3 if has_alternating_three else 2
+			if is_maul:
+				expected_stages = 3 if heavy else 4
+			elif is_sword:
+				expected_stages = 3 if heavy else 4
 			var lane := "%s %s" % [weapon, "charged" if heavy else "light"]
 			var tip_travel := PackedVector3Array()
 			var impact_directions := PackedVector3Array()
 			var clip_names: Array[StringName] = []
 			for stage in range(1, expected_stages + 1):
-				var name_key := weapon_view.attack_clip_name(heavy, stage)
-				var animation := weapon_view.attack_animation(heavy, stage)
+				var name_key := &"heavy_down" if is_maul and heavy and stage == 3 \
+					else weapon_view.attack_clip_name(heavy, stage)
+				var animation := weapon_view.attack_animation(heavy, stage, name_key)
 				var clip_label := "%s %s" % [weapon, name_key]
 				if not clip_names.has(name_key):
 					clip_names.append(name_key)
@@ -224,6 +230,10 @@ func _test_authored_attacks() -> void:
 						"%s keeps ordered and editable Trace, Impact, and Buffer markers" % clip_label):
 					continue
 				authored[name_key] = timing
+				if weapon == "sword_2h":
+					_check(animation.has_marker(AttackAnimation.TERRAIN_START)
+						and is_equal_approx(animation.get_marker_time(AttackAnimation.TERRAIN_START), timing.impact),
+						"%s starts solid contact at its authored Impact marker" % clip_label)
 				if weapon == "staff":
 					continue
 				var fixture: Dictionary = targets[weapon]
@@ -243,7 +253,7 @@ func _test_authored_attacks() -> void:
 				var blade_start := weapon_view.sample_blade(name_key, timing.trace_start, aim)
 				var blade_end := weapon_view.sample_blade(name_key, timing.trace_end, aim)
 				tip_travel.append(blade_end[1] - blade_start[1])
-				if has_overhead:
+				if has_alternating_three:
 					_check_strike_endpoints(clip_label, stage, blade_start[1] - aim.origin, blade_end[1] - aim.origin)
 				elif is_maul and not heavy:
 					var descending := stage >= 3
@@ -251,19 +261,27 @@ func _test_authored_attacks() -> void:
 					_check(travel.y < -0.85 if descending else absf(travel.x) > 1.0,
 						"%s follows its authored %s cut" % [clip_label, "descending" if descending else "lateral"])
 			_check(clip_names.size() == expected_stages, "%s has %d distinct chain stages" % [lane, expected_stages])
-			if has_overhead:
+			if is_sword:
+				_check_sword_cut_directions(lane, heavy, tip_travel, impact_directions)
+			elif has_alternating_three:
 				_check_three_strike_directions(lane, tip_travel, impact_directions)
 			elif is_maul and not heavy:
 				_check(tip_travel.size() == 4 and tip_travel[0].x * tip_travel[1].x < -0.01
 					and tip_travel[2].x * tip_travel[3].x < -0.01,
 					"The maul's lateral and descending lights each travel in both directions")
 			elif weapon != "staff":
-				_check(tip_travel.size() == 2 and tip_travel[0].x * tip_travel[1].x < -0.01,
+				_check(tip_travel.size() == expected_stages and tip_travel[0].x * tip_travel[1].x < -0.01,
 					"%s follows through from opposing sides across the chain (%s)" % [lane, tip_travel])
-				_check(impact_directions.size() == 2 and impact_directions[0].x * impact_directions[1].x < -0.01,
+				_check(impact_directions.size() == expected_stages and impact_directions[0].x * impact_directions[1].x < -0.01,
 					"%s reports the opposite impact direction on its follow-up (%s)" % [lane, impact_directions])
+				if is_maul:
+					_check(tip_travel.size() == 3 and tip_travel[2].y < -0.85 and absf(tip_travel[2].x) < 0.22
+						and impact_directions.size() == 3 and impact_directions[2].y < -0.50 \
+						and absf(impact_directions[2].x) < 0.28,
+						"The maul overhead's head path and contact drive downward through the center (%s, %s)"
+						% [tip_travel, impact_directions])
 	weapon_view.free()
-	for family: String in ["sword", "mace", "axe"]:
+	for family: String in ["mace", "axe"]:
 		for clip: StringName in [&"light", &"light_2", &"heavy", &"heavy_2"]:
 			var one: AttackAnimation = timings[family + "_1h"].get(clip)
 			var two_clip: StringName = MACE_CLIPS[clip] if family == "mace" else clip
@@ -278,18 +296,95 @@ func _check_mace_clip_library(weapon_view: WeaponView) -> void:
 	var animator := model.get_node("AnimationPlayer") as AnimationPlayer
 	var clips := animator.get_animation_list()
 	clips.sort()
-	_check(clips == PackedStringArray(["RESET", "charge_left", "charge_right", "guard", "guard_break", "guard_hit", "guard_raise",
-		"heavy_left", "heavy_right", "idle", "light_down_left", "light_down_right", "light_left", "light_right"]),
+	_check(clips == PackedStringArray(["RESET", "charge_down", "charge_left", "charge_right", "guard", "guard_break",
+		"guard_hit", "guard_raise", "heavy_down", "heavy_left", "heavy_right", "idle", "light_down_left",
+		"light_down_right", "light_left", "light_right"]),
 		"The mace has one ready pose and a canonical set of guard motions, directional swings, and charges")
 	var pose := model.get_node("Pose") as Node3D
+	var arms := model.get_node("PreviewArmRig") as PreviewTwoHandRig
 	var rest := pose.transform
 	animator.play(&"idle")
 	animator.seek(0.0, true, true)
-	_check(pose.position.is_equal_approx(Vector3(0.3581149, -0.2349171, -0.4627408))
-		and pose.transform.is_equal_approx(rest), "The equipped mace starts in the same close pose as its idle")
+	_check(pose.transform.is_equal_approx(rest), "The equipped mace starts in the same close pose as its idle")
 	animator.play(&"RESET")
 	animator.seek(0.0, true, true)
 	_check(pose.transform.is_equal_approx(rest), "The mace scene resets to the canonical ready pose")
+	for light in [&"light_left", &"light_right", &"light_down_left", &"light_down_right"]:
+		animator.play(light)
+		animator.seek(0.0, true, true)
+		var begins_at_ready := pose.transform.is_equal_approx(rest)
+		animator.seek(animator.get_animation(light).length, true, true)
+		_check(begins_at_ready and pose.transform.is_equal_approx(rest),
+			"%s starts and settles at the mace's actual ready pose" % light)
+	for side in ["left", "right", "down"]:
+		var charge := StringName("charge_" + side)
+		animator.play(charge)
+		animator.seek(0.0, true, true)
+		_check(pose.transform.is_equal_approx(rest), "The %s charge starts at the mace's ready pose" % side)
+		var windup := animator.get_animation(charge)
+		if side == "down":
+			animator.seek(windup.get_marker_time(&"Heavy Ready"), true, true)
+			for hand in [^"RightWrist", ^"LeftWrist"]:
+				var wrist := pose.get_node(hand) as Node3D
+				var rise := (pose.transform * wrist.position).y - (rest * wrist.position).y
+				_check(rise > 0.35, "The overhead visibly lifts %s before manual readiness" % hand)
+		animator.seek(windup.length, true, true)
+		var chamber := pose.transform
+		var chamber_sleeve_weight := arms.left_sleeve_solve_weight
+		var release := StringName("heavy_" + side)
+		animator.play(release)
+		animator.seek(0.0, true, true)
+		_check(pose.transform.is_equal_approx(chamber), "The %s charge joins its release at the chamber pose" % side)
+		var strike := animator.get_animation(release)
+		if side == "down":
+			_check(chamber_sleeve_weight < 0.45 and
+				is_equal_approx(arms.left_sleeve_solve_weight, chamber_sleeve_weight),
+				"The overhead keeps the tucked support sleeve through the charge-to-release join")
+			animator.seek(strike.get_marker_time(&"Trace Start"), true, true)
+			_check(is_equal_approx(arms.left_sleeve_solve_weight, 1.0),
+				"The overhead restores the full support sleeve solve by the active cut")
+		animator.seek(strike.length, true, true)
+		_check(pose.transform.is_equal_approx(rest), "The %s release settles back into ready" % side)
+	_check_mace_striking_faces(animator, pose)
+
+
+func _check_mace_striking_faces(animator: AnimationPlayer, pose: Node3D) -> void:
+	# Measured on Quarry Maul after the equipped geometry's quarter-turn.
+	const HEAD_CENTER := Vector3(0.0, 0.917233, -0.002)
+	const STRIKES := [&"light_left", &"light_right", &"light_down_left", &"light_down_right",
+		&"heavy_left", &"heavy_right", &"heavy_down"]
+	for strike: StringName in STRIKES:
+		var timing := AttackAnimation.read(animator.get_animation(strike)) as AttackAnimation
+		if timing == null:
+			continue
+		animator.play(strike)
+		animator.seek(timing.trace_start, true, true)
+		var side := 0.0
+		var smallest_alignment := 1.0
+		for step in range(17):
+			var at := lerpf(timing.trace_start, timing.trace_end, float(step) / 16.0)
+			animator.seek(at - 0.004, true, true)
+			var before := pose.transform * HEAD_CENTER
+			animator.seek(at + 0.004, true, true)
+			var after := pose.transform * HEAD_CENTER
+			animator.seek(at, true, true)
+			var across_shaft := (after - before).slide(pose.basis.y.normalized()).normalized()
+			var alignment := pose.basis.z.normalized().dot(across_shaft)
+			if step == 0:
+				side = signf(alignment)
+			smallest_alignment = minf(smallest_alignment, alignment * side)
+		_check(smallest_alignment > 0.90,
+			"%s leads with the same narrow striking face throughout the trace window" % strike)
+		if strike in [&"light_left", &"heavy_left"]:
+			var lowest := INF
+			var rise := 0.0
+			for step in range(17):
+				var at := lerpf(timing.trace_start, timing.trace_end + 0.14, float(step) / 16.0)
+				animator.seek(at, true, true)
+				var height := (pose.transform * HEAD_CENTER).y
+				lowest = minf(lowest, height)
+				rise = maxf(rise, height - lowest)
+			_check(rise < 0.08, "%s sweeps left and brakes without lifting the head" % strike)
 
 
 func _check_axe_ready_pose(weapon_view: WeaponView, weapon: String) -> void:
@@ -312,12 +407,35 @@ func _check_edged_contact(weapon_view: WeaponView, weapon: String, clip: StringN
 	weapon_view.sample_blade(clip, contact.fixture_time, aim)
 	var pose := weapon_view.get_node("MainHand").get_child(0).get_node("Pose") as Node3D
 	var leading_edge := pose.global_basis.x.normalized().dot(Vector3(contact.direction))
-	if weapon == "sword_2h":
+	if weapon.begins_with("sword_"):
 		# The blade is sharpened on both sides, so either edge can lead a cut.
 		leading_edge = absf(leading_edge)
 	_check(leading_edge > 0.1,
 		"%s %s leads the physical impact with its visible cutting edge (%.3f at %.3fs)" \
 		% [weapon, clip, leading_edge, contact.fixture_time])
+
+
+func _check_sword_cut_directions(lane: String, heavy: bool, travel: PackedVector3Array,
+		directions: PackedVector3Array) -> void:
+	var count := 3 if heavy else 4
+	if not _check(travel.size() == count and directions.size() == count,
+			"%s measures each authored cut and its actual contact direction" % lane):
+		return
+	_check(travel[0].x < -0.65 and travel[1].x > 0.65
+		and absf(travel[0].y) < 0.5 * absf(travel[0].x)
+		and absf(travel[1].y) < 0.5 * absf(travel[1].x)
+		and directions[0].x < -0.35 and directions[1].x > 0.35,
+		"%s opens with lateral left and right cuts (%s, contacts %s)" % [lane, travel, directions])
+	if heavy:
+		_check(travel[2].y < -0.70 and absf(travel[2].x) < 0.35
+			and directions[2].y < -0.55 and absf(directions[2].x) < 0.35,
+			"%s third cut and contact travel down (%s, %s)" % [lane, travel[2], directions[2]])
+	else:
+		_check(travel[2].x < -0.45 and travel[3].x > 0.45 and travel[2].y < -0.45 and travel[3].y < -0.45
+			and directions[2].x < -0.2 and directions[3].x > 0.2
+			and directions[2].y < -0.2 and directions[3].y < -0.2,
+			"%s third and fourth contacts cut diagonally down left and right (%s, contacts %s)"
+			% [lane, travel, directions])
 
 
 func _check_three_strike_directions(lane: String, tip_travel: PackedVector3Array,

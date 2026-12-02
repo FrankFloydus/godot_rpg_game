@@ -1,11 +1,12 @@
 extends SceneTree
 ## Verifies contact selection, swept collision, cleave budgets, and live location rules.
 
-const Main := preload("res://main.tscn")
-const Sweep := preload("res://player/melee_sweep.gd")
-const ContactSession := preload("res://player/melee_contact_session.gd")
-const CleaveRules := preload("res://combat/weapons/melee_contact_rules.gd")
-const Crate := preload("res://world/modules/breakable_crate.tscn")
+const Main := preload("res://scenes/game/main.tscn")
+const Sweep := preload("res://scenes/player/melee_sweep.gd")
+const ContactSession := preload("res://scenes/player/melee_contact_session.gd")
+const CleaveRules := preload("res://shared/equipment/combat/melee_contact_rules.gd")
+const WeaponRoles := preload("res://shared/equipment/combat/weapon_roles.gd")
+const Crate := preload("res://shared/world/props/breakables/crate/breakable_crate.tscn")
 
 class Target extends StaticBody3D:
 	var health := 30.0
@@ -13,6 +14,7 @@ class Target extends StaticBody3D:
 	var material := &"body"
 	var stunned := false
 	var cocoon := false
+	var head_offset := Vector3.INF
 
 	func aim_point() -> Vector3:
 		return global_position
@@ -29,6 +31,12 @@ class Target extends StaticBody3D:
 	func is_cocoon() -> bool:
 		return cocoon
 
+	func head_contact_zones() -> Array[Dictionary]:
+		if not head_offset.is_finite():
+			return []
+		var pose := Transform3D(Basis(Vector3.FORWARD, 0.3), to_global(head_offset))
+		return [{"pose": pose, "radius": 0.13, "height": 0.30}]
+
 
 var _fixture := Node3D.new()
 var _failures := 0
@@ -43,6 +51,7 @@ func _run() -> void:
 	root.add_child(_fixture)
 	await _check_precision()
 	await _check_casts()
+	await _check_blunt_head_contact()
 	await _check_wall_faces()
 	_check_cleave()
 	_fixture.free()
@@ -167,6 +176,72 @@ func _check_wall_faces() -> void:
 		sweep.trace_contact_sweep(space, aim, aim, near, near_face, options)
 		_check(_stop_present(sweep.take_terrain_contacts()), "A %s records a stop on the exposed wall face" % (
 			"heavy" if heavy else "light"))
+
+
+func _check_blunt_head_contact() -> void:
+	var aim := Transform3D(Basis.IDENTITY, Vector3(70.0, 1.56, 0.0))
+	var target := _shape(Vector3(70.0, 1.10, -1.45), Vector3(0.35, 0.62, 0.30))
+	target.head_offset = Vector3(0.0, 0.60, 0.0)
+	var options := {"width": 0.16, "height": 0.18, "length_scale": 1.0, "reach_assist": 0.0}
+	var before := _blunt_geometry(69.25, 1.10, 1.70)
+	var after := _blunt_geometry(70.75, 1.10, 1.70)
+	await _ticks(2)
+	var space := _fixture.get_world_3d().direct_space_state
+	var sweep := Sweep.new("mace_2h", false, RID(), aim)
+	sweep.trace_contact_sweep(space, aim, aim, before, after, options)
+	var results := sweep.take_contacts()
+	var head_contact: Dictionary = results[0] if results.size() == 1 else {}
+	var weapon := WeaponRoles.contact("mace_2h", "quarry_maul", false, head_contact)
+	_check(head_contact.get("target") == target and weapon.has("head_trace")
+		and Vector3(weapon.head_trace).distance_to(target.to_global(target.head_offset)) < 0.14,
+		"The real head guides record a point in the animated head even when broad damage meets the torso")
+	sweep = Sweep.new("mace_2h", false, RID(), aim)
+	sweep.trace_contact_sweep(space, aim, aim, _blunt_geometry(69.25, 1.10, 1.10),
+		_blunt_geometry(70.75, 1.10, 1.10), options)
+	results = sweep.take_contacts()
+	_check(results.size() == 1 and not results[0].has("head_trace"),
+		"A true torso strike keeps its normal contact with no head classification")
+	var torso_before := _blunt_geometry(69.25, 1.10, 1.10)
+	var torso_after := _blunt_geometry(70.75, 1.10, 1.10)
+	var head_aim := aim.looking_at(target.to_global(target.head_offset))
+	options.blunt_head_aim_tolerance = 0.04
+	sweep = Sweep.new("mace_2h", false, RID(), head_aim)
+	sweep.trace_contact_sweep(space, head_aim, head_aim, torso_before, torso_after, options)
+	results = sweep.take_contacts()
+	_check(results.size() == 1 and results[0].has("head_trace"),
+		"A real blunt hit aimed at an exposed head uses the aim tolerance when the guide misses")
+	var torso_aim := aim.looking_at(target.global_position)
+	sweep = Sweep.new("mace_2h", false, RID(), torso_aim)
+	sweep.trace_contact_sweep(space, torso_aim, torso_aim, torso_before, torso_after, options)
+	results = sweep.take_contacts()
+	_check(results.size() == 1 and not results[0].has("head_trace"),
+		"Head aim tolerance keeps a torso-aimed strike ordinary")
+	sweep = Sweep.new("mace_2h", false, RID(), head_aim)
+	var out_of_range := _blunt_geometry(69.25, 1.10, 1.10)
+	var out_of_range_end := _blunt_geometry(70.75, 1.10, 1.10)
+	for index in 4:
+		out_of_range[index].z += 1.0
+		out_of_range_end[index].z += 1.0
+	sweep.trace_contact_sweep(space, head_aim, head_aim, out_of_range, out_of_range_end, options)
+	_check(sweep.take_contacts().is_empty(), "Aiming at a head cannot create a hit when the attack misses")
+	var cover := _shape(Vector3(70.0, 1.62, -0.75), Vector3(1.7, 0.18, 0.10), Sweep.WORLD_LAYER)
+	await _ticks(2)
+	sweep = Sweep.new("mace_2h", false, RID(), aim)
+	sweep.trace_contact_sweep(space, aim, aim, before, after, options)
+	results = sweep.take_contacts()
+	_check(results.size() == 1 and not results[0].has("head_trace"),
+		"A high obstacle blocks the precision head contact while the open torso still takes the strike")
+	sweep = Sweep.new("mace_2h", false, RID(), head_aim)
+	sweep.trace_contact_sweep(space, head_aim, head_aim, torso_before, torso_after, options)
+	results = sweep.take_contacts()
+	_check(results.size() == 1 and not results[0].has("head_trace"),
+		"World cover blocks the aim tolerance even when the swing still contacts the exposed torso")
+	cover.free()
+
+
+func _blunt_geometry(x: float, body_height: float, head_height: float) -> PackedVector3Array:
+	return PackedVector3Array([Vector3(x, body_height, -0.45), Vector3(x, body_height, -1.62),
+		Vector3(x, head_height, -1.33), Vector3(x, head_height, -1.57), Vector3.UP])
 
 
 func _check_cleave() -> void:

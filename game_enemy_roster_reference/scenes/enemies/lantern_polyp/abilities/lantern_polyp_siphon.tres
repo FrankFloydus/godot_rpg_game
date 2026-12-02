@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+[ext_resource type="Resource" path="res://shared/combat/effects/silk_needle_ability_projectile.tres" id="ProjectilePreset"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 2
+projectile = ExtResource("ProjectilePreset")
+start_range = 6.85
+reach = 7.40
+projectile_speed = 13.2
+follow_up_seconds = 0.35
+
+[resource]
+resource_name = "Siphon Stair"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"lantern_polyp_siphon"
+display_name = "Siphon Stair"
+icon_key = "sweep"
+description = "Whips its siphon down to spit a low dart, then lifts it for a second, higher dart along the same bearing."
+action_key = "lantern_polyp_siphon"
+damage_type = "physical"
+windup = 0.73
+recovery = 0.98
+cooldown = 1.85
+damage_multiplier = 0.77
+execution_profile = {
+"high_aim": 0.22,
+"low_aim": -0.57,
+"mouth_forward": 0.57,
+"mouth_height": 0.59,
+"projectile_style": "silk_needle"
+}

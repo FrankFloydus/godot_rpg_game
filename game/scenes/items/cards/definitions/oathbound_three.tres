@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://q8uvlqnw6ejm"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Resource" path="res://shared/combat/effects/raise_skeletal_cohort.tres" id="effect1"]
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 3.0
+duration = 22.0
+
+[resource]
+resource_name = "Oathbound Three"
+script = ExtResource("1_card")
+id = &"oathbound_three"
+display_name = "Oathbound Three"
+description = "Raise three skeleton allies for 22 seconds. They follow you and attack nearby enemies."
+art_index = 10
+rarity = "rare"
+minimum_depth = 4
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1")])

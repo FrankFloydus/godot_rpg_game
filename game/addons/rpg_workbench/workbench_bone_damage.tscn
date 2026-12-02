@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_bone_damage.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://addons/rpg_workbench/workbench_bone_damage_preview.tscn" id="2_preview"]
+
+[node name="BoneDamage" type="VBoxContainer"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("1_script")
+
+[node name="EditorBody" type="HFlowContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+
+[node name="Preview" parent="EditorBody" instance=ExtResource("2_preview")]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Front view of the main rig. Select a dot to edit that bone's damage multipliers."
+
+[node name="Adjustments" type="VBoxContainer" parent="EditorBody"]
+custom_minimum_size = Vector2(188, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="BoneLabel" type="Label" parent="EditorBody/Adjustments"]
+layout_mode = 2
+text = "Bone"
+tooltip_text = "Choose a bone on the creature's main rig."
+
+[node name="BoneSelector" type="OptionButton" parent="EditorBody/Adjustments"]
+unique_name_in_owner = true
+layout_mode = 2
+fit_to_longest_item = false
+text_overrun_behavior = 3
+tooltip_text = "Choose a bone on the creature's main rig. This selects the matching dot in the front view."
+
+[node name="RigName" type="Label" parent="EditorBody/Adjustments"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WorkbenchMuted"
+text_overrun_behavior = 3
+
+[node name="Divider" type="HSeparator" parent="EditorBody/Adjustments"]
+layout_mode = 2
+
+[node name="LightLabel" type="Label" parent="EditorBody/Adjustments"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Light attack"
+
+[node name="Light" type="SpinBox" parent="EditorBody/Adjustments"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 100.0
+step = 0.01
+allow_greater = true
+value = 1.0
+update_on_text_changed = true
+suffix = "×"
+
+[node name="HeavyLabel" type="Label" parent="EditorBody/Adjustments"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Heavy attack"
+
+[node name="Heavy" type="SpinBox" parent="EditorBody/Adjustments"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 100.0
+step = 0.01
+allow_greater = true
+value = 1.0
+update_on_text_changed = true
+suffix = "×"
+
+[node name="Empty" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"WorkbenchMuted"
+autowrap_mode = 3

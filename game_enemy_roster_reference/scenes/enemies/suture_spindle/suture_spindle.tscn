@@ -1,0 +1,41 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scenes/enemies/suture_spindle/suture_spindle_ai.gd" id="1_ai"]
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="2_definition"]
+[ext_resource type="Resource" path="res://scenes/enemies/suture_spindle/abilities/spindle_tendon_line.tres" id="3_line"]
+[ext_resource type="Resource" path="res://scenes/enemies/suture_spindle/abilities/spindle_cross_stitch.tres" id="4_stitch"]
+[ext_resource type="Script" path="res://shared/combat/enemies/enemy_model.gd" id="5_model"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/suture_spindle/models/suture_spindle.glb" id="6_rig"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/suture_spindle/suture_spindle_motion.tres" id="7_motion"]
+
+[sub_resource type="CapsuleShape3D" id="SutureSpindleCollision"]
+radius = 0.45
+height = 1.76
+
+[node name="SutureSpindle" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+floor_snap_length = 0.22
+script = ExtResource("1_ai")
+base_life = 17.0
+base_attack_damage = 3.1
+base_move_speed = 2.81
+stun_threshold = 86.0
+turn_speed = 710.0
+preferred_range = 3.50
+retreat_duration = 0.60
+ability_loadout = Array[ExtResource("2_definition")]([ExtResource("3_line"), ExtResource("4_stitch")])
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.88, 0.03)
+shape = SubResource("SutureSpindleCollision")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("5_model")
+
+[node name="Rig" parent="Model" instance=ExtResource("6_rig")]
+
+[node name="AnimationPlayer" parent="Model/Rig" index="1"]
+libraries/ = ExtResource("7_motion")
+
+[editable path="Model/Rig"]

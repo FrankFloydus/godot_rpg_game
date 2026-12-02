@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://bti72dqjc2ceq"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Resource" path="res://shared/combat/effects/empowered_attacks.tres" id="effect1"]
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 0.3
+duration = 12.0
+
+[resource]
+resource_name = "Sable Benediction"
+script = ExtResource("1_card")
+id = &"sable_benediction"
+display_name = "Sable Benediction"
+description = "Your weapon attacks deal 30% more damage for 12 seconds."
+art_index = 5
+rarity = "magic"
+minimum_depth = 2
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1")])

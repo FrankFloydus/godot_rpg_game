@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EffectDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/effect_definition.gd" id="1_effect"]
+
+[resource]
+resource_name = "Restore Stamina"
+script = ExtResource("1_effect")
+id = &"restore_stamina"
+display_name = "Restore Stamina"
+description = "Refills a fraction of maximum Stamina and uses the normal guard recovery rules."
+beneficial = true
+archetype = 3

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/locations/hub/architecture/fittings/training_gateway.glb" id="1_gateway"]
+[ext_resource type="PackedScene" path="res://shared/world/portals/portal_vortex.tscn" id="2_vortex"]
+
+[sub_resource type="BoxShape3D" id="PillarShape"]
+size = Vector3(0.52, 2.0, 0.64)
+
+[node name="NaturalExpeditionPortal" type="Node3D"]
+
+[node name="Stonework" parent="." instance=ExtResource("1_gateway")]
+scale = Vector3(0.80, 0.80, 0.80)
+
+[node name="Pillars" type="StaticBody3D" parent="."]
+
+[node name="Left" type="CollisionShape3D" parent="Pillars"]
+position = Vector3(-0.99, 1, -0.13)
+shape = SubResource("PillarShape")
+
+[node name="Right" type="CollisionShape3D" parent="Pillars"]
+position = Vector3(0.99, 1, -0.13)
+shape = SubResource("PillarShape")
+
+[node name="Vortex" parent="." instance=ExtResource("2_vortex")]
+position = Vector3(0, 1.055, 0)
+scale = Vector3(0.928, 0.956, 1)
+tint = Color(0.46, 0.72, 0.82, 1)
+light_energy = 0.72
+
+[node name="Nameplate" type="Label3D" parent="."]
+position = Vector3(0, 2.52, 0.18)
+pixel_size = 0.0040
+billboard = 1
+modulate = Color(0.74, 0.89, 0.92, 1)
+outline_modulate = Color(0.078, 0.089, 0.103, 1)
+text = "Natural Expeditions"
+font_size = 38
+outline_size = 8
+
+[node name="Interaction" type="Marker3D" parent="."]
+position = Vector3(0, 1.13, 0)

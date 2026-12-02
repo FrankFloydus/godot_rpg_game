@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityDelivery" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="1_delivery"]
+[ext_resource type="Resource" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_projectile.tres" id="2_projectile"]
+
+[resource]
+resource_name = "Necrotic Bolt delivery"
+script = ExtResource("1_delivery")
+kind = 2
+start_range = 12.5
+reach = 14.0
+projectile_speed = 13.5
+projectile = ExtResource("2_projectile")

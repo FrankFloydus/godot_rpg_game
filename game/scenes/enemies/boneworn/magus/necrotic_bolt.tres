@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3 uid="uid://ncm4t4s0a2y0"]
+
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="1_ability"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_ay7f0"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/staff_bolt.tres" id="2_icon"]
+[ext_resource type="Resource" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_delivery.tres" id="3_delivery"]
+[ext_resource type="Script" uid="uid://vwpgt8m4nfgc" path="res://data/combat/effect_definition.gd" id="4_8d7nu"]
+[ext_resource type="Script" uid="uid://ljsngc4f7ls3" path="res://data/combat/ability_cue.gd" id="5_bknsm"]
+[ext_resource type="Resource" path="res://scenes/enemies/boneworn/magus/necrotic_damage_effect.tres" id="DamageEffect"]
+
+[sub_resource type="Resource" id="PrimaryDamage"]
+script = ExtResource("2_ay7f0")
+effect = ExtResource("DamageEffect")
+magnitude = 0.0
+caster_damage_multiplier = 1.16
+
+[resource]
+resource_name = "Necrotic Bolt"
+script = ExtResource("1_ability")
+id = &"boneworn_magus_bolt"
+display_name = "Necrotic Bolt"
+icon = ExtResource("2_icon")
+icon_key = "bolt"
+description = "Gathers green necrotic energy and fires a single bolt. Sidestep or take cover."
+effect_applications = Array[ExtResource("2_ay7f0")]([SubResource("PrimaryDamage")])
+cooldown = 1.25
+cast_mode = 2
+delivery = ExtResource("3_delivery")
+windup = 0.68
+recovery = 0.86
+knockback_speed = 10.0
+uses_effect_items = true

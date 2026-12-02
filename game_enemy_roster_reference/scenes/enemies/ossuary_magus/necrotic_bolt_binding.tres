@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/ossuary_magus/magus_ability_binding.gd" id="1"]
+[ext_resource type="Resource" path="res://shared/combat/abilities/ossuary_magus/ossuary_magus_bolt.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ossuary_magus/magus_cast_focus.tscn" id="3"]
+
+[resource]
+resource_name = "Ossuary Magus Necrotic Bolt binding"
+script = ExtResource("1")
+ability = ExtResource("2")
+cast_bone = &"CastHand"
+windup_clip = &"Windup_ossuary_magus_bolt"
+release_clip = &"Strike_ossuary_magus_bolt"
+focus_scene = ExtResource("3")

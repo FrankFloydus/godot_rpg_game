@@ -1,18 +1,22 @@
 extends SceneTree
 ## Exercises the Training Ground through the production main scene and input bindings.
 
-const Game = preload("res://main.tscn")
-const Catalog = preload("res://combat/enemies/enemy_catalog.gd")
-const CardCatalog := preload("res://data/card_catalog.gd")
-const Enemy = preload("res://combat/enemies/enemy.gd")
-const Gear := preload("res://data/items/bases.gd")
-const HeldModels := preload("res://data/items/held_item_models.gd")
-const ItemArt := preload("res://ui/item_art.gd")
-const Items = preload("res://systems/items.gd")
-const SaveStore = preload("res://systems/save_store.gd")
-const CharacterSlots = preload("res://systems/character_slots.gd")
-const Arena = preload("res://world/training_ground.gd")
+const Game = preload("res://scenes/game/main.tscn")
+const Catalog = preload("res://script/catalogs/enemy_catalog.gd")
+const CardCatalog := preload("res://script/catalogs/card_catalog.gd")
+const Enemy = preload("res://shared/combat/enemies/enemy.gd")
+const EnemyProjectile = preload("res://shared/combat/effects/enemy_projectile.gd")
+const CombatActor = preload("res://tests/fixtures/combat_actor.gd")
+const Gear := preload("res://script/items/bases.gd")
+const HeldModels := preload("res://script/items/held_item_models.gd")
+const ItemArt := preload("res://shared/ui/items/item_art.gd")
+const Items = preload("res://script/items/items.gd")
+const SaveStore = preload("res://script/save/save_store.gd")
+const CharacterSlots = preload("res://script/save/character_slots.gd")
+const Arena = preload("res://scenes/locations/training_ground/training_ground.gd")
+const CombatLifetimeRules := preload("res://shared/catalogs/campaign/combat_lifetime_rules.tres")
 const SEED := 7395045
+const BONEWORN_MAGUS_ID := 57
 
 var _game: Node3D
 var _checks := 0
@@ -51,7 +55,7 @@ func _run() -> void:
 		for filename in DirAccess.get_files_at(_save_path):
 			DirAccess.remove_absolute(_save_path.path_join(filename))
 		DirAccess.remove_absolute(_save_path)
-	print("Hearth Below Training Ground: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game Training Ground: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
@@ -63,7 +67,8 @@ func _check_weapon_base_assets() -> void:
 		var id := String(base.id)
 		var model := HeldModels.scene_for(id, type)
 		var portrait := ItemArt.texture_for_base(id, type)
-		_check(model != null and model.resource_path.get_file() == id + ".glb"
+		var model_filename := "" if model == null else model.resource_path.get_file()
+		_check(model_filename in [id + ".glb", id + ".tscn"]
 			and portrait != null and portrait.resource_path.get_file() == id + ".png",
 			"%s resolves its own authored model and portrait" % base.name)
 
@@ -91,10 +96,16 @@ func _exercise_title_entry(checkpoint: Dictionary, checkpoint_files: PackedStrin
 			and not _game.title_screen.is_open() and not _game.hub.is_inside_tree(),
 			"The title button starts at the arena entrance"):
 		return false
-	_check(_game.player.gameplay_enabled and _game.player.combat_enabled
-			and _game.player.weapon_type == "sword_1h" and _game.inventory.gold == 30
-			and _game.unlocked == 1,
-		"Direct entry starts a fresh character with the starter sword and live combat")
+	var practice: RefCounted = _game._training_inventory
+	_check(_game.player.gameplay_enabled and _game.player.combat_enabled and _game.inventory.gold == 30
+			and _game.unlocked == 1 and _game.player.weapon_type == "flail_1h" and _game.player._shield_equipped
+			and practice.equipment.get("main_hand", {}).get("base_id") == "penitent_flail"
+			and practice.equipment.get("off_hand", {}).get("base_id") == "sealed_tower_shield",
+		"Direct entry equips Penitent Flail and Sealed Tower Shield for live combat")
+	if not _check(await _wait_for_navigation(arena), "Title practice publishes navigation for manual spawns"):
+		return false
+	await _ticks(60)
+	_check(_training_enemies().is_empty(), "Entering practice from the title leaves the arena clear")
 	if await _open_roster():
 		_check(_game.training_roster.selected_level() == 1, "The title-entry roster defaults to Enemy Level 1")
 		var profile_level := _game.training_roster.find_child("PlayerLevel", true, false) as SpinBox
@@ -107,11 +118,303 @@ func _exercise_title_entry(checkpoint: Dictionary, checkpoint_files: PackedStrin
 			"Training changes Player Level independently from Enemy and Item Level")
 		profile_level.value = 1
 		await _tap(KEY_F1)
+	_game._training_rng.seed = SEED
+	var opening := arena.to_global(arena.spawn_position + 4.7 * Vector3.FORWARD)
+	var magus := await _check_enemy_tab(opening)
+	if is_instance_valid(magus):
+		await _check_title_magus_combat(magus, opening)
+	for actor: CharacterBody3D in _training_enemies():
+		actor.queue_free()
+	await _ticks(1)
 	await _exercise_training_weaponry()
 	await _exercise_player_weapon_traces()
 	return _check(_game._save_now() == OK and CharacterSlots.load_slot(_save_path, 0) == checkpoint
 		and DirAccess.get_files_at(CharacterSlots.directory_for(_save_path, 0)) == checkpoint_files,
 		"Visiting training from the title leaves the existing checkpoint untouched")
+
+
+func _check_title_magus_combat(magus: Enemy, opening: Vector3) -> void:
+	if not _check(magus.archetype_id == BONEWORN_MAGUS_ID and magus.enemy_level == 1
+			and magus.rarity == "normal" and magus.affixes.is_empty(),
+			"The manually placed actor is a Level 1 Normal Boneworn Magus"):
+		return
+	var player: CharacterBody3D = _game.player
+	await _check_magus_bolt(magus, player, opening)
+	await _check_magus_staff_socket(magus)
+	await _check_magus_upper_body_recoil(magus, player)
+	await _check_magus_stun_recoil(magus, player)
+
+
+func _check_magus_bolt(magus: Enemy, player: CharacterBody3D, opening: Vector3) -> void:
+	var playback := magus.get_node("Model/Visual/AnimationPlayer") as AnimationPlayer
+	var muzzle := magus.find_child("NecroticBoltOrigin", true, false) as Node3D
+	var skull_attachment := muzzle.get_parent() as BoneAttachment3D if muzzle != null else null
+	if not _check(skull_attachment != null and skull_attachment.bone_name == &"bolt_origin",
+			"Godot imports the separate staff's skull socket on the authored bone"):
+		return
+	_check(magus.ability_loadout.size() == 3 and magus.ability_loadout[0].id == &"boneworn_magus_bolt"
+		and magus.ability_loadout[1].id == &"boneworn_magus_bolt_arc"
+		and magus.ability_loadout[2].display_name == "Life Drain",
+		"The live Magus has the two Necrotic Bolts and Life Drain in its attack loadout")
+	var skeleton := magus.find_child("Skeleton3D", true, false) as Skeleton3D
+	var reaction := skeleton.get_node("HitReaction") as SkeletonModifier3D
+	var player_body := player.get_node(^"Body") as CollisionShape3D
+	var previous_body_position := player_body.position
+	player_body.position.x += 0.12
+	var initial_life: float = player.life
+	var release := {"started": false, "clip": &"", "time": -1.0, "tick": -1,
+		"skull": Vector3.INF, "recoiling": false}
+	var record_release := func(event: Dictionary) -> void:
+		if event.ability_id == &"boneworn_magus_bolt":
+			if event.kind == &"cast_start":
+				release.started = true
+			elif event.kind == &"cast_end":
+				release.clip = playback.current_animation
+				release.time = playback.current_animation_position
+				release.tick = Engine.get_physics_frames()
+	# Capture the staff after the skeletal modifier, in the same tick as the release.
+	var record_visible_skull := func() -> void:
+		if release.tick == Engine.get_physics_frames():
+				release.skull = muzzle.global_position
+				release.recoiling = reaction.get("_clip") == playback.get_animation(&"Hit_Left")
+	magus.combat_event.connect(record_release)
+	skeleton.skeleton_updated.connect(record_visible_skull)
+	var dealt_following_hit := false
+	var projectile: EnemyProjectile
+	for tick in ceili(4.0 * Engine.physics_ticks_per_second):
+		await _ticks(1)
+		if not dealt_following_hit and playback.current_animation == &"Necrotic Bolt" \
+				and playback.current_animation_position >= 0.57 and release.tick < 0:
+			magus.take_hit({"physical": 1.0}, player, magus.aim_point(), magus.global_basis.x)
+			dealt_following_hit = true
+		for actor: Node in magus.get_parent().get_children():
+			if actor is EnemyProjectile and actor.in_flight():
+				projectile = actor
+				break
+		if projectile != null:
+			break
+	magus.combat_event.disconnect(record_release)
+	skeleton.skeleton_updated.disconnect(record_visible_skull)
+	var expected_target: Vector3 = player.projectile_aim_point()
+	_check(opening.distance_to(magus.global_position) > 0.10 and release.started,
+		"The encounter director repositions the Magus before ordering a cast")
+	_check(release.clip == &"Necrotic Bolt" and absf(release.time - 0.7322) < 0.00001,
+		"Necrotic Bolt commits at the exact authored clip time")
+	if not _check(projectile != null, "The autonomous cast launches a real pooled projectile"):
+		player_body.position = previous_body_position
+		return
+	_check(dealt_following_hit and release.recoiling and projectile._trace_origin.distance_to(release.skull) < 0.0015
+		and is_equal_approx(projectile._speed, 13.5) and projectile._custom_visual != null,
+		"The bolt matches the rendered skull on the release tick during hit recoil and uses the authored flight")
+	var expected_direction := projectile._trace_origin.direction_to(expected_target)
+	_check(projectile._direction.distance_to(expected_direction) < 0.001,
+		"The live bolt aims at the moved player collision shape in world space")
+	for tick in Engine.physics_ticks_per_second:
+		if player.life < initial_life:
+			break
+		await _ticks(1)
+	_check(player.life < initial_life, "The launched bolt can hit the actual Training Ground player")
+	player_body.position = previous_body_position
+	player.life = initial_life
+
+
+func _check_magus_staff_socket(magus: Enemy) -> void:
+	var visual := magus.get_node("Model/Visual")
+	var socket := visual.find_child("Socket_NecroStaff", true, false) as Node3D
+	var attachment := socket.get_parent() as BoneAttachment3D if socket != null else null
+	if not _check(attachment != null and attachment.get_parent() is Skeleton3D
+			and attachment.bone_name == &"staff_carry",
+			"Godot imports the authored staff socket on its animated carry bone"):
+		return
+	var staff := socket.get_node_or_null("NecroStaff") as Node3D
+	if not _check(staff != null and staff.scene_file_path.ends_with("/necro_staff.tscn")
+			and staff.transform.is_equal_approx(Transform3D.IDENTITY),
+			"The separate staff scene uses the authored socket as its grip without a local correction"):
+		return
+	var skeleton := attachment.get_parent() as Skeleton3D
+	var playback := visual.get_node("AnimationPlayer") as AnimationPlayer
+	magus.set_physics_process(false)
+	playback.play(&"Idle")
+	playback.seek(0.0, true)
+	playback.pause()
+	await _ticks(2)
+	_check(staff.global_basis.y.normalized().dot(Vector3.UP) > 0.70,
+		"The ornament end of the held staff points upward during Idle")
+	playback.play(&"Necrotic Bolt")
+	playback.seek(0.68, true)
+	playback.pause()
+	await _ticks(2)
+	var hand := skeleton.get_bone_global_pose(skeleton.find_bone(&"hand.l")).origin
+	var forearm := skeleton.get_bone_global_pose(skeleton.find_bone(&"forearm_stretch.l")).origin
+	var forearm_direction := (skeleton.global_basis * (hand - forearm)).normalized()
+	var shaft := staff.global_basis.y.normalized()
+	_check(shaft.dot(-magus.global_basis.z.normalized()) > 0.90 and shaft.dot(forearm_direction) > 0.92,
+		"At full bolt extension the staff points forward in line with the left forearm")
+	var windup := playback.get_animation(&"Life Drain Windup")
+	var channel := playback.get_animation(&"Life Drain Channel")
+	if not _check(windup != null and channel != null and channel.loop_mode == Animation.LOOP_LINEAR,
+			"The inherited model imports Life Drain windup and a looping channel"):
+		return
+	var cast_bone := skeleton.find_bone(&"life_drain_origin")
+	var staff_bone := skeleton.find_bone(&"staff_carry")
+	var left_hand := skeleton.find_bone(&"hand.l")
+	var right_hand := skeleton.find_bone(&"hand.r")
+	if not _check(cast_bone >= 0 and skeleton.get_bone_parent(cast_bone) == right_hand,
+			"Godot imports the authored beam origin on the free right hand"):
+		return
+	for clip: StringName in [&"Life Drain Windup", &"Life Drain Channel"]:
+		playback.play(clip)
+		playback.pause()
+		var keeps_left_grip := true
+		for phase in [0.0, 0.35, 0.70, 0.98]:
+			playback.seek(playback.get_animation(clip).length * phase, true)
+			await _ticks(2)
+			var mount := skeleton.get_bone_global_pose(staff_bone).origin
+			var left := skeleton.get_bone_global_pose(left_hand).origin
+			var right := skeleton.get_bone_global_pose(right_hand).origin
+			keeps_left_grip = keeps_left_grip and mount.distance_to(left) < 0.17 \
+				and mount.distance_to(right) > 0.22
+		_check(keeps_left_grip, "%s keeps the staff in the left hand throughout" % clip)
+
+
+func _check_magus_upper_body_recoil(magus: Enemy, player: CharacterBody3D) -> void:
+	var visual := magus.get_node("Model/Visual")
+	var skeleton := visual.find_child("Skeleton3D", true, false) as Skeleton3D
+	var reaction := skeleton.get_node_or_null("HitReaction") as SkeletonModifier3D
+	if not _check(reaction != null, "The Magus has an authored hit layer"):
+		return
+	var playback := visual.get_node("AnimationPlayer") as AnimationPlayer
+	# Hold one walk sample so motion measured here can only come from the hit layer.
+	magus.set_physics_process(false)
+	playback.play(&"Walk_Left")
+	playback.seek(0.25, true)
+	playback.pause()
+	await _ticks(1)
+	var head := skeleton.find_bone(&"head.x")
+	var foot := skeleton.find_bone(&"foot.l")
+	var head_start := skeleton.get_bone_global_pose(head).origin
+	var foot_start := skeleton.get_bone_global_pose(foot)
+	var sample := {"head_travel": 0.0, "foot_held": true}
+	var measure := func() -> void:
+		sample.head_travel = maxf(sample.head_travel, head_start.distance_to(skeleton.get_bone_global_pose(head).origin))
+		sample.foot_held = sample.foot_held and foot_start.is_equal_approx(skeleton.get_bone_global_pose(foot))
+	reaction.modification_processed.connect(measure)
+	magus.take_hit({"physical": 1.0}, player, magus.aim_point(), magus.global_basis.z)
+	await _ticks(18)
+	reaction.modification_processed.disconnect(measure)
+	_check(sample.head_travel > 0.02 and sample.foot_held,
+		"The authored hit moves the head on the split deform skeleton and holds the walk foot pose")
+
+
+func _check_magus_stun_recoil(magus: Enemy, player: CharacterBody3D) -> void:
+	var playback := magus.get_node("Model/Visual/AnimationPlayer") as AnimationPlayer
+	var reaction := magus.find_child("HitReaction", true, false) as SkeletonModifier3D
+	if reaction == null:
+		return
+	var stun_events: Array[Dictionary] = []
+	var record_stun := func(event: Dictionary) -> void:
+		if StringName(event.get("ability_id", "")) == &"stunned":
+			stun_events.append(event)
+	magus.combat_event.connect(record_stun)
+	magus.set_physics_process(true)
+	magus.take_hit({"physical": 1.0}, player, magus.aim_point(), magus.global_basis.x)
+	_check(magus.receive_stun_impact(magus.stun_threshold + 1.0, player)
+		and playback.current_animation == &"Stagger"
+		and reaction.get("_clip") == playback.get_animation(&"Hit_Left") and stun_events.is_empty(),
+		"Crossing the stun threshold starts Stagger and preserves the triggering directional hit")
+	var stagger_duration := playback.get_animation(&"Stagger").length
+	var tick_budget := ceili((stagger_duration + 0.5) * Engine.physics_ticks_per_second)
+	for tick in tick_budget:
+		if playback.current_animation == &"Stagger" and playback.current_animation_position >= stagger_duration - 0.18:
+			break
+		await _ticks(1)
+	var held_stun := magus._stun.remaining
+	var stagger_position := playback.current_animation_position
+	magus.take_hit({"physical": 1.0}, player, magus.aim_point(), -magus.global_basis.x)
+	var spanning_recoil := playback.get_animation(&"Hit_Right")
+	_check(playback.current_animation == &"Stagger" and reaction.get("_clip") == spanning_recoil
+		and is_equal_approx(playback.current_animation_position, stagger_position)
+		and not magus.receive_stun_impact(magus.stun_threshold + 1.0, player)
+		and is_equal_approx(magus._stun.remaining, held_stun),
+		"A late hit during Stagger plays its own direction and preserves Stagger and the reserved stun time")
+	for tick in tick_budget:
+		if playback.current_animation == &"Stunned":
+			break
+		await _ticks(1)
+	_check(playback.current_animation == &"Stunned" and reaction.get("_clip") == spanning_recoil
+		and stun_events.size() == 1,
+		"The same directional hit carries into the stun loop as timed stun starts once")
+	var timed_remaining := magus._stun.remaining
+	var loop_position := playback.current_animation_position
+	magus.take_hit({"physical": 1.0}, player, magus.aim_point(), magus.global_basis.x)
+	_check(playback.current_animation == &"Stunned" and reaction.get("_clip") == playback.get_animation(&"Hit_Left")
+		and is_equal_approx(playback.current_animation_position, loop_position)
+		and is_equal_approx(magus._stun.remaining, timed_remaining) and stun_events.size() == 1,
+		"A fresh hit layers over the timed stun loop without restarting either clock")
+	magus.combat_event.disconnect(record_stun)
+
+
+func _check_enemy_tab(combat_lineup := Vector3.INF) -> Enemy:
+	if not await _open_roster():
+		return null
+	var roster: Control = _game.training_roster
+	var tabs := roster.find_child("TrainingTabs", true, false) as TabContainer
+	tabs.current_tab = 0
+	var grid := roster.find_child("EnemyGrid", true, false) as GridContainer
+	var spawn := roster.find_child("SpawnEnemyQuantity", true, false) as Button
+	var card := grid.get_node_or_null("Enemy%d" % BONEWORN_MAGUS_ID) as Button if grid != null else null
+	var spec: Dictionary = Catalog.ARCHETYPES.get(BONEWORN_MAGUS_ID, {})
+	_check(Catalog.is_retired(0) and card != null and card.is_visible_in_tree()
+		and grid.get_child_count() == Catalog.ARCHETYPES.size(),
+		"The Enemy tab lists active archetypes including the Boneworn Magus and keeps the old first ID retired")
+	_check(spec.get("name", "") == "Boneworn Magus" and not bool(spec.get("spawn_in_pool", true)),
+		"The Boneworn Magus is selectable for practice and excluded from random recruitment")
+	_check(spawn != null and not spawn.disabled, "The Enemy tab enables spawning with a registered enemy")
+	var before := _training_enemies()
+	roster.spawn_requested.emit(0, 14, true)
+	await _ticks(2)
+	_check(_training_enemies() == before and roster.is_open() and not _game.player.gameplay_enabled,
+		"The normal spawn handler ignores a stale retired enemy ID and keeps the roster paused")
+	var magus: Enemy
+	if card != null:
+		card.grab_focus()
+		await _tap(KEY_ENTER)
+		var spawned := _training_enemies()
+		if _check(spawned.size() == 1 and spawned[0].archetype_id == BONEWORN_MAGUS_ID and roster.is_open(),
+				"Selecting the Magus card spawns one actor and keeps the roster open"):
+			magus = spawned[0] as Enemy
+			var nav_map: RID = _game.training_ground.navigation_map()
+			var nav_point := NavigationServer3D.map_get_closest_point(nav_map, magus.global_position)
+			_check(nav_point.distance_to(magus.global_position) < 0.25,
+				"The roster places the Magus on navigable ground")
+			if combat_lineup.is_finite():
+				# Resume AI from a repeatable clear lane after validating the roster's spawn point.
+				magus.global_position = combat_lineup
+				magus.reset_physics_interpolation()
+	await _tap(KEY_F1)
+	_check(not roster.is_open() and _game.player.gameplay_enabled,
+		"F1 closes the roster and resumes play")
+	return magus
+
+
+func _check_navigation_spawns(arena: Node3D) -> void:
+	var occupied: Array[Vector3] = []
+	var map: RID = arena.navigation_map()
+	var player_position: Vector3 = _game.player.global_position
+	var separated := true
+	for _index in 14:
+		var point: Vector3 = arena.random_enemy_spawn_point(player_position, occupied, 7.0)
+		if not point.is_finite():
+			break
+		separated = separated and point.distance_to(NavigationServer3D.map_get_closest_point(map, point)) < 0.1
+		separated = separated and point.distance_to(player_position) >= 6.999
+		for other: Vector3 in occupied:
+			separated = separated and other.distance_to(point) >= 1.999
+		occupied.append(point)
+	_check(separated and occupied.size() == 14,
+		"The arena samples fourteen separated horde points on navigation at least 7 m from the player")
+	var unreachable: Vector3 = arena.random_enemy_spawn_point(player_position, occupied, 100.0)
+	_check(not unreachable.is_finite(), "The navigation sampler rejects unreachable spawn clearance")
 
 
 func _exercise_training_weaponry() -> void:
@@ -170,28 +473,32 @@ func _exercise_training_weaponry() -> void:
 		practice_seal = practice_seal or supply.get("supply_kind") == "unveiling_scroll"
 	_check(rolled.get("unidentified", false) and practice_seal,
 		"A practice rare drops fully pre-rolled alongside a Scribe's Seal for testing")
-	if not await _open_roster():
-		return
 	item_level.value = 1
 
 	var player: CharacterBody3D = _game.player
 	var practice: RefCounted = _game._training_inventory
 	var starter: StringName = practice.equipped_id("main_hand")
-	var first: Node3D = await _spawn_weapon_choice(grid, "pyre_of_the_unburied")
-	if not _check(first != null, "Clicking a Legendary in Weaponry spawns a real ground pickup"):
+	var count_before: int = _game._training_props.get_child_count()
+	var axe_button := grid.get_node("Weapon_pyre_of_the_unburied") as Button
+	axe_button.pressed.emit()
+	axe_button.pressed.emit()
+	await _ticks(3)
+	if not _check(_game.training_roster.is_open() and tabs.current_tab == 1 and not player.gameplay_enabled
+			and _game._training_props.get_child_count() == count_before + 2,
+			"Two Weaponry requests in one tick both drop pickups with the Weaponry tab still open"):
 		return
+	var first := _game._training_props.get_child(count_before) as Node3D
+	var next := _game._training_props.get_child(count_before + 1) as Node3D
 	var axe := StringName(first.payload.item.id)
-	_check(player.weapon_type == "sword_1h" and practice.get_item(axe).is_empty(),
+	_check(player.weapon_type == "flail_1h" and practice.get_item(axe).is_empty(),
 		"Clicking Weaponry leaves the item on the ground and keeps the current weapon equipped")
-	if not await _open_roster():
-		return
-	var next: Node3D = await _spawn_weapon_choice(grid, "pyre_of_the_unburied")
-	_check(next != null and next != first and next.payload.item.id != first.payload.item.id
+	_check(next.payload.item.id != first.payload.item.id
 		and next.global_position.distance_to(first.global_position) > 0.75,
 		"Spawning one weapon twice creates separate pickups with separate item IDs")
+	await _tap(KEY_F1)
 	await _pick_up_practice_item(first)
 	_check(practice.get_item(axe).get("legendary_id") == "pyre_of_the_unburied"
-		and player.weapon_type == "sword_1h" and _game.inventory.get_item(axe).is_empty(),
+		and player.weapon_type == "flail_1h" and _game.inventory.get_item(axe).is_empty(),
 		"E moves the pickup into the practice pack for manual equipping")
 	await _tap(KEY_I)
 	if not _check(_game.inventory_ui.is_open() and _game.inventory_ui._inventory == practice,
@@ -208,6 +515,7 @@ func _exercise_training_weaponry() -> void:
 	var shield_drop: Node3D = await _spawn_weapon_choice(grid, "the_pale_door")
 	if not _check(shield_drop != null, "Weaponry also spawns Legendary off-hand pickups"):
 		return
+	await _tap(KEY_F1)
 	var shield := StringName(shield_drop.payload.item.id)
 	await _pick_up_practice_item(shield_drop)
 	await _tap(KEY_I)
@@ -234,7 +542,7 @@ func _spawn_weapon_choice(grid: GridContainer, choice_id: String) -> Node3D:
 	var count: int = _game._training_props.get_child_count()
 	button.pressed.emit()
 	await _ticks(3)
-	if _game.training_roster.is_open() or _game._training_props.get_child_count() <= count:
+	if not _game.training_roster.is_open() or _game._training_props.get_child_count() <= count:
 		return null
 	return _game._training_props.get_child(count) as Node3D
 
@@ -253,6 +561,12 @@ func _exercise_player_weapon_traces() -> void:
 	toggle.button_pressed = true
 	await _tap(KEY_F1)
 	var trace: MultiMeshInstance3D = _game._training_weapon_trace
+	var draw_box: Callable = _game.player.weapon_trace
+	var initial_lifetimes: Array[float] = []
+	_game.player.weapon_trace = func(pose: Transform3D, size: Vector3) -> void:
+		draw_box.call(pose, size)
+		if initial_lifetimes.is_empty():
+			initial_lifetimes.append(trace._expires[trace._head] - trace._time)
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
@@ -268,10 +582,13 @@ func _exercise_player_weapon_traces() -> void:
 	await _ticks(2)
 	_check(trace._count > 0 and trace.multimesh.visible_instance_count > 0,
 		"A real input renders the actual sampled melee box transforms")
-	if trace._count > 0:
-		var remaining: float = trace._expires[trace._head] - trace._time
-		_check(remaining > 1.85 and remaining <= 2.01, "The earliest weapon trace starts with a two-second lifetime")
-	await _ticks(162)
+	var lifetime: float = CombatLifetimeRules.player_trace_seconds
+	_check(not initial_lifetimes.is_empty() and is_equal_approx(initial_lifetimes[0], lifetime),
+		"The trace starts with the authored lifetime (%s seconds)" % lifetime)
+	for frame in ceili((lifetime + 0.7) * Engine.physics_ticks_per_second):
+		if trace._count == 0:
+			break
+		await _ticks(1)
 	_check(trace._count == 0 and trace.multimesh.visible_instance_count == 0,
 		"Timed traces clear all boxes after the swing")
 	toggle.button_pressed = false
@@ -385,77 +702,44 @@ func _exercise_arena() -> void:
 		return
 	var arena: Node3D = _game.training_ground
 	_check(_game.player.combat_enabled and _on_arrival(arena), "Arrival places the player at the arena entrance with live combat enabled")
-	_check(_training_enemies().is_empty(), "The arena initially contains no enemies")
+	_check(_game._training_inventory.equipment == _game.inventory.equipment,
+		"Entering through Cinderhold copies the character's equipped campaign gear")
 	if not _check(await _wait_for_navigation(arena), "The arena publishes a native navigation map"):
 		return
+	await _ticks(6)
+	_check(_training_enemies().is_empty(), "Entering through Cinderhold leaves the arena clear")
 	_check_pillar_cover(arena)
+	await _check_magus_cover_strafe()
 	await _exercise_swimming_pool(arena)
 	await _exercise_training_cards(campaign_deck)
 	await _check_bestiary_access(true)
-	var scene_assets := _check_enemy_scenes()
+	var magus := await _check_enemy_tab()
+	if is_instance_valid(magus):
+		magus.queue_free()
+		await _ticks(1)
+	_check_navigation_spawns(arena)
 
 	if not await _open_roster():
 		return
-	var grid := _game.training_roster.find_child("EnemyGrid", true, false) as GridContainer
-	if not _check(is_instance_valid(grid) and grid.get_child_count() == Catalog.ARCHETYPES.size(),
-			"F1 lists one selection for every enemy archetype"):
-		return
-	var all_selectable := true
-	for id in range(Catalog.ARCHETYPES.size()):
-		var card := grid.get_node_or_null("Enemy%d" % id) as Button
-		all_selectable = all_selectable and card != null and not card.disabled
-	_check(all_selectable, "Enemy cards are selectable without campaign discoveries")
 	var trace_toggle := _game.training_roster.find_child("ShowAbilityTraces", true, false) as CheckButton
 	_check(trace_toggle != null and trace_toggle.is_visible_in_tree() and not trace_toggle.button_pressed,
-		"The F1 roster offers Ability Traces and leaves them off by default")
-
-	await _tap(KEY_F1)
-	_check(not _game.training_roster.is_open() and _game.player.gameplay_enabled, "F1 toggles the roster closed and resumes play")
-	if not await _open_roster():
-		return
+		"The Enemy tab shows the ability trace control with tracing off by default")
 	await _tap(KEY_ESCAPE)
 	_check(not _game.training_roster.is_open() and not _game.hud.is_menu_open() and _game.player.gameplay_enabled,
 		"Escape closes the roster and returns to play")
 
-	if not await _choose_enemy(grid, 0):
-		return
-	var enemies := _training_enemies()
-	if not _check(enemies.size() == 1 and int(enemies[0].archetype_id) == 0,
-			"The Grave Thrall card spawns its matching enemy and resumes gameplay"):
-		return
-	var thrall := enemies[0]
-	_check(thrall.enemy_level == 1 and thrall.rarity == "normal" and thrall.affixes.is_empty(),
-		"The default Training Ground spawn is Level 1 Normal without affixes")
-	var normal_stats := Vector3(thrall.max_health, thrall._base_damage, thrall._base_speed)
-	var normal_scale: float = thrall._model.scale.x
-	_check(await _observe_native_movement(thrall),
-		"The spawned Grave Thrall advances through its native behavior runner")
-	if not is_instance_valid(_game.training_ground) or _training_enemies().is_empty():
-		_check(false, "Grave Thrall survives the movement probe")
-		return
-	if trace_toggle != null:
-		await _check_ability_traces(thrall, trace_toggle)
-	var last_id := Catalog.ARCHETYPES.size() - 1
-	if not await _open_roster() or not _select_enemy_level(2) or not await _activate_enemy_card(grid, last_id):
-		return
-	enemies = _training_enemies()
-	if not _check(enemies.size() == 2 and thrall in enemies and int(enemies.back().archetype_id) == last_id,
-			"The last card spawns a Dread Knight alongside the Grave Thrall"):
-		return
-	_check(int(Catalog.ARCHETYPES[last_id].level) > 2 and enemies.back().enemy_level == 2 and thrall.enemy_level == 1,
-		"The selected Level 2 ignores the campaign level requirement and leaves the existing Level 1 Thrall unchanged")
-	_check(enemies[0].global_position.distance_squared_to(enemies[1].global_position) > 1.0,
-		"Concurrent spawns use separate positions")
-	for enemy in enemies:
-		var runner := enemy.get_node_or_null("Brain") as AIBehaviorRunner
-		_check(runner != null and runner.tree != null and runner.tree.validate().is_empty() and runner.tree.resource_path.begins_with("res://"),
-			"%s uses a valid native behavior tree resource" % enemy.display_name)
-		var expected: Dictionary = scene_assets.get(int(enemy.archetype_id), {})
-		var attached_ai := enemy.get_script() as GDScript
-		_check(not expected.is_empty() and enemy.scene_file_path == expected.scene and attached_ai != null
-			and attached_ai.resource_path == expected.ai, "%s spawns from its own combat scene and AI script" % enemy.display_name)
-
-	thrall.take_damage(100000.0, "physical", _game.player)
+	var fixture := _spawn_combat_fixture(Vector3(0.0, 0.08, -3.0))
+	var normal_stats := Vector3(fixture.max_health, fixture._base_damage, fixture._base_speed)
+	var normal_scale: float = fixture._model.scale.x
+	_check(fixture.enemy_level == 1 and fixture.rarity == "normal" and fixture.affixes.is_empty(),
+		"The default arena combat setup uses Level 1 Normal without affixes")
+	fixture.engage_player()
+	_check(await _observe_native_movement(fixture),
+		"The arena combat fixture advances through its native behavior runner")
+	if is_instance_valid(fixture) and trace_toggle != null:
+		await _check_ability_traces(fixture, trace_toggle)
+	if is_instance_valid(fixture):
+		fixture.take_damage(100000.0, "physical", _game.player)
 	_check(int(_game.inventory.gold) == gold and _game.bestiary_discoveries.size() == discovery_count,
 		"Training combat does not award gold or populate the campaign Bestiary")
 	_check(int(_game.unlocked) == unlocked and int(_game.completions) == completions,
@@ -470,6 +754,7 @@ func _exercise_arena() -> void:
 	_check(checkpoint.get("card_deck", {}) == campaign_deck,
 		"Saving while the practice deck is edited stores only the campaign loadout")
 
+	_game.player.stats.dodge_chance = 0.0
 	_game.player.receive_enemy_hit(100000.0, "physical")
 	await _ticks(10)
 	if not _check(is_instance_valid(_game.training_ground) and _game.training_ground.is_inside_tree()
@@ -478,7 +763,7 @@ func _exercise_arena() -> void:
 		return
 	_check(is_equal_approx(_game.player.life, float(_game.player.stats.max_health)),
 		"A training defeat restores the player to full Life in the arena")
-	await _check_affixed_spawns(grid, normal_stats, normal_scale)
+	await _check_affixed_fixtures(normal_stats, normal_scale)
 
 	var return_portal: Node3D = _game._training_portal
 	_aim(_game.training_ground.spawn_position, return_portal.global_position + return_portal.interaction_point)
@@ -498,57 +783,12 @@ func _exercise_arena() -> void:
 	_check(not is_instance_valid(_game._training_trace_visuals),
 		"Leaving the Training Ground removes its trace overlay")
 	await _check_bestiary_access(false)
-
-
-func _check_enemy_scenes() -> Dictionary[int, Dictionary]:
-	var assets: Dictionary[int, Dictionary] = {}
-	var directories := {}
-	var scripts := {}
-	var authored_visuals := 0
-	var registered_bipeds := 0
-	var inspectable_bipeds := 0
-	for id in range(Catalog.ARCHETYPES.size()):
-		var actor := Catalog.instantiate(id)
-		if actor == null:
-			continue
-		var scene_path := actor.scene_file_path
-		var ai := actor.get_script() as GDScript
-		var model := actor.get_node_or_null("Model")
-		var collision := actor.get_node_or_null("BodyCollision") as CollisionShape3D
-		var animation := actor.get_node_or_null("Model/Rig/AnimationPlayer") as AnimationPlayer
-		var skeletons := model.find_children("*", "Skeleton3D") if model != null else []
-		if model != null and not model.find_children("*", "MeshInstance3D").is_empty() \
-				and not skeletons.is_empty() \
-				and collision != null and collision.shape is CapsuleShape3D \
-				and animation != null and animation.has_animation(&"Idle") and animation.has_animation(&"Walk") \
-				and animation.has_animation(&"Windup") and animation.has_animation(&"Strike"):
-			authored_visuals += 1
-			var skeleton := skeletons[0] as Skeleton3D
-			var spine := skeleton.find_bone(&"Spine")
-			var left := skeleton.find_bone(&"ArmLeft1")
-			var right := skeleton.find_bone(&"ArmRight1")
-			var head := skeleton.find_bone(&"Head")
-			if min(spine, left, right, head) >= 0:
-				inspectable_bipeds += 1
-				if skeleton.get_bone_parent(left) == spine and skeleton.get_bone_parent(right) == spine \
-						and skeleton.get_bone_parent(head) == spine:
-					registered_bipeds += 1
-		if not scene_path.is_empty() and ResourceLoader.exists(scene_path, "PackedScene") and ai != null:
-			var directory := scene_path.get_base_dir()
-			var definition: Dictionary = actor.definition()
-			if ai.resource_path.get_base_dir() == directory and int(definition.get("id", -1)) == id \
-					and definition.get("name") == Catalog.ARCHETYPES[id].name:
-				assets[id] = {"scene": scene_path, "ai": ai.resource_path}
-				directories[directory] = true
-				scripts[ai.resource_path] = true
-		actor.free()
-	var roster_count := Catalog.ARCHETYPES.size()
-	_check(assets.size() == roster_count and directories.size() == roster_count and scripts.size() == roster_count,
-		"All %d archetypes instantiate their own packed scene and matching AI script" % roster_count)
-	_check(authored_visuals == assets.size(), "Every enemy scene owns skinned meshes, a skeleton, collision, and four animation clips")
-	_check(inspectable_bipeds >= 15 and registered_bipeds == inspectable_bipeds,
-		"Biped head and shoulder joints remain registered to the chest as it moves")
-	return assets
+	_aim(_game.hub.training_arrival_position(), hub_gate)
+	await _ticks(4)
+	await _tap(KEY_E)
+	await _ticks(6)
+	_check(is_instance_valid(_game.training_ground) and _on_arrival(_game.training_ground)
+		and _training_enemies().is_empty(), "Reentering from Cinderhold opens a fresh empty arena")
 
 
 func _check_bestiary_access(in_training: bool) -> void:
@@ -556,17 +796,14 @@ func _check_bestiary_access(in_training: bool) -> void:
 	_game.hud.settings_requested.emit()
 	_game.hud.bestiary_requested.emit()
 	var bestiary: Control = _game.bestiary
-	var expected_access: bool = bestiary.is_open() and bestiary._cards.size() == Catalog.ARCHETYPES.size()
-	for id in bestiary._cards.size():
-		var available: bool = in_training or _game.bestiary_discoveries.has(id)
-		var selectable: bool = not bestiary._cards[id].disabled
-		expected_access = expected_access and selectable == available
-	_check(expected_access, "Every Bestiary entry is selectable in training" if in_training else "The hub Bestiary uses campaign discoveries again")
-	if in_training and expected_access:
-		var last_id := Catalog.ARCHETYPES.size() - 1
-		bestiary._cards[last_id].pressed.emit()
-		_check(bestiary._active_id == last_id, "The Training Ground Bestiary opens the selected detail page")
-		await _tap(KEY_ESCAPE)
+	var index := Catalog.ARCHETYPES.keys().find(BONEWORN_MAGUS_ID)
+	var card := bestiary._cards[index] as Button if index >= 0 and index < bestiary._cards.size() else null
+	_check(bestiary.is_open() and bestiary._active_id == -1 and card != null and card.disabled == (not in_training),
+		"The Training Ground Bestiary shows the Boneworn Magus" if in_training
+		else "The Refuge Bestiary keeps the undiscovered Magus locked")
+	var empty_roster := bestiary.find_child("EmptyRoster", true, false) as Label
+	_check(empty_roster != null and not empty_roster.is_visible_in_tree(),
+		"The Bestiary shows the registered roster")
 	await _tap(KEY_ESCAPE)
 	await _tap(KEY_ESCAPE)
 	await _tap(KEY_ESCAPE)
@@ -579,64 +816,106 @@ func _open_roster() -> bool:
 		"F1 in the Training Ground opens the roster and suspends combat")
 
 
-func _choose_enemy(grid: GridContainer, id: int) -> bool:
-	if not await _open_roster():
-		return false
-	return await _activate_enemy_card(grid, id)
+func _spawn_combat_fixture(point: Vector3, level := 1, rarity := "normal",
+		affixes: Array[String] = []) -> CharacterBody3D:
+	var actor: CharacterBody3D = CombatActor.new_actor()
+	_game._prepare_training_enemy(actor, level, rarity, affixes, point)
+	_game._refresh_training_encounter_rating()
+	return actor
 
 
-func _activate_enemy_card(grid: GridContainer, id: int) -> bool:
-	var card := grid.get_node_or_null("Enemy%d" % id) as Button
-	if not _check(card != null, "The selected card exists for %s" % Catalog.ARCHETYPES[id].name):
-		return false
-	card.grab_focus()
-	await _tap(KEY_ENTER)
-	return _check(not _game.training_roster.is_open() and _game.player.gameplay_enabled,
-		"Spawning from the roster closes it and resumes combat")
+func _check_affixed_fixtures(normal: Vector3, normal_scale: float) -> void:
+	var magic := _spawn_combat_fixture(Vector3(-3.0, 0.08, -2.0), 1, "magic", ["vital"])
+	magic.set_physics_process(false)
+	var rare := _spawn_combat_fixture(Vector3(3.0, 0.08, -2.0), 1, "rare", ["vital", "ravaging", "quick"])
+	rare.set_physics_process(false)
+	_check(is_equal_approx(float(magic.max_health), normal.x * 1.46 * 1.42),
+		"Magic rarity and the selected Vital affix multiply max life")
+	_check(is_equal_approx(float(rare.max_health), normal.x * 2.27 * 1.42)
+		and is_equal_approx(float(rare._base_damage), normal.y * 1.62 * 1.27)
+		and is_equal_approx(float(rare._base_speed), normal.z * 1.17),
+		"Rare rarity and the three chosen affixes affect life, damage, and movement")
+	_check(magic._model.scale.x > normal_scale and rare._model.scale.x > magic._model.scale.x
+		and magic.affixes.has("vital") and rare.affixes.has("ravaging") and rare.affixes.has("quick"),
+		"Affixed fixtures retain their rarity scale and selected affixes")
+	var hud: Control = _game.hud
+	var eye_position := Vector3(0.0, 0.08, 3.0)
+	magic.display_name = "Magic Target"
+	rare.display_name = "Rare Target"
+	_aim(eye_position, magic.aim_point())
+	magic.take_damage(1.0, "physical", _game.player)
+	magic.receive_stun_impact(magic.stun_threshold * 0.73, _game.player)
+	await _ticks(3)
+	_check(hud._enemy_target.visible and hud._enemy_name.text == magic.display_name
+		and is_equal_approx(hud._enemy_life.value, magic.health / magic.max_health)
+		and is_equal_approx(hud._enemy_stun.value, 0.73)
+		and hud._enemy_name.get_theme_color("font_color") == Enemy.RARITY_COLORS["magic"]
+		and magic.get_node_or_null("EnemyIndicator") == null,
+		"The crosshair exposes current Life, stun buildup, and name in the HUD with no overhead plate")
+	_aim(eye_position, rare.aim_point())
+	await _ticks(3)
+	_check(hud._enemy_target.visible and hud._enemy_name.text == rare.display_name
+		and is_equal_approx(hud._enemy_stun.value, 0.0),
+		"Aiming at a different enemy switches the readout immediately")
+	_aim(eye_position, eye_position + Vector3(-2.0, 3.0, -4.0))
+	rare.take_damage(2.0, "physical", _game.player)
+	rare.receive_stun_impact(rare.stun_threshold * 0.35, _game.player)
+	await _ticks(3)
+	_check(hud._enemy_target.visible and hud._enemy_name.text == rare.display_name
+		and is_equal_approx(hud._enemy_life.value, rare.health / rare.max_health)
+		and is_equal_approx(hud._enemy_stun.value, 0.35),
+		"A short aim break preserves the selected enemy and continues to show its live Life and stun")
+	var linger := ceili(_game.ENEMY_TARGET_HOLD_SECONDS * Engine.physics_ticks_per_second)
+	var fade := ceili(_game.ENEMY_TARGET_FADE_SECONDS * Engine.physics_ticks_per_second)
+	await _ticks(linger - floori(fade * 0.5) - 3)
+	_check(hud._enemy_target.visible and hud._enemy_target.modulate.a > 0.0 and hud._enemy_target.modulate.a < 1.0,
+		"The retained target fades at the end of the hold interval")
+	await _ticks(fade)
+	_check(not hud._enemy_target.visible, "The HUD clears after sustained aim loss")
+	var rare_position: Vector3 = rare.global_position
+	rare.global_position = Vector3(-7.25, 0.06, 3.40)
+	_aim(Vector3(-7.25, 0.06, -3.50), rare.aim_point())
+	await _ticks(3)
+	_check(not hud._enemy_target.visible, "A real arena pillar blocks fresh target acquisition")
+	rare.global_position = rare_position
+	_aim(eye_position, rare.aim_point())
+	await _ticks(3)
+	rare._target = _game.player
+	rare._sight = true
+	_aim(eye_position, eye_position + Vector3.BACK)
+	await _ticks(linger + 3)
+	_check(hud._enemy_target.visible and hud._enemy_name.text == rare.display_name,
+		"An acquired enemy actively fighting the player remains visible after sustained aim loss")
+	rare._sight = false
+	_aim(eye_position, eye_position + Vector3.BACK)
+	await _ticks(2)
+	_check(not hud._enemy_target.visible, "Turning the target behind the player clears the retained readout")
+	_aim(eye_position, rare.aim_point())
+	await _ticks(3)
+	rare.global_position = eye_position + Vector3.FORWARD * 30.0
+	await _ticks(2)
+	_check(not hud._enemy_target.visible, "A target outside HUD range clears immediately")
+	rare.global_position = rare_position
+	_check_high_level_spawn(rare)
 
 
-func _check_affixed_spawns(grid: GridContainer, normal: Vector3, normal_scale: float) -> void:
-	var magic := await _spawn_affixed_thrall(grid, "magic", ["vital"])
-	if magic != null:
-		_check(is_equal_approx(float(magic.max_health), normal.x * 1.46 * 1.42),
-			"Magic rarity and the selected Vital affix multiply max life")
-	var rare := await _spawn_affixed_thrall(grid, "rare", ["vital", "ravaging", "quick"])
-	if rare != null:
-		_check(is_equal_approx(float(rare.max_health), normal.x * 2.27 * 1.42)
-			and is_equal_approx(float(rare._base_damage), normal.y * 1.62 * 1.27)
-			and is_equal_approx(float(rare._base_speed), normal.z * 1.17),
-			"Rare rarity and the three chosen affixes affect life, damage, and movement")
-	if magic != null and rare != null:
-		var magic_bar: Color = magic._bar.get_instance_shader_parameter("bar_color")
-		var rare_bar: Color = rare._bar.get_instance_shader_parameter("bar_color")
-		_check(magic._model.scale.x > normal_scale and rare._model.scale.x > magic._model.scale.x
-			and magic_bar.b > magic_bar.r and rare_bar.r > rare_bar.b
-			and "Vital" in magic._title.text and "Ravaging" in rare._title.text and "Quick" in rare._title.text,
-			"Affixed spawns show their rarity scale, bar color, and selected affix names")
-	if rare != null:
-		await _check_high_level_spawn(grid, rare)
-	if _game.training_roster.is_open():
-		await _tap(KEY_ESCAPE)
-
-
-func _check_high_level_spawn(grid: GridContainer, level_one: CharacterBody3D) -> void:
+func _check_high_level_spawn(level_one: CharacterBody3D) -> void:
 	var arena_encounter: AIEncounter3D = _game._training_encounter
 	var arena_rules := arena_encounter.get_attack_rules()
 	var arena_peak: float = _game._training_pressure._director.peak_pressure
-	var level_30 := await _spawn_affixed_thrall(grid, "rare", ["vital", "ravaging", "quick"], 30)
-	if level_30 == null:
-		return
+	var level_30 := _spawn_combat_fixture(Vector3(0.0, 0.08, -4.0), 30, "rare", ["vital", "ravaging", "quick"])
+	level_30.set_physics_process(false)
 	var summary: Dictionary = level_30.combat_tuning_summary()
 	_check(summary.level == 30 and level_one.enemy_level == 1 and level_30.max_health > level_one.max_health
 		and level_30._attack_damage() > level_one._attack_damage(),
-		"The Level 30 selection scales the new enemy without changing the earlier Level 1 spawn")
+		"Level 30 scales the new combat fixture while the earlier fixture stays Level 1")
 	var other_encounter := Enemy.create_ai_encounter(20, _game.player, false)
 	var deep_rules := other_encounter.get_attack_rules()
 	_check(_game._training_encounter == arena_encounter and arena_encounter.get_attack_rules() == deep_rules
 		and arena_encounter.get_attack_rules() != arena_rules and level_one._encounter == arena_encounter
 		and is_equal_approx(_game._training_pressure._director.peak_pressure, 30.0),
 		"The new high-level enemy raises the arena to deep encounter pressure without replacing the coordinator")
-	var other_actor := Catalog.instantiate(0)
+	var other_actor: CharacterBody3D = CombatActor.new_actor()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = SEED
 	var affixes: Array[String] = ["vital", "ravaging", "quick"]
@@ -651,63 +930,14 @@ func _check_high_level_spawn(grid: GridContainer, level_one: CharacterBody3D) ->
 		"A different encounter resolves identical Level 30 Life, movement, and damage with the same rarity and affixes")
 	other_actor.free()
 	other_encounter.free()
-	arena_encounter.try_begin_attack(_game.player, &"hearth_melee", 0.1)
-	var pressure := arena_encounter.get_attack_pressure(_game.player, &"hearth_melee")
+	arena_encounter.try_begin_attack(_game.player, &"rpg_melee", 0.1)
+	var pressure := arena_encounter.get_attack_pressure(_game.player, &"rpg_melee")
 	level_30.take_damage(100000.0, "physical", _game.player)
 	_check(_game._training_encounter == arena_encounter and arena_encounter.get_attack_rules() == arena_rules
 		and is_equal_approx(_game._training_pressure._director.peak_pressure, arena_peak)
-		and is_equal_approx(arena_encounter.get_attack_pressure(_game.player, &"hearth_melee"), pressure)
+		and is_equal_approx(arena_encounter.get_attack_pressure(_game.player, &"rpg_melee"), pressure)
 		and arena_encounter.is_target_valid(_game.player) and level_one.is_in_group("enemies"),
 		"Defeating the highest-level enemy restores the live low-level pressure without clearing the attack meter")
-
-
-func _select_enemy_level(enemy_level: int) -> bool:
-	var selector := _game.training_roster.find_child("EnemyLevel", true, false) as SpinBox
-	if not _check(selector != null and selector.is_visible_in_tree() and selector.editable,
-			"The F1 roster offers an editable Enemy Level selector"):
-		return false
-	selector.get_line_edit().text = str(enemy_level)
-	return _check(_game.training_roster.selected_level() == enemy_level, "The roster accepts Enemy Level %d" % enemy_level)
-
-
-func _spawn_affixed_thrall(grid: GridContainer, rarity: String, affixes: Array[String], enemy_level := 1) -> CharacterBody3D:
-	if not await _open_roster() or not _select_enemy_level(enemy_level) or not await _press_roster_button("Rarity" + rarity.capitalize()):
-		return null
-	var roster: Control = _game.training_roster
-	for previous: String in roster.selected_affixes():
-		if previous not in affixes and not await _press_roster_button("Affix_" + previous):
-			return null
-	for affix in affixes:
-		if affix not in roster.selected_affixes() and not await _press_roster_button("Affix_" + affix):
-			return null
-	var selected: Array[String] = roster.selected_affixes().duplicate()
-	var expected := affixes.duplicate()
-	selected.sort()
-	expected.sort()
-	_check(roster.selected_rarity() == rarity and selected == expected,
-		"The F1 controls retain the selected %s rarity and affixes" % rarity.capitalize())
-	var count_before := _training_enemies().size()
-	if not await _activate_enemy_card(grid, 0):
-		return null
-	var enemies := _training_enemies()
-	if not _check(enemies.size() == count_before + 1, "Selecting the card spawns another Thrall"):
-		return null
-	var thrall: CharacterBody3D = enemies.back()
-	var actual: Array[String] = thrall.affixes.duplicate()
-	actual.sort()
-	_check(thrall.archetype_id == 0 and thrall.rarity == rarity and actual == expected,
-		"The live %s Thrall carries the exact selected affixes" % rarity.capitalize())
-	return thrall
-
-
-func _press_roster_button(button_name: String) -> bool:
-	var button := _game.training_roster.find_child(button_name, true, false) as Button
-	if not _check(button != null and button.is_visible_in_tree() and not button.disabled,
-			"The %s control is selectable" % button_name):
-		return false
-	button.grab_focus()
-	await _tap(KEY_ENTER)
-	return true
 
 
 func _observe_native_movement(enemy: CharacterBody3D) -> bool:
@@ -724,17 +954,16 @@ func _observe_native_movement(enemy: CharacterBody3D) -> bool:
 	return false
 
 
-func _check_ability_traces(thrall: CharacterBody3D, toggle: CheckButton) -> void:
-	thrall.global_position = Vector3(0.0, 0.08, 1.35)
-	thrall.velocity = Vector3.ZERO
-	_aim(Vector3(0.0, 0.08, 3.0), thrall.aim_point())
-	var casts := _completed_cuts()
-	_check(await _wait_for_cut(casts) and _visible_trace_count() == 0,
-		"A real Graveknife Cut draws no trace while the option is off")
+func _check_ability_traces(actor: CharacterBody3D, toggle: CheckButton) -> void:
+	actor.global_position = Vector3(0.0, 0.08, 1.35)
+	actor.velocity = Vector3.ZERO
+	_aim(Vector3(0.0, 0.08, 3.0), actor.aim_point())
+	var casts := _completed_fixture_attacks(actor)
+	_check(await _wait_for_attack(actor, casts) and _visible_trace_count() == 0,
+		"A real fixture attack draws no trace while the option is off")
 	if not await _open_roster():
 		return
-	toggle.grab_focus()
-	await _tap(KEY_ENTER)
+	toggle.button_pressed = true
 	_check(toggle.button_pressed, "The roster toggle enables enemy ability tracing")
 	var trace_group: Node3D = _game._training_trace_visuals
 	var trace_lifetimes := {}
@@ -749,7 +978,7 @@ func _check_ability_traces(thrall: CharacterBody3D, toggle: CheckButton) -> void
 
 	var trace := await _wait_for_trace()
 	trace_group.child_entered_tree.disconnect(measure_trace)
-	if _check(is_instance_valid(trace), "An already-spawned Grave Thrall draws the next resolved cut"):
+	if _check(is_instance_valid(trace), "An existing combat actor draws its next resolved attack"):
 		var trace_id := trace.get_instance_id()
 		for frame in range(140):
 			if trace_lifetimes.has(trace_id):
@@ -763,30 +992,29 @@ func _check_ability_traces(thrall: CharacterBody3D, toggle: CheckButton) -> void
 	trace = await _wait_for_trace()
 	if not await _open_roster():
 		return
-	if _check(is_instance_valid(trace), "Another resolved cut draws another trace"):
+	if _check(is_instance_valid(trace), "Another resolved attack draws another trace"):
 		await _ticks(roundi(2.0 * Engine.physics_ticks_per_second) + 5)
 		_check(is_instance_valid(trace), "Trace lifetime pauses while the F1 roster is open")
-	toggle.grab_focus()
-	await _tap(KEY_ENTER)
+	toggle.button_pressed = false
 	_check(not toggle.button_pressed and _visible_trace_count() == 0,
 		"Turning tracing off clears the current overlays")
 	await _tap(KEY_F1)
-	casts = _completed_cuts()
-	_check(await _wait_for_cut(casts) and _visible_trace_count() == 0,
-		"Further attacks by that Thrall leave tracing off")
+	casts = _completed_fixture_attacks(actor)
+	_check(await _wait_for_attack(actor, casts) and _visible_trace_count() == 0,
+		"Further attacks by the same actor leave tracing off")
 
 
-func _completed_cuts() -> int:
+func _completed_fixture_attacks(actor: CharacterBody3D) -> int:
 	var count := 0
 	for event: Dictionary in _game._combat_events:
-		if event.kind == &"cast_end" and event.actor == "Grave Thrall" and event.ability_id == &"graveknife_cut":
+		if event.kind == &"cast_end" and event.actor == actor.display_name and event.ability_id == actor.ability_loadout[0].id:
 			count += 1
 	return count
 
 
-func _wait_for_cut(previous: int) -> bool:
+func _wait_for_attack(actor: CharacterBody3D, previous: int) -> bool:
 	for frame in range(240):
-		if _completed_cuts() > previous:
+		if _completed_fixture_attacks(actor) > previous:
 			return true
 		await _ticks(1)
 	return false
@@ -867,6 +1095,44 @@ func _check_pillar_cover(arena: Node3D) -> void:
 			"The %s pillar blocks sight while leaving a complete native route around it" % ("left" if center < 0.0 else "right"))
 
 
+func _check_magus_cover_strafe() -> void:
+	var player: CharacterBody3D = _game.player
+	var saved_position := player.global_position
+	var saved_yaw := player.rotation.y
+	var saved_pitch: float = player.get_node("Neck").rotation.x
+	var center: float = Arena.PILLAR_CENTERS[0]
+	var no_affixes: Array[String] = []
+	for strafing: bool in [true, false]:
+		player.place_at(Vector3(center + 3.8, 0.06, -2.35))
+		var magus := Catalog.instantiate(BONEWORN_MAGUS_ID) as Enemy
+		if not strafing:
+			magus.strafe_while_targeting = false
+		_game._prepare_training_enemy(magus, 1, "normal", no_affixes, Vector3(center, 0.07, -2.2), -1)
+		magus.engage_player()
+		magus._sample_perception()
+		var acquired := magus._sight and magus._target == player
+		player.place_at(Vector3(center, 0.06, 3.0))
+		var animation := magus.get_node("Model/Visual/AnimationPlayer") as AnimationPlayer
+		var matching_steps := 0
+		for tick in ceili(1.25 * Engine.physics_ticks_per_second):
+			await _ticks(1)
+			var motion := magus.get_real_velocity().slide(Vector3.UP)
+			if magus._sight or magus._target != player or motion.length_squared() < 0.04:
+				continue
+			var forward := -magus.global_basis.z
+			var toward_player := (player.global_position - magus.global_position).slide(Vector3.UP).normalized()
+			if strafing and forward.dot(toward_player) > 0.97 and animation.current_animation in [&"Walk_Left", &"Walk_Right"]:
+				matching_steps += 1
+			elif not strafing and forward.dot(motion.normalized()) > 0.97 and animation.current_animation == &"Walk":
+				matching_steps += 1
+		_check(acquired and matching_steps >= 12, "The Magus retains its target behind the pillar and %s" % (
+			"faces it while using a side strafe" if strafing else "faces travel when target-relative movement is disabled"))
+		magus.queue_free()
+		await _ticks(2)
+	player.place_at(saved_position, saved_yaw, saved_pitch)
+	await _ticks(2)
+
+
 func _training_enemies() -> Array[CharacterBody3D]:
 	var actors: Array[CharacterBody3D] = []
 	if not is_instance_valid(_game._training_actors):
@@ -908,12 +1174,12 @@ func _tap(key: Key) -> void:
 	await _ticks(3)
 
 
-func _click_menu(point: Vector2) -> void:
+func _click_menu(point: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
 	for pressed: bool in [true, false]:
 		var event := InputEventMouseButton.new()
 		event.position = point
 		event.global_position = point
-		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_index = button
 		event.pressed = pressed
 		root.push_input(event, true)
 	await _ticks(3)

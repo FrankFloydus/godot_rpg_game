@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://c4qwa1u32i5tm"]
+
+[ext_resource type="Script" uid="uid://dp5rgknifyvqy" path="res://data/combat/weapon_hit_stop_profile.gd" id="1_6ur4r"]
+[ext_resource type="Script" uid="uid://dtggqquq6sfu6" path="res://data/combat/weapon_hit_stop.gd" id="1_hit_stop"]
+
+[sub_resource type="Resource" id="Resource_yst4k"]
+script = ExtResource("1_6ur4r")
+light_kill_seconds = 0.05
+charged_hit_seconds = 0.05
+charged_kill_seconds = 0.1
+brutal_kill_seconds = 0.1499999999999999
+
+[resource]
+resource_name = "Weapon Hit Stop"
+script = ExtResource("1_hit_stop")
+profiles = Dictionary[String, ExtResource("1_6ur4r")]({
+"flail_1h": SubResource("Resource_yst4k")
+})

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3 uid="uid://bjprf4iftwqf7"]
+
+[ext_resource type="Script" uid="uid://37de4pddyub4" path="res://data/presentation/impact_feedback.gd" id="1_impact"]
+[ext_resource type="Script" uid="uid://c0awk8je544yp" path="res://data/combat/lethal_impact_profile.gd" id="2_kvfgi"]
+
+[sub_resource type="Resource" id="Resource_t72oa"]
+script = ExtResource("2_kvfgi")
+launch_speed = 8.0
+scale_launch_by_body_size = true
+maximum_launch_bonus = 0.82
+contact_kick_speed = 2.4
+
+[sub_resource type="Resource" id="Resource_dutwe"]
+script = ExtResource("2_kvfgi")
+launch_speed = 12.8
+scale_launch_by_body_size = true
+maximum_launch_bonus = 0.82
+contact_kick_speed = 2.4
+brutal_kill_enabled = false
+
+[sub_resource type="Resource" id="Resource_b4q31"]
+script = ExtResource("2_kvfgi")
+launch_speed = 12.8
+scale_launch_by_body_size = true
+maximum_launch_bonus = 0.82
+contact_kick_speed = 2.4
+
+[sub_resource type="Resource" id="Resource_kvfgi"]
+script = ExtResource("2_kvfgi")
+launch_speed = 12.8
+scale_launch_by_body_size = true
+maximum_launch_bonus = 0.82
+contact_kick_speed = 2.4
+brutal_kill_enabled = false
+
+[resource]
+script = ExtResource("1_impact")
+blunt_launch_speed = 8.0
+weapon_overrides = Dictionary[String, ExtResource("2_kvfgi")]({
+"flail_1h/light/": SubResource("Resource_t72oa"),
+"mace_2h/charged/": SubResource("Resource_dutwe"),
+"mace_2h/charged/heavy_down": SubResource("Resource_b4q31"),
+"mace_2h/light/": SubResource("Resource_kvfgi")
+})

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/stone_arm_sweep.tres" id="2"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.88
+reach = 2.15
+half_angle = 78.0
+
+[resource]
+resource_name = "Bellows Shove"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"rattlewing_bellows_shove"
+display_name = "Bellows Shove"
+icon = ExtResource("2")
+icon_key = "sweep"
+description = "Raises both wings and snaps them forward at close range. A landed hit pushes you away. Block or step behind it during the wind-up."
+action_key = "rattlewing_bellows_shove"
+damage_type = "physical"
+windup = 0.76
+recovery = 1.14
+cooldown = 2.45
+damage_multiplier = 0.80
+knockback_speed = 5.2

@@ -1,10 +1,10 @@
 extends SceneTree
 ## Checks actual raycast hits, sustained GPU retirement and room-owned reuse.
 
-const Game := preload("res://main.tscn")
-const Projectile := preload("res://combat/effects/enemy_projectile.gd")
-const Pool := preload("res://combat/effects/enemy_projectile_pool.gd")
-const Catalog := preload("res://combat/enemies/enemy_catalog.gd")
+const Game := preload("res://scenes/game/main.tscn")
+const Projectile := preload("res://shared/combat/effects/enemy_projectile.gd")
+const Pool := preload("res://shared/combat/effects/enemy_projectile_pool.gd")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
 
 var _game: Node
 var _caster: CharacterBody3D
@@ -25,7 +25,7 @@ func _run() -> void:
 	_game.title_screen.training_requested.emit()
 	await _ticks(3)
 	_owner = _game._training_actors
-	_caster = Catalog.instantiate(1)
+	_caster = CombatActor.new_actor(true)
 	var affixes: Array[String] = []
 	_game._prepare_training_enemy(_caster, 1, "normal", affixes, Vector3(0.0, 0.08, -2.6))
 	_caster.set_physics_process(false)
@@ -33,6 +33,7 @@ func _run() -> void:
 	_caster._attack_ability = _caster._cast_definition().combat_details()
 	await _check_native_ranged_shot()
 	await _check_magical_fade()
+	await _check_typed_appearance_reuse()
 	await _check_range_and_clock()
 	var retained := await _check_burst_and_cap()
 	_game.queue_free()
@@ -53,7 +54,7 @@ func _check_native_ranged_shot() -> void:
 	_caster._spawn_projectile(start, Vector3.BACK)
 	var shot := _active_shot()
 	if not _check(shot != null and shot.in_flight() and shot._arrow.visible,
-			"The live archer path creates an active physical projectile under the encounter owner"):
+			"The live ranged actor path creates an active physical projectile under the encounter owner"):
 		return
 	await _ticks(25)
 	_check(_game.player.life < before and _traces.size() == 1 and _traces[0].hit,
@@ -84,6 +85,29 @@ func _check_magical_fade() -> void:
 	var pool := _owner.get_node(NodePath(Pool.POOL_NAME))
 	_check(pool._available.has(shot) and pool._available.has(second),
 		"Both variants return to the owner only after their visual lifetime")
+
+
+func _check_typed_appearance_reuse() -> void:
+	var ability := CombatActor.attack(AbilityDelivery.Kind.PROJECTILE)
+	var preset := AbilityProjectile.new()
+	ability.delivery.projectile = preset
+	var start := Vector3(-1.7, 1.15, -0.3)
+	var previous: Projectile
+	for appearance: AbilityProjectile.Appearance in [AbilityProjectile.Appearance.SHELL_SHARD,
+			AbilityProjectile.Appearance.SILK_NEEDLE, AbilityProjectile.Appearance.ARROW]:
+		preset.appearance = appearance
+		var shot := Pool.take(_owner) as Projectile
+		shot.launch(start, start + Vector3.FORWARD, 12.0, 1.0, "physical", "",
+			_caster, _game.player, Color.WHITE, 0.12, ability.combat_details())
+		_check((previous == null or shot == previous) and not shot._bolt.visible
+				and shot._shell_shard.visible == (appearance == AbilityProjectile.Appearance.SHELL_SHARD)
+				and shot._silk_needle.visible == (appearance == AbilityProjectile.Appearance.SILK_NEEDLE)
+				and shot._arrow.visible == (appearance == AbilityProjectile.Appearance.ARROW),
+			"A pooled projectile shows only its current typed appearance")
+		await _ticks(3)
+		_check(not shot._shell_shard.visible and not shot._silk_needle.visible,
+			"Retirement hides the previous projectile appearance")
+		previous = shot
 
 
 func _check_range_and_clock() -> void:

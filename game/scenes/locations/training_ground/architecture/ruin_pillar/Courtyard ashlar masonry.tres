@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b0qsgcwb6vakw"]
+
+[ext_resource type="Texture2D" uid="uid://b3p5a4vq6sr1d" path="res://scenes/locations/training_ground/architecture/ruin_pillar/training_ruin_pillar_crypt_wall_authored.jpg" id="1_t6xnj"]
+[ext_resource type="Texture2D" uid="uid://doqabbrwn82gj" path="res://T_grunge_low.png" id="2_wpd23"]
+
+[resource]
+resource_name = "Courtyard ashlar masonry"
+cull_mode = 2
+albedo_texture = ExtResource("1_t6xnj")
+roughness_texture = ExtResource("2_wpd23")
+metadata/_gltf_primary_texture_coord = 0

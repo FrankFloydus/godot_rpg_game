@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bt5rbkp0yqan5"]
+
+[ext_resource type="Texture2D" uid="uid://b1iqhyjob21tr" path="res://scenes/enemies/boneworn/magus/textures/boneworn_magus_basecolor.jpg" id="1_i4yg7"]
+[ext_resource type="Texture2D" uid="uid://civ74rrsin13s" path="res://scenes/enemies/boneworn/magus/textures/normal.png" id="2_fffej"]
+
+[resource]
+resource_name = "Boneworn Magus"
+cull_mode = 2
+albedo_color = Color(0.8375548, 0.786701, 0.7029085, 1)
+albedo_texture = ExtResource("1_i4yg7")
+normal_enabled = true
+normal_scale = 0.57
+normal_texture = ExtResource("2_fffej")
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.83
+reach = 1.97
+half_angle = 43.0
+
+[resource]
+resource_name = "Marrowsnare"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"reliquary_tick_marrowsnare"
+display_name = "Marrowsnare"
+icon_key = "cut"
+description = "A hook bite leaves a cord that deals a second hit if it stays attached. Back away until the cord snaps or put solid cover between you and the tick."
+action_key = "reliquary_tick_marrowsnare"
+damage_type = "physical"
+windup = 0.55
+recovery = 1.49
+cooldown = 3.75
+damage_multiplier = 0.82
+execution_profile = {
+"tether_damage_multiplier": 0.92,
+"tether_reach": 3.15,
+"tether_seconds": 1.03
+}

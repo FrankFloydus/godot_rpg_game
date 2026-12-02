@@ -1,0 +1,230 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_loot_simulator.gd" id="1"]
+
+[node name="LootSimulator" type="ScrollContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+script = ExtResource("1")
+
+[node name="Body" type="VBoxContainer" parent="."]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Inputs" type="HFlowContainer" parent="Body"]
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+
+[node name="SourceInput" type="VBoxContainer" parent="Body/Inputs"]
+custom_minimum_size = Vector2(158, 0)
+
+[node name="Label" type="Label" parent="Body/Inputs/SourceInput"]
+tooltip_text = "Choose the game's gear, card, merchant, or material roll rules."
+text = "Loot source"
+mouse_filter = 1
+
+[node name="Source" type="OptionButton" parent="Body/Inputs/SourceInput"]
+unique_name_in_owner = true
+tooltip_text = "Choose the game's gear, card, merchant, or material roll rules."
+
+[node name="RollsInput" type="VBoxContainer" parent="Body/Inputs"]
+custom_minimum_size = Vector2(105, 0)
+
+[node name="Label" type="Label" parent="Body/Inputs/RollsInput"]
+tooltip_text = "Number of attempts. For merchant stock, one roll generates one complete batch of offers."
+text = "Rolls"
+mouse_filter = 1
+
+[node name="Rolls" type="SpinBox" parent="Body/Inputs/RollsInput"]
+unique_name_in_owner = true
+tooltip_text = "Number of attempts. For merchant stock, one roll generates one complete batch of offers."
+min_value = 1.0
+max_value = 100000.0
+value = 1000.0
+select_all_on_focus = true
+
+[node name="LevelInput" type="VBoxContainer" parent="Body/Inputs"]
+custom_minimum_size = Vector2(105, 0)
+
+[node name="LevelLabel" type="Label" parent="Body/Inputs/LevelInput"]
+unique_name_in_owner = true
+text = "Item level"
+mouse_filter = 1
+
+[node name="Level" type="SpinBox" parent="Body/Inputs/LevelInput"]
+unique_name_in_owner = true
+min_value = 1.0
+max_value = 100.0
+value = 10.0
+select_all_on_focus = true
+
+[node name="ProfileInput" type="VBoxContainer" parent="Body/Inputs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+
+[node name="ProfileLabel" type="Label" parent="Body/Inputs/ProfileInput"]
+unique_name_in_owner = true
+text = "Drop profile"
+mouse_filter = 1
+
+[node name="Profile" type="OptionButton" parent="Body/Inputs/ProfileInput"]
+unique_name_in_owner = true
+fit_to_longest_item = false
+text_overrun_behavior = 3
+
+[node name="RarityInput" type="VBoxContainer" parent="Body/Inputs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+
+[node name="Label" type="Label" parent="Body/Inputs/RarityInput"]
+tooltip_text = "Player increased Loot Rarity in percentage points. The runtime applies its level scaling and multiplier caps."
+text = "Loot rarity (%)"
+mouse_filter = 1
+
+[node name="LootRarity" type="SpinBox" parent="Body/Inputs/RarityInput"]
+unique_name_in_owner = true
+tooltip_text = "Player increased Loot Rarity in percentage points. The runtime applies its level scaling and multiplier caps."
+min_value = -100.0
+max_value = 1000.0
+step = 0.1
+select_all_on_focus = true
+
+[node name="BaseInput" type="VBoxContainer" parent="Body/Inputs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(154, 0)
+
+[node name="Label" type="Label" parent="Body/Inputs/BaseInput"]
+tooltip_text = "Use the normal base pool or force one base eligible at the selected level. Forcing a base also limits legendary candidates."
+text = "Gear base"
+mouse_filter = 1
+
+[node name="Base" type="OptionButton" parent="Body/Inputs/BaseInput"]
+unique_name_in_owner = true
+tooltip_text = "Use the normal base pool or force one base eligible at the selected level. Forcing a base also limits legendary candidates."
+fit_to_longest_item = false
+text_overrun_behavior = 3
+
+[node name="OffersInput" type="VBoxContainer" parent="Body/Inputs"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(105, 0)
+
+[node name="Label" type="Label" parent="Body/Inputs/OffersInput"]
+tooltip_text = "Number of offers in each merchant restock. Cinderhold normally stocks seven."
+text = "Offers per roll"
+mouse_filter = 1
+
+[node name="Offers" type="SpinBox" parent="Body/Inputs/OffersInput"]
+unique_name_in_owner = true
+tooltip_text = "Number of offers in each merchant restock. Cinderhold normally stocks seven."
+min_value = 1.0
+max_value = 50.0
+value = 7.0
+select_all_on_focus = true
+
+[node name="CardOptions" type="HFlowContainer" parent="Body"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/h_separation = 12
+
+[node name="ExcludeStarters" type="CheckBox" parent="Body/CardOptions"]
+unique_name_in_owner = true
+tooltip_text = "Treat the three starting cards as already owned. Turn this off to include them in the eligible pool."
+button_pressed = true
+text = "Exclude starter cards"
+
+[node name="Collect" type="CheckBox" parent="Body/CardOptions"]
+unique_name_in_owner = true
+tooltip_text = "Remove each awarded card from later rolls in this run to simulate building a collection. Leave unchecked for independent rolls."
+text = "Collect as you roll"
+
+[node name="RunControls" type="HFlowContainer" parent="Body"]
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+
+[node name="SeedInput" type="VBoxContainer" parent="Body/RunControls"]
+custom_minimum_size = Vector2(198, 0)
+
+[node name="Label" type="Label" parent="Body/RunControls/SeedInput"]
+tooltip_text = "Integer used to start the local random generator. Repeat a seed with the same settings and saved tables to reproduce a run."
+text = "Seed"
+mouse_filter = 1
+
+[node name="Seed" type="LineEdit" parent="Body/RunControls/SeedInput"]
+unique_name_in_owner = true
+tooltip_text = "Enter a signed 64-bit integer. Leave blank for a fresh seed. A run fills in the seed it used."
+placeholder_text = "Blank generates a seed"
+select_all_on_focus = true
+
+[node name="NewSeed" type="Button" parent="Body/RunControls"]
+unique_name_in_owner = true
+size_flags_vertical = 8
+theme_type_variation = &"WorkbenchQuiet"
+tooltip_text = "Generate a new seed without running the simulation."
+text = "New seed"
+
+[node name="Run" type="Button" parent="Body/RunControls"]
+unique_name_in_owner = true
+size_flags_vertical = 8
+theme_type_variation = &"WorkbenchPrimary"
+tooltip_text = "Run the requested attempts against the saved loot tables with an isolated random generator."
+text = "Run simulation"
+
+[node name="Cancel" type="Button" parent="Body/RunControls"]
+unique_name_in_owner = true
+visible = false
+size_flags_vertical = 8
+theme_type_variation = &"WorkbenchQuiet"
+tooltip_text = "Stop the run and keep the results from completed rolls."
+text = "Stop run"
+
+[node name="Status" type="Label" parent="Body"]
+unique_name_in_owner = true
+theme_type_variation = &"WorkbenchMuted"
+text = "Run a simulation to see results. The simulator uses saved loot tables."
+autowrap_mode = 3
+
+[node name="Results" type="VBoxContainer" parent="Body"]
+unique_name_in_owner = true
+visible = false
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="Header" type="HBoxContainer" parent="Body/Results"]
+
+[node name="Summary" type="Label" parent="Body/Results/Header"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_type_variation = &"WorkbenchRecordHeading"
+autowrap_mode = 3
+
+[node name="EditInputs" type="Button" parent="Body/Results/Header"]
+unique_name_in_owner = true
+size_flags_vertical = 4
+theme_type_variation = &"WorkbenchQuiet"
+tooltip_text = "Return to the run settings. The last results stay available until you run again."
+text = "Edit inputs"
+
+[node name="ResultView" type="TabBar" parent="Body/Results"]
+unique_name_in_owner = true
+focus_mode = 2
+tab_count = 3
+tab_0/title = "Rarity"
+tab_1/title = "Drop counts"
+tab_2/title = "Samples"
+
+[node name="ResultHelp" type="Label" parent="Body/Results"]
+unique_name_in_owner = true
+theme_type_variation = &"WorkbenchMuted"
+autowrap_mode = 3
+
+[node name="Table" type="Tree" parent="Body/Results"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 236)
+size_flags_vertical = 3
+columns = 3
+column_titles_visible = true
+hide_root = true

@@ -1,0 +1,37 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bgf00ox640x1m"]
+
+[ext_resource type="Shader" uid="uid://c4af4u70ui45x" path="res://scenes/player/effects/camera/shader_retro.gdshader" id="2_scene"]
+
+[resource]
+shader = ExtResource("2_scene")
+shader_parameter/pixelization = true
+shader_parameter/pixel_size = 700.0
+shader_parameter/posterization = true
+shader_parameter/color_depth = 6
+shader_parameter/preserve_posterization_detail = true
+shader_parameter/merge_similar_colors = false
+shader_parameter/color_merge_strength = 0.55999998748288
+shader_parameter/use_custom_palette = false
+shader_parameter/palette_size = 256
+shader_parameter/palette_columns = 16
+shader_parameter/use_single_row = false
+shader_parameter/palette_row = 0
+shader_parameter/merge_threshold = 0.0
+shader_parameter/hue_shift_range = 0.0
+shader_parameter/contrast_threshold = 0.0
+shader_parameter/dithering = true
+shader_parameter/dither_strength = 0.01
+shader_parameter/cartoonization = false
+shader_parameter/cartoon_bands = 6
+shader_parameter/cartoon_strength = 0.7
+shader_parameter/outline_width = 1.25
+shader_parameter/outline_threshold = 0.075
+shader_parameter/outline_strength = 0.86
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_fade_start = 14.0
+shader_parameter/outline_fade_end = 30.0
+shader_parameter/jitter_intensity = 0.0
+shader_parameter/vignette = false
+shader_parameter/vignette_intensity = 0.47200002242
+shader_parameter/vignette_opacity = 0.566000026885
+shader_parameter/aberration_strength = 0.0

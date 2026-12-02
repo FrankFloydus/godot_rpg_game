@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3 uid="uid://bhn6t6flxjxji"]
+
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Script" uid="uid://vwpgt8m4nfgc" path="res://data/combat/effect_definition.gd" id="2_effect_definition"]
+[ext_resource type="Resource" path="res://shared/combat/effects/rooted.tres" id="3_effect"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/cobweb_trap.tres" id="icon_art"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 7
+start_range = 8.8
+reach = 10.5
+projectile_speed = 10.0
+
+[resource]
+resource_name = "Cobweb Trap"
+script = ExtResource("1_definition")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"cobweb_trap"
+display_name = "Cobweb Trap"
+icon = ExtResource("icon_art")
+icon_key = "cobweb"
+description = "Launches a web that roots a target on impact. Solid cover blocks the web."
+cooldown = 7.0
+action_key = "cobweb"
+windup = 0.7
+recovery = 0.86
+damage_multiplier = 0.0
+on_hit_effects = Array[ExtResource("2_effect_definition")]([ExtResource("3_effect")])

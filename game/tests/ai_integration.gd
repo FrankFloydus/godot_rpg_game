@@ -1,10 +1,13 @@
 extends SceneTree
 ## Exercises the native AI through live Training Ground combat.
 
-const Game = preload("res://main.tscn")
-const Enemy = preload("res://combat/enemies/enemy.gd")
-const Catalog = preload("res://combat/enemies/enemy_catalog.gd")
-const Projectile = preload("res://combat/effects/enemy_projectile.gd")
+const Game = preload("res://scenes/game/main.tscn")
+const Enemy = preload("res://shared/combat/enemies/enemy.gd")
+const EnemyCatalog := preload("res://script/catalogs/enemy_catalog.gd")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const Projectile = preload("res://shared/combat/effects/enemy_projectile.gd")
+const LifeDrain := preload("res://scenes/enemies/boneworn/magus/life_drain.tres")
+const LifeDrainBinding := preload("res://scenes/enemies/boneworn/magus/life_drain_binding.tres")
 const NATIVE_ATTACK := "telegraph_commit_recover"
 
 var _game: Node3D
@@ -34,13 +37,15 @@ func _run() -> void:
 		await _check_attack(true)
 	_game.free()
 	await _ticks(2)
-	print("Hearth Below native AI integration: %d checks, %d failures" % [_checks, _failures])
+	await _check_interrupted_context(true, true)
+	await _check_interrupted_context(false, false)
+	print("Godot_RPG_Game native AI integration: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
 func _check_attack(ranged: bool) -> void:
 	_game._reset_training_combat()
-	var actor: Node3D = Catalog.instantiate(1 if ranged else 0)
+	var actor: Node3D = CombatActor.new_actor(ranged)
 	_game._prepare_training_enemy(actor, 1, "normal", [] as Array[String], Vector3(0.0, 0.08, 0.0))
 	var label := "Ranged" if ranged else "Melee"
 	await _ticks(3)
@@ -86,6 +91,75 @@ func _check_attack(ranged: bool) -> void:
 		_check(start.distance_to(finish) > 0.5, "The native melee actor closes distance to the player")
 		_check(_game.player.life < before, "The native melee attack damages the real player")
 		_check(saw_pressure, "Actual combat records pressure in the native horde director")
+
+
+func _check_interrupted_context(drop_target: bool, free_node: bool) -> void:
+	var world := Node3D.new()
+	root.add_child(world)
+	var floor_body := StaticBody3D.new()
+	var floor_shape := CollisionShape3D.new()
+	var floor_box := BoxShape3D.new()
+	floor_box.size = Vector3(30.0, 0.1, 30.0)
+	floor_shape.shape = floor_box
+	floor_shape.position.y = -0.05
+	floor_body.add_child(floor_shape)
+	world.add_child(floor_body)
+	var target := Node3D.new()
+	target.position.z = 5.4
+	world.add_child(target)
+	var encounter := Enemy.create_ai_encounter(1, target, false)
+	world.add_child(encounter)
+	var magus := EnemyCatalog.instantiate(57) as Enemy
+	magus.ability_loadout = [LifeDrain]
+	var binding := LifeDrainBinding.duplicate() as EnemyAbilityBinding
+	binding.available_rarities = EnemyAbilityBinding.ALL_RARITIES
+	magus.ability_bindings = [binding]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 483
+	magus.setup(target, 1, "normal", rng)
+	magus.configure_ai(encounter)
+	magus.position.y = 0.08
+	world.add_child(magus)
+	var events: Array[Dictionary] = []
+	magus.combat_event.connect(events.append)
+	var removed: Node3D = target if drop_target else encounter
+	var description := "freed target" if drop_target else "detached coordinator"
+	for frame in range(330):
+		await _ticks(1)
+		if is_instance_valid(magus._beam_visual):
+			break
+	if _check(is_instance_valid(magus._beam_visual) and magus._attack_cast_open,
+			"Real Life Drain is channeling before loss of its %s" % description):
+		if free_node:
+			removed.queue_free()
+		else:
+			encounter.update_position(magus, target, AIEncounter3D.RING_NORMAL)
+			_check(encounter.owns_melee_slot(magus, target),
+				"The live coordinator can hold a positioning claim before detachment")
+			world.remove_child(removed)
+		await _ticks(12)
+		var animation := magus.get_node("Model/Visual/AnimationPlayer") as AnimationPlayer
+		var cancels := events.filter(func(event: Dictionary) -> bool: return event.kind == &"cast_cancel")
+		var reason := "Target left the encounter" if drop_target else "Encounter coordinator unavailable"
+		_check(cancels.size() == 1 and cancels[0].detail == reason and not magus._attack_cast_open,
+			"Loss of the %s emits exactly one cast cancellation" % description)
+		_check(magus._attack_phase == Enemy.AttackPhase.READY and not is_instance_valid(magus._beam_visual)
+			and animation.current_animation != &"Life Drain Channel" and not magus.targets_player_in_combat(),
+			"Loss of the %s clears the attack and channel presentation" % description)
+		if not free_node:
+			world.add_child(removed)
+			_check(not encounter.owns_melee_slot(magus, target),
+				"The detached coordinator has no stale positioning claim when it returns")
+			var cooldown := magus._ability_runtime.remaining(LifeDrain)
+			_check(cooldown > 0.0, "Restoring the coordinator preserves the committed spell cooldown")
+			for frame in range(ceili((cooldown + 5.5) * Engine.physics_ticks_per_second)):
+				await _ticks(1)
+				if is_instance_valid(magus._beam_visual):
+					break
+			_check(is_instance_valid(magus._beam_visual),
+				"The actor starts a fresh cast when the coordinator returns")
+	world.queue_free()
+	await _ticks(2)
 
 
 func _stand(enemy: Node3D, distance: float) -> Vector3:

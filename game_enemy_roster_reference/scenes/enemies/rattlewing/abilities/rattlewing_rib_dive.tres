@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/ember_pounce.tres" id="2"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 4
+floor_warning = true
+start_range = 4.24
+reach = 4.65
+width = 0.64
+dash_speed = 10.6
+
+[resource]
+resource_name = "Rib Skim"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"rattlewing_rib_dive"
+display_name = "Rib Skim"
+icon = ExtResource("2")
+icon_key = "pounce"
+description = "Folds its wings around its ribs and dives down the marked lane. The dive stops at solid cover. Step sideways before it launches."
+action_key = "rattlewing_rib_dive"
+damage_type = "physical"
+windup = 0.71
+recovery = 0.98
+cooldown = 3.8
+damage_multiplier = 1.23
+stun_buildup = 18.0

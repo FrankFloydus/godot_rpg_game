@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dfif4d4xsqn2c"]
+
+[ext_resource type="Script" uid="uid://bkeqc7sir5obp" path="res://scenes/enemies/ossuary_archer/ossuary_archer_ai.gd" id="1_enemy_ai"]
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="2_ability_definition"]
+[ext_resource type="Resource" path="res://scenes/enemies/ossuary_archer/abilities/ossuary_descending_cut.tres" id="3_ability"]
+[ext_resource type="Resource" path="res://scenes/enemies/ossuary_archer/abilities/ossuary_backhand_cut.tres" id="4_ability"]
+[ext_resource type="Script" uid="uid://cd8eohg56orfi" path="res://shared/combat/enemies/enemy_model.gd" id="5_6c8t3"]
+[ext_resource type="Resource" path="res://scenes/enemies/ossuary_archer/abilities/ossuary_shield_guard.tres" id="6_shield_guard"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/ossuary_archer/ossuary_sentinel_motion.tres" id="EditableMotion"]
+[ext_resource type="PackedScene" uid="uid://ccffpq4oo3a1k" path="res://scenes/enemies/ossuary_archer/models/ossuary_sentinel.glb" id="SkeletalArt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g740a"]
+radius = 0.33
+height = 1.85
+
+[node name="OssuarySentinel" type="CharacterBody3D" unique_id=475602483]
+collision_layer = 4
+collision_mask = 7
+floor_snap_length = 0.22
+script = ExtResource("1_enemy_ai")
+base_life = 8.5
+base_attack_damage = 2.0
+base_move_speed = 1.8
+ability_loadout = Array[ExtResource("2_ability_definition")]([ExtResource("3_ability"), ExtResource("4_ability"), ExtResource("6_shield_guard")])
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1385645655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("CapsuleShape3D_g740a")
+
+[node name="Model" type="Node3D" parent="." unique_id=175293503]
+script = ExtResource("5_6c8t3")
+metadata/ragdoll_equipment_surface_prefix = "Sentinel Equipment"
+metadata/ragdoll_visual_only_branches = Array[StringName]([&"foot.R", &"foot.L", &"hand.R", &"hand.L"])
+
+[node name="Rig" parent="Model" unique_id=423518279 instance=ExtResource("SkeletalArt")]
+
+[node name="Skeleton3D" parent="Model/Rig/EnemySkeleton" parent_id_path=PackedInt32Array(423518279, 298131647) index="0" unique_id=1306078886]
+bones/0/position = Vector3(-0.00418251, 0.8539999, 0.020360187)
+bones/0/rotation = Quaternion(-0.006526358, 0.9979368, -0.046077702, -0.04423299)
+bones/1/rotation = Quaternion(0.1261787, -0.03158927, 0.0017048644, 0.991503)
+bones/2/rotation = Quaternion(-0.15911648, 0.00046302524, 0.010698792, 0.9872018)
+bones/3/rotation = Quaternion(0.5653674, -0.71051383, -0.11273024, 0.40351188)
+bones/4/rotation = Quaternion(-0.33760434, 0.47870892, -0.18557073, 0.788939)
+bones/5/rotation = Quaternion(0.09591964, -0.51974815, 0.20919266, 0.8227391)
+bones/6/rotation = Quaternion(0.87520546, 0.33642685, 0.27996495, 0.20603919)
+bones/7/rotation = Quaternion(-0.6388878, 0.50983703, -0.19334573, 0.5426841)
+bones/8/rotation = Quaternion(0.107647985, 0.949701, -0.15963256, -0.24697676)
+bones/9/rotation = Quaternion(0.9730789, -0.16064057, -0.09434874, 0.13568549)
+bones/10/rotation = Quaternion(0.4316291, 0.020050544, -0.2380835, 0.86983377)
+bones/11/rotation = Quaternion(-0.5709233, -0.22908472, 0.54669124, 0.568063)
+bones/12/rotation = Quaternion(0.9011006, 0.07360303, 0.07804726, 0.42012978)
+bones/13/rotation = Quaternion(0.5106672, -0.011348384, 0.039864548, 0.85877883)
+bones/14/rotation = Quaternion(-0.6827693, 0.030938212, -0.03171276, 0.72928953)
+
+[node name="AnimationPlayer" parent="Model/Rig" index="1" unique_id=271114529]
+libraries/ = ExtResource("EditableMotion")
+
+[editable path="Model/Rig"]

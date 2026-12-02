@@ -1,9 +1,9 @@
 extends SceneTree
 ## Native placement, atomic transfers, and JSON save round trips for character storage.
 
-const Inventory := preload("res://systems/inventory.gd")
-const Items := preload("res://systems/items.gd")
-const Supplies := preload("res://systems/pack_supplies.gd")
+const Inventory := preload("res://script/inventory/inventory.gd")
+const Items := preload("res://script/items/items.gd")
+const Supplies := preload("res://script/inventory/pack_supplies.gd")
 
 var _checks := 0
 var _failures := 0

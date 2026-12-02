@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AbilityProjectile" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_projectile.gd" id="1_projectile"]
+[ext_resource type="PackedScene" path="res://shared/combat/effects/enemy_projectile.tscn" id="2_flight"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_visual.tscn" id="3_visual"]
+
+[resource]
+resource_name = "Necrotic Bolt projectile"
+script = ExtResource("1_projectile")
+display_name = "Necrotic Bolt"
+scene = ExtResource("2_flight")
+flight_visual = ExtResource("3_visual")

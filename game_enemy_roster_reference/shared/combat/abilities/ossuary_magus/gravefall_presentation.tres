@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AbilityPresentation" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_presentation.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_cue.gd" id="2"]
+
+[sub_resource type="Resource" id="Event_1"]
+script = ExtResource("2")
+event = 1
+
+[sub_resource type="Resource" id="Event_2"]
+script = ExtResource("2")
+event = 2
+
+[sub_resource type="Resource" id="Event_3"]
+script = ExtResource("2")
+event = 3
+
+[sub_resource type="Resource" id="Event_4"]
+script = ExtResource("2")
+event = 4
+
+[sub_resource type="Resource" id="Event_5"]
+script = ExtResource("2")
+event = 5
+
+[sub_resource type="Resource" id="Event_6"]
+script = ExtResource("2")
+event = 6
+
+[sub_resource type="Resource" id="Event_7"]
+script = ExtResource("2")
+event = 7
+
+[resource]
+script = ExtResource("1")
+display_name = "Gravefall presentation"
+cues = Array[ExtResource("2")]([SubResource("Event_1"), SubResource("Event_2"), SubResource("Event_3"), SubResource("Event_4"), SubResource("Event_5"), SubResource("Event_6"), SubResource("Event_7")])

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/mandible_snip.tres" id="2"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 2.15
+reach = 2.22
+half_angle = 15.0
+
+[resource]
+resource_name = "Stilt Skewer"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"marrow_stilt_skewer"
+display_name = "Stilt Skewer"
+icon = ExtResource("2")
+icon_key = "cut"
+description = "Raises its right foreleg above the chest, then spears down in a narrow arc. A side step defeats the committed thrust."
+action_key = "marrow_stilt_skewer"
+damage_type = "physical"
+cooldown = 1.55
+windup = 0.68
+recovery = 0.87
+damage_multiplier = 1.32
+stun_buildup = 21.0

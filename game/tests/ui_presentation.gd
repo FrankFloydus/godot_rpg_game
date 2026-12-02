@@ -1,7 +1,7 @@
 extends SceneTree
 
-const Hud := preload("res://ui/hud.tscn")
-const Cards := preload("res://ui/card_interface.tscn")
+const Hud := preload("res://scenes/ui/hud/hud.tscn")
+const Cards := preload("res://scenes/ui/cards/card_interface.tscn")
 
 var _checks := 0
 var _failures := 0
@@ -17,7 +17,7 @@ func _run() -> void:
 	root.add_child(viewport)
 	await _check_shades(viewport)
 	await _check_achievement_size(viewport)
-	print("Hearth Below UI presentation: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game UI presentation: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)
 
 

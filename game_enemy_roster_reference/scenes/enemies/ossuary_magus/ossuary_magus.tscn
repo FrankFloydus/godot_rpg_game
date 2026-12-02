@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/ossuary_magus/ossuary_magus_ai.gd" id="AI"]
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Resource" path="res://shared/combat/abilities/ossuary_magus/ossuary_magus_bolt.tres" id="Bolt"]
+[ext_resource type="Resource" path="res://shared/combat/abilities/ossuary_magus/ossuary_magus_meteor.tres" id="Meteor"]
+[ext_resource type="Script" path="res://shared/combat/enemies/enemy_model.gd" id="Model"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ossuary_magus/models/ossuary_magus.glb" id="Rig"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/ossuary_magus/ossuary_magus_motion.tres" id="Motion"]
+[ext_resource type="Script" path="res://data/combat/enemy_ability_binding.gd" id="Binding"]
+[ext_resource type="Resource" path="res://scenes/enemies/ossuary_magus/necrotic_bolt_binding.tres" id="BoltBinding"]
+[ext_resource type="Resource" path="res://scenes/enemies/ossuary_magus/gravefall_binding.tres" id="MeteorBinding"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.30
+height = 1.82
+
+[node name="OssuaryMagus" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+floor_snap_length = 0.22
+script = ExtResource("AI")
+base_life = 10.1
+base_attack_damage = 2.45
+base_move_speed = 2.65
+preferred_range = 5.35
+retreat_duration = 0.48
+ability_loadout = Array[ExtResource("Ability")]([ExtResource("Bolt"), ExtResource("Meteor")])
+ability_bindings = Array[ExtResource("Binding")]([ExtResource("BoltBinding"), ExtResource("MeteorBinding")])
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.91, 0)
+shape = SubResource("Capsule")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("Model")
+metadata/ragdoll_visual_only_branches = Array[StringName]([&"foot.R", &"foot.L", &"hand.R", &"hand.L", &"cloth.R", &"cloth.L", &"cloth_back"])
+metadata/ragdoll_joint_bias = 0.1
+
+[node name="Rig" parent="Model" instance=ExtResource("Rig")]
+
+[node name="AnimationPlayer" parent="Model/Rig" index="1"]
+libraries/ = ExtResource("Motion")
+
+[editable path="Model/Rig"]

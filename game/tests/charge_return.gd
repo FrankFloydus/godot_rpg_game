@@ -1,7 +1,8 @@
 extends SceneTree
 ## Checks partial charged attacks against the live Training Ground viewmodel.
 
-const Game := preload("res://main.tscn")
+const Game := preload("res://scenes/game/main.tscn")
+const AttackAnimation := preload("res://script/combat/attack_animation.gd")
 const WEAPON_TYPES := ["unarmed", "sword_1h", "axe_1h", "mace_1h", "sword_2h", "axe_2h", "mace_2h", "staff"]
 const THREE_STAGE_WEAPONS := ["axe_1h", "axe_2h", "sword_2h"]
 
@@ -39,7 +40,7 @@ func _run() -> void:
 	await _check_render_substeps()
 	_game.free()
 	await process_frame
-	print("Hearth Below charge return: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game charge return: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
@@ -52,9 +53,10 @@ func _check_release(weapon_type: String, chain_stage := 1, release_fraction := 0
 	var heavy: AbilityDefinition = _player._weapon_attack_ability(true)
 	var light_clip: StringName = _view.attack_clip_name(false, chain_stage)
 	var mace := weapon_type == "mace_2h"
+	var sword := weapon_type == "sword_1h"
 	# Exercise the real movement/sway lane on both a shield user and large weapons.
 	var strafe_after_start := mace or weapon_type in THREE_STAGE_WEAPONS
-	var walking := strafe_after_start or weapon_type == "sword_1h" or weapon_type.ends_with("2h")
+	var walking := strafe_after_start or sword or weapon_type.ends_with("2h")
 	if walking and not strafe_after_start:
 		Input.action_press("right")
 	var start: Vector3 = _player.position
@@ -69,26 +71,38 @@ func _check_release(weapon_type: String, chain_stage := 1, release_fraction := 0
 	if release_fraction > 0.0:
 		release_threshold = release_fraction
 		label += " at %d%%" % roundi(release_fraction * 100.0)
-	await _hold_partial_charge(release_threshold, strafe_after_start)
+	await _hold_partial_charge(release_threshold, strafe_after_start, sword)
 	var progress: float = _view.rendered_charge_fraction()
+	var charge_pose: Array[Transform3D] = []
+	if sword:
+		charge_pose = _capture_view_pose()
 	_release_charge()
-	var entry_time: float = _player._current_clip_time() if _player._strike_clip != null else -1.0
+	var clip: AttackAnimation = _player._strike_clip
+	var entry_time: float = _player._current_clip_time() if clip != null else -1.0
 	var transition_time: float = _view._transition_remaining
-	var expected_transition := transition_time > 0.0 if mace else is_zero_approx(transition_time)
+	var expected_transition := transition_time > 0.0 if mace or sword else is_zero_approx(transition_time)
 	_check(_player._strike_pending and _player._strike_ability == light and not _player._strike_heavy
 		and _player._strike_animation == light_clip and _player._strike_chain_stage == chain_stage
 		and expected_transition and _view._main_charge_return == null,
 		label + " releases into the selected light with its authored handoff")
-	_check(entry_time > 0.0 and entry_time < _player._strike_clip.trace_start
-		and is_equal_approx(entry_time, progress * 0.85 * _player._strike_clip.trace_start)
-		and not _player._clip_released and is_equal_approx(_player.mana, mana),
-		label + " retains partial anticipation and leaves the damage window unopened")
+	var expected_entry := 0.0 if sword or clip == null else progress * 0.85 * clip.trace_start
+	_check(clip != null and entry_time >= 0.0 and entry_time < clip.trace_start
+		and is_equal_approx(entry_time, expected_entry) and not _player._clip_released
+		and is_equal_approx(_player.mana, mana),
+		label + " preserves the light's authored anticipation and leaves the damage window unopened")
 	_view._process(0.0)
+	var support_blend: float = _view._transition_remaining if sword else _view._offhand_handoff_remaining
 	_check(_view._main_animation.current_animation == light_clip
 		and is_equal_approx(_view._main_animation.current_animation_position, entry_time)
 		and (_view._offhand_animation == null or (_view._offhand_animation.current_animation == &"light"
-			and _view._offhand_handoff_remaining > 0.0)),
+			and support_blend > 0.0)),
 		label + " presents the same authored motion and phase before the next physics tick")
+	if sword:
+		var entry_pose := _capture_view_pose()
+		var handoff_step := _position_step(charge_pose, entry_pose)
+		var handoff_turn := _rotation_step(charge_pose, entry_pose)
+		_check(handoff_step < 0.004 and handoff_turn < deg_to_rad(0.5),
+			label + " blends from the visible sword and shield pose (%.5fm, %.4frad)" % [handoff_step, handoff_turn])
 	await _ticks(70)
 	Input.action_release("right")
 	var travel: float = _player.position.distance_to(start)
@@ -108,7 +122,7 @@ func _check_unavailable_light() -> void:
 	unavailable.mana_cost = mana + 1.0
 	_player.light_ability_override = unavailable
 	var heavy: AbilityDefinition = _player._weapon_attack_ability(true)
-	await _hold_partial_charge()
+	await _hold_partial_charge(0.0, false, true)
 	var hands := _capture_view_pose()
 	_release_charge()
 	_check(_view._main_charge_return != null and _view._main_charge_return._charge == &"charge_2"
@@ -141,7 +155,9 @@ func _check_unavailable_light() -> void:
 	_check(not _player._strike_pending and is_equal_approx(_player.mana, mana)
 		and _cast_events() == [[heavy.id, &"cast_start"], [heavy.id, &"cast_cancel"]],
 		"The unavailable light never starts a cast or spends Mana")
-	_check(_view._main_charge_return == null and _view._main_animation.current_animation == &"idle"
+	_check(_view._main_charge_return == null and _view._offhand_charge_return == null
+		and _view._main_animation.assigned_animation == &"idle"
+		and _view._offhand_animation.assigned_animation == &"idle"
 		and largest_step < 0.16 and largest_turn < deg_to_rad(25.0),
 		"The unavailable-light recovery settles smoothly (%.3fm max step, %.1f° max turn)" %
 		[largest_step, rad_to_deg(largest_turn)])
@@ -211,7 +227,7 @@ func _prepare(weapon_type: String) -> void:
 	_game._combat_events.clear()
 
 
-func _hold_partial_charge(minimum := 0.57, strafe_after_start := false) -> void:
+func _hold_partial_charge(minimum := 0.57, strafe_after_start := false, before_heavy_ready := false) -> void:
 	_mouse(MOUSE_BUTTON_LEFT, true)
 	for frame in range(64):
 		await _ticks(1)
@@ -220,7 +236,12 @@ func _hold_partial_charge(minimum := 0.57, strafe_after_start := false) -> void:
 		if strafe_after_start and _view._rendered_charge_phase > 0.0:
 			Input.action_press("right")
 			strafe_after_start = false
-		if _player.attack_charge_fraction() > 0.0 and _view._rendered_charge_phase >= minimum:
+		var fraction: float = _player.attack_charge_fraction()
+		if before_heavy_ready:
+			var ready: float = _player._manual_charge_release_phase
+			if fraction >= ready * 0.40 and fraction < ready and _view._rendered_charge_phase > 0.0:
+				return
+		elif fraction > 0.0 and _view._rendered_charge_phase >= minimum:
 			return
 	_check(false, "A partial charge pose appears before commitment (gameplay %s, input %s, charge %.3f)" %
 		[_player.gameplay_enabled, Input.is_action_pressed("attack"), _player.attack_charge_fraction()])

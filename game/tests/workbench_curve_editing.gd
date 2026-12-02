@@ -1,8 +1,8 @@
 extends SceneTree
 ## Exercises the Workbench graph's insertion/removal around live Godot Curve tangents.
 
-const Graph := preload("res://addons/hearth_workbench/workbench_curve_editor.tscn")
-const CurveEditor := preload("res://addons/hearth_workbench/workbench_curve_editor.gd")
+const Graph := preload("res://addons/rpg_workbench/workbench_curve_editor.tscn")
+const CurveEditor := preload("res://addons/rpg_workbench/workbench_curve_editor.gd")
 const INSERTED_POINT := Vector2(8.0, 16.0)
 
 var _editor: CurveEditor

@@ -1,12 +1,12 @@
 extends SceneTree
 ## Runs the equipped legendary hooks through the real player and enemy damage paths.
 
-const Player := preload("res://player/player.tscn")
-const Effects := preload("res://combat/effects/caster_legendary_effects.gd")
-const Items := preload("res://systems/items.gd")
-const Roster := preload("res://combat/enemies/enemy_catalog.gd")
-const Staff := preload("res://combat/abilities/forked_staff_bolt.tres")
-const Slash := preload("res://combat/abilities/heavy_attack.tres")
+const Player := preload("res://scenes/player/player.tscn")
+const Effects := preload("res://script/combat/caster_legendary_effects.gd")
+const Items := preload("res://script/items/items.gd")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const Staff := preload("res://shared/combat/abilities/forked_staff_bolt.tres")
+const Slash := preload("res://shared/combat/abilities/heavy_attack.tres")
 
 var _stage := Node3D.new()
 var _player: CharacterBody3D
@@ -131,7 +131,7 @@ func _equip(equipment: Dictionary) -> void:
 
 
 func _spawn(arena: Node3D, at: Vector3) -> CharacterBody3D:
-	var enemy := Roster.instantiate(0)
+	var enemy := CombatActor.new_actor()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 26
 	enemy.setup(_player, 1, "normal", rng, Callable(), Callable())

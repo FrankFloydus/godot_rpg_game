@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://dkeemjsqgeoyy"]
+
+[ext_resource type="Script" uid="uid://64o4pf3cyo6n" path="res://data/encounters/enemy_naming_rules.gd" id="1"]
+[ext_resource type="Script" uid="uid://dmcvgjsxispyo" path="res://script/catalogs/enemy_name_pool.gd" id="2"]
+
+[sub_resource type="Resource" id="Any"]
+script = ExtResource("2")
+beginnings = PackedStringArray("Dusk", "Cairn", "Gutter", "Pale", "Smolder", "Salt")
+endings = PackedStringArray("fallow", "scratch", "scar", "shard", "sear", "cairn")
+titles = PackedStringArray("the Scoured", "the Torchless", "the Wanderer Below", "the Unquiet")
+
+[resource]
+resource_name = "Enemy Naming"
+script = ExtResource("1")
+pools = Array[ExtResource("2")]([SubResource("Any")])

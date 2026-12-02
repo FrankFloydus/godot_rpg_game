@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1_ability"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="2_delivery"]
+[ext_resource type="Script" path="res://data/combat/effect_application.gd" id="3_application"]
+[ext_resource type="Resource" path="res://shared/combat/effects/chilled.tres" id="4_chill"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/staff_bolt.tres" id="5_icon"]
+[ext_resource type="Resource" path="res://shared/combat/effects/cold_damage.tres" id="6_damage"]
+
+[sub_resource type="Resource" id="Delivery"]
+script = ExtResource("2_delivery")
+kind = 10
+
+[sub_resource type="Resource" id="PrimaryDamage"]
+script = ExtResource("3_application")
+effect = ExtResource("6_damage")
+magnitude = 0.0
+weapon_damage_multiplier = 0.9
+
+[sub_resource type="Resource" id="ChillOnHit"]
+script = ExtResource("3_application")
+effect = ExtResource("4_chill")
+magnitude = 0.32
+duration = 4.0
+damaging_hit_only = true
+
+[resource]
+resource_name = "Rime Seal Bolt"
+script = ExtResource("1_ability")
+id = &"rime_seal_bolt"
+display_name = "Rime Seal Bolt"
+icon = ExtResource("5_icon")
+icon_key = "bolt"
+description = "A training spell record that adds the same Chill Magic Effect as the Rime Seal card."
+delivery = SubResource("Delivery")
+uses_effect_items = true
+effect_applications = Array[ExtResource("3_application")]([SubResource("PrimaryDamage"), SubResource("ChillOnHit")])

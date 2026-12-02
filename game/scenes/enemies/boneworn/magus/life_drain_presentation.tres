@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="AbilityPresentation" format=3 uid="uid://f68281p6m0nw"]
+
+[ext_resource type="Script" uid="uid://dtounefqnd0ah" path="res://data/combat/ability_presentation.gd" id="1_source"]
+[ext_resource type="Script" uid="uid://ljsngc4f7ls3" path="res://data/combat/ability_cue.gd" id="2_cue"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boneworn/magus/life_drain_hand_glow.tscn" id="3_glow"]
+[ext_resource type="Script" uid="uid://b7odvmr8uih4a" path="res://data/audio/sound_cue.gd" id="4_sound"]
+[ext_resource type="AudioStream" uid="uid://bd7jh3ht2c3ob" path="res://scenes/enemies/boneworn/magus/audio/life_drain_start.wav" id="5_start"]
+[ext_resource type="AudioStream" uid="uid://47h6se4sv0da" path="res://scenes/enemies/boneworn/magus/audio/life_drain_loop.wav" id="6_loop"]
+[ext_resource type="AudioStream" uid="uid://bn743nytepdna" path="res://scenes/enemies/boneworn/magus/audio/life_drain_hit.wav" id="7_hit"]
+
+[sub_resource type="Resource" id="StartSound"]
+script = ExtResource("4_sound")
+clips = Array[AudioStream]([ExtResource("5_start")])
+volume_db = -6.0
+pitch_variation = 0.04
+
+[sub_resource type="Resource" id="Windup"]
+script = ExtResource("2_cue")
+event = 0
+sound_mode = 1
+sound = SubResource("StartSound")
+visual_mode = 1
+visual = ExtResource("3_glow")
+
+[sub_resource type="Resource" id="LoopSound"]
+script = ExtResource("4_sound")
+clips = Array[AudioStream]([ExtResource("6_loop")])
+volume_db = -13.0
+
+[sub_resource type="Resource" id="Channel"]
+script = ExtResource("2_cue")
+event = 5
+sound_mode = 1
+sound = SubResource("LoopSound")
+
+[sub_resource type="Resource" id="HitSound"]
+script = ExtResource("4_sound")
+clips = Array[AudioStream]([ExtResource("7_hit")])
+volume_db = -12.0
+pitch_variation = 0.06
+
+[sub_resource type="Resource" id="Impact"]
+script = ExtResource("2_cue")
+event = 4
+sound_mode = 1
+sound = SubResource("HitSound")
+
+[resource]
+script = ExtResource("1_source")
+display_name = "Life Drain"
+cues = Array[ExtResource("2_cue")]([SubResource("Windup"), SubResource("Channel"), SubResource("Impact")])

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/ossuary_magus/magus_meteor_storm.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ossuary_magus/magus_falling_meteor.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ossuary_magus/magus_meteor_impact.tscn" id="3"]
+
+[node name="MagusMeteorStorm" type="Node3D"]
+top_level = true
+script = ExtResource("1")
+default_meteor_scene = ExtResource("2")
+default_impact_scene = ExtResource("3")

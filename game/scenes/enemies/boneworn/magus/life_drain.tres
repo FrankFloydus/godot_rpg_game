@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3 uid="uid://dvgjgyudns34m"]
+
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="1_source"]
+[ext_resource type="Resource" uid="uid://dfv0bohcja2hm" path="res://scenes/enemies/boneworn/magus/life_drain_delivery.tres" id="2_delivery"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_q7ivv"]
+[ext_resource type="Script" uid="uid://vwpgt8m4nfgc" path="res://data/combat/effect_definition.gd" id="3_i2p8p"]
+[ext_resource type="Resource" uid="uid://f68281p6m0nw" path="res://scenes/enemies/boneworn/magus/life_drain_presentation.tres" id="3_presentation"]
+[ext_resource type="Script" uid="uid://ljsngc4f7ls3" path="res://data/combat/ability_cue.gd" id="5_761nf"]
+[ext_resource type="Resource" path="res://scenes/enemies/boneworn/magus/necrotic_damage_effect.tres" id="DamageEffect"]
+
+[sub_resource type="Resource" id="PrimaryDamage"]
+script = ExtResource("2_q7ivv")
+effect = ExtResource("DamageEffect")
+magnitude = 0.0
+caster_damage_multiplier = 1.35
+
+[resource]
+resource_name = "Life Drain"
+script = ExtResource("1_source")
+id = &"boneworn_magus_life_drain"
+display_name = "Life Drain"
+icon_key = "bolt"
+description = "Channels a necrotic tether that steals Life once per second. Guard to block each tick or break line of sight to interrupt the channel."
+effect_applications = Array[ExtResource("2_q7ivv")]([SubResource("PrimaryDamage")])
+mana_cost = 6.0
+cooldown = 14.0
+cast_mode = 3
+delivery = ExtResource("2_delivery")
+windup = 0.92
+recovery = 0.72
+block_policy = 1
+block_stamina_cost = 2.0
+presentation = ExtResource("3_presentation")
+uses_effect_items = true

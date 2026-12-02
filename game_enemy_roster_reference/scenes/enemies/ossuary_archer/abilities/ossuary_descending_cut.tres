@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.94
+reach = 2.08
+attack_cost = 0.76
+strike_seconds = 0.88
+half_angle = 44.0
+
+[resource]
+resource_name = "Ossuary Descending Cut"
+script = ExtResource("1_definition")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"ossuary_descending_cut"
+display_name = "Descending Cut"
+icon_key = "cut"
+description = "Raises its sword and cuts down across the front. A target that stays close can draw a returning Backhand Cut."
+action_key = "ossuary_descending_cut"
+damage_type = "physical"
+windup = 0.79
+recovery = 0.70
+cooldown = 2.18
+damage_multiplier = 1.14
+stun_buildup = 14.0

@@ -1,0 +1,24 @@
+# Godot_RPG_Game in Codex
+
+Open the cloned Git root in Codex. Review the checkout, then mark the project trusted so Codex can load its project configuration. Start a new session after changing the setup.
+
+The [repository skill entries](../.agents/skills/) make the four skills discoverable directly from the checkout. The [project config](../.codex/config.toml) enables `godot-rpg-game@godot-rpg-game-local` in clients that support trusted project plugin configuration. The [repository marketplace](../.agents/plugins/marketplace.json) points to the [plugin package](plugins/godot-rpg-game/.codex-plugin/plugin.json). Codex can install or refresh configured local plugins when it refreshes the marketplace.
+
+If the plugin shows as available without a local installation after opening the trusted project, run [the Windows setup script](Install-ProjectPlugin.ps1) from the Git root. It registers this checkout as the local marketplace and installs the project plugin through the Codex CLI. In the desktop app you can also open the Plugins Directory, choose **Godot_RPG_Game**, and install **Godot_RPG_Game**.
+
+```powershell
+./codex/Install-ProjectPlugin.ps1
+```
+
+Git checkout copies these definitions. Discovery and installation run in Codex. The plugin bundles project skills. The [Blender and Tripo setup](../dependencies/blender/README.md) configures the separately installed authoring tools, including pinned source snapshots in the checkout.
+
+| Skill | Use it for |
+| --- | --- |
+| [`$godot-rpg-game-workbench`](plugins/godot-rpg-game/skills/godot-rpg-game-workbench/SKILL.md) | Creating and tuning abilities, effects, cards, and gameplay records. Changing Workbench authoring, validation, or persistence. |
+| [`$godot-rpg-game-blender-animation`](plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/SKILL.md) | Posing, contacts, strides, cloth, sockets, and animation publishing. |
+| [`$godot-rpg-game-rigging`](plugins/godot-rpg-game/skills/godot-rpg-game-rigging/SKILL.md) | Reusing the humanoid rig, building creature rigs, and verifying deform exports. |
+| [`$godot-rpg-game-textures`](plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md) | UVs, approved texture references, texture reprojection, and PBR maps. |
+
+Edit procedures in `codex/plugins/godot-rpg-game/skills/`. Update the matching discovery entry when its name or description changes. Update the owning domain guide for project facts and record the affected files in the [documentation changelog](../docs/CHANGELOG.md). After importing a changed skill, verify that Codex can find it from the checkout and that the guide it opens matches the requested work.
+
+[Codex skill discovery](https://developers.openai.com/codex/skills) · [Local plugin packaging and repository settings](https://developers.openai.com/plugins/build/plugins)

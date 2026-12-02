@@ -1,0 +1,57 @@
+[gd_resource type="Resource" format=3 uid="uid://dodqjww8vn5ep"]
+
+[ext_resource type="Script" uid="uid://ijh3wu12lqvp" path="res://data/equipment/loot_records.gd" id="1_27g1q"]
+[ext_resource type="Script" path="res://data/equipment/card_definition.gd" id="CardDefinition"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/red_mercy.tres" id="card_0"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/cinder_circle.tres" id="card_1"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/iron_oath.tres" id="card_2"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/pilgrim_reserve.tres" id="card_3"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/winter_bell.tres" id="card_4"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/sable_benediction.tres" id="card_5"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/lantern_ward.tres" id="card_6"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/thorn_pact.tres" id="card_7"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/last_hearth.tres" id="card_8"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/hollow_thunder.tres" id="card_9"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/oathbound_three.tres" id="card_10"]
+[ext_resource type="Resource" path="res://scenes/items/cards/definitions/rime_seal.tres" id="card_11"]
+
+[resource]
+script = ExtResource("1_27g1q")
+item_profiles = {
+"magic": {
+"legendary": 0.00035,
+"magic": 0.0,
+"minimum": "magic",
+"rare": 0.08
+},
+"normal": {
+"legendary": 0.00015,
+"magic": 0.24,
+"minimum": "normal",
+"rare": 0.012
+},
+"rare": {
+"legendary": 0.00085,
+"magic": 0.0,
+"minimum": "rare",
+"rare": 0.0
+}
+}
+card_chances = {
+"magic": 0.1,
+"rare": 0.22
+}
+card_weights = {
+"magic": {
+"magic": 37.0,
+"normal": 56.0,
+"rare": 7.0
+},
+"rare": {
+"legendary": 0.6,
+"magic": 42.0,
+"normal": 32.0,
+"rare": 25.4
+}
+}
+card_definitions = Array[ExtResource("CardDefinition")]([ExtResource("card_0"), ExtResource("card_1"), ExtResource("card_2"), ExtResource("card_3"), ExtResource("card_4"), ExtResource("card_5"), ExtResource("card_6"), ExtResource("card_7"), ExtResource("card_8"), ExtResource("card_9"), ExtResource("card_10"), ExtResource("card_11")])

@@ -1,0 +1,41 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scenes/enemies/slag_millipede/slag_millipede_ai.gd" id="AI"]
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Resource" path="res://scenes/enemies/slag_millipede/abilities/slag_furnace_coil.tres" id="First"]
+[ext_resource type="Resource" path="res://scenes/enemies/slag_millipede/abilities/slag_shearing_fold.tres" id="Second"]
+[ext_resource type="Script" path="res://shared/combat/enemies/enemy_model.gd" id="Model"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slag_millipede/models/slag_millipede.glb" id="Rig"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/slag_millipede/slag_millipede_motion.tres" id="Motion"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.42
+height = 3.34
+
+[node name="SlagMillipede" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+floor_snap_length = 0.22
+script = ExtResource("AI")
+base_life = 23
+base_attack_damage = 3.4
+base_move_speed = 2.24
+stun_threshold = 118
+turn_speed = 310
+ability_loadout = Array[ExtResource("Ability")]([ExtResource("First"), ExtResource("Second")])
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.42, 0.15)
+rotation = Vector3(1.5707964, 0, 0)
+shape = SubResource("Body")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("Model")
+
+[node name="Rig" parent="Model" instance=ExtResource("Rig")]
+
+[node name="AnimationPlayer" parent="Model/Rig" index="1"]
+libraries/ = ExtResource("Motion")
+
+[editable path="Model/Rig"]
+

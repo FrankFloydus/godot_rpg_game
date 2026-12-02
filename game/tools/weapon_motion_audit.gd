@@ -1,7 +1,7 @@
 extends SceneTree
 ## Audits external reference exports and samples authored weapon scenes without modifying either.
 
-const AttackAnimation := preload("res://combat/attack_animation.gd")
+const AttackAnimation := preload("res://script/combat/attack_animation.gd")
 const BASIS_TOLERANCE := 0.0001
 const TRANSFORM_TOLERANCE := 0.0002
 const PHASES := ["chamber", "trace_start", "impact", "trace_end", "retraction"]

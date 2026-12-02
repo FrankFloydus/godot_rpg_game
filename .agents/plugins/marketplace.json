@@ -1,0 +1,20 @@
+{
+  "name": "godot-rpg-game-local",
+  "interface": {
+    "displayName": "Godot_RPG_Game"
+  },
+  "plugins": [
+    {
+      "name": "godot-rpg-game",
+      "source": {
+        "source": "local",
+        "path": "./codex/plugins/godot-rpg-game"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

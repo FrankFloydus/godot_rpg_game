@@ -1,0 +1,59 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bqg6emjlk46j0"
+path="res://.godot/imported/boneworn_magus.glb-bef3c126fe3ced1ca5e38eafb90b7eb1.scn"
+
+[deps]
+
+source_file="res://scenes/enemies/boneworn/magus/models/boneworn_magus.glb"
+dest_files=["res://.godot/imported/boneworn_magus.glb-bef3c126fe3ced1ca5e38eafb90b7eb1.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=60
+animation/trimming=false
+animation/remove_immutable_tracks=false
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Material_tripo_5e18f7ba_8f67_4391_876c_b93ce28a8dfa": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/enemies/boneworn/magus/materials/boneworn_magus.tres",
+"use_external/path": "uid://bt5rbkp0yqan5"
+}
+},
+"nodes": {
+"PATH:AnimationPlayer": {
+"compression/enabled": false,
+"optimizer/enabled": false
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

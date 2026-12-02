@@ -10,14 +10,15 @@ config_version=5
 
 [application]
 
-config/name="Hearth Below"
+config/name="Godot_RPG_Game"
+config/icon="res://project_icon.png"
 config/description="A first-person dark fantasy action RPG"
-run/main_scene="res://main.tscn"
+run/main_scene="res://scenes/game/main.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
-Services="*res://systems/game_services.gd"
+Services="*res://script/services/game_services.gd"
 
 [display]
 
@@ -30,16 +31,21 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/hearth_workbench/plugin.cfg")
+enabled=PackedStringArray("res://addons/rpg_workbench/plugin.cfg")
 
 [file_customization]
 
 folder_colors={
-"res://combat/": "yellow",
 "res://data/": "green",
-"res://systems/": "orange",
-"res://ui/": "pink"
+"res://scenes/enemies/": "red",
+"res://scenes/ui/": "pink",
+"res://script/": "orange",
+"res://shared/combat/": "yellow"
 }
+
+[filesystem]
+
+import/blender/enabled=false
 
 [gui]
 
@@ -48,7 +54,7 @@ timers/tooltip_delay_sec=0.26
 [importer_defaults]
 
 scene={
-"import_script/path": "res://assets/matte_model_import.gd"
+"import_script/path": "res://script/import/matte_model_import.gd"
 }
 
 [input]

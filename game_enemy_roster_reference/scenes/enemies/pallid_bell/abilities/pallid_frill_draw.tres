@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.64
+reach = 1.78
+half_angle = 61.0
+
+[resource]
+resource_name = "Frill Draw"
+script = ExtResource("Ability")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"pallid_frill_draw"
+display_name = "Frill Draw"
+icon_key = "sweep"
+description = "Spreads its front feeding legs, then hooks them back toward its mouth. Guard or back out of reach to avoid the pull."
+action_key = "pallid_frill_draw"
+damage_type = "physical"
+cooldown = 2.45
+windup = 0.64
+recovery = 0.79
+damage_multiplier = 1.04
+stun_buildup = 17.0
+knockback_speed = 2.8

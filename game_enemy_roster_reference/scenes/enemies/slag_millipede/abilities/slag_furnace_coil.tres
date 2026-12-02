@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 2.19
+reach = 2.25
+half_angle = 67.0
+
+[resource]
+resource_name = "Furnace Coil"
+script = ExtResource("Ability")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"slag_furnace_coil"
+display_name = "Furnace Coil"
+icon_key = "sweep"
+description = "Tucks its tail in, then twists its armored side through a broad body check. Guard the impact or step clear of the lead plates."
+action_key = "slag_furnace_coil"
+damage_type = "physical"
+cooldown = 2.70
+windup = 0.71
+recovery = 0.87
+damage_multiplier = 1.16
+stun_buildup = 23.0
+knockback_speed = 2.45

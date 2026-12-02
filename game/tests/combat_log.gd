@@ -1,9 +1,9 @@
 extends SceneTree
 ## Verifies recorded combat and the pause-menu log using the live Training Ground.
 
-const Game = preload("res://main.tscn")
-const GUARD := 6
-const GUARD_NAME := "Crypt Guard"
+const Game = preload("res://scenes/game/main.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const ACTOR_NAME := CombatActor.FIXTURE_NAME
 
 var _game: Node3D
 var _checks := 0
@@ -22,38 +22,30 @@ func _run() -> void:
 	_aim(_game.hub.training_arrival_position(), _game.hub.interaction_position("training_portal"))
 	await _tap(KEY_E)
 	if _check(is_instance_valid(_game.training_ground), "The hub portal opens the Training Ground"):
-		var enemy := await _spawn_guard()
+		var enemy := _spawn_attacker()
 		if is_instance_valid(enemy) and await _exercise_combat(enemy):
 			await _exercise_log()
 	_game.free()
 	await _ticks(2)
-	print("Hearth Below combat log: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game combat log: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
-func _spawn_guard() -> CharacterBody3D:
+func _spawn_attacker() -> CharacterBody3D:
 	var player: Node3D = _game.player
 	player.stats.merge({"max_health": 1000.0, "damage_min": 12.0, "damage_max": 12.0,
 		"fire_damage": 3.0, "crit_chance": 0.0, "dodge_chance": 0.0,
 		"life_regen": 0.0, "life_leech": 0.0, "ward": 0.0}, true)
 	player.restore_full()
 	player.place_at(Vector3(0.0, 0.08, 3.0))
-	await _tap(KEY_F1)
-	var portrait := _game.training_roster.find_child("Enemy%d" % GUARD, true, false) as Button
-	if not _check(_game.training_roster.is_open() and is_instance_valid(portrait), "The F1 roster offers Crypt Guard"):
-		return null
-	portrait.grab_focus()
-	await _tap(KEY_ENTER)
-	for actor: Node in _game._training_actors.get_children():
-		if actor is CharacterBody3D and actor.archetype_id == GUARD:
-			return actor
-	_check(false, "Selecting the portrait spawns Crypt Guard")
-	return null
+	var actor := CombatActor.new_actor()
+	_game._prepare_training_enemy(actor, 1, "normal", [] as Array[String], Vector3(0.0, 0.08, -3.0))
+	return actor
 
 
 func _exercise_combat(enemy: CharacterBody3D) -> bool:
 	var first_start := await _wait_for_event(&"cast_start", &"enemy", 320)
-	if not _check(first_start.get("actor") == GUARD_NAME and _describes_ability(first_start),
+	if not _check(first_start.get("actor") == ACTOR_NAME and _describes_ability(first_start),
 			"Native attack windup logs a named and described ability"):
 		return false
 	_check(not enemy.receive_stun_impact(50.0, _game.player), "One hit builds stun without interrupting")
@@ -74,7 +66,7 @@ func _exercise_combat(enemy: CharacterBody3D) -> bool:
 	_check(is_instance_valid(stun_icon) and not stun_icon.visible and not enemy.is_stunned(),
 		"Recovered actors hide the Stunned icon before their next attack")
 	var completed := await _wait_for_event(&"cast_end", &"enemy", 35)
-	if not _check(incoming.get("actor") == GUARD_NAME and incoming.get("target") == "Player"
+	if not _check(incoming.get("actor") == ACTOR_NAME and incoming.get("target") == "Player"
 			and float(incoming.get("amount", 0.0)) > 0.0
 			and is_equal_approx(float(incoming.get("amount", 0.0)), starting_life - _game.player.life),
 			"An enemy hit logs the exact damage actually received"):
@@ -94,7 +86,7 @@ func _exercise_combat(enemy: CharacterBody3D) -> bool:
 	await _ticks(1)
 	Input.action_release("attack")
 	var outgoing := await _wait_for_event(&"damage", &"player", 45)
-	_check(outgoing.get("actor") == "Player" and outgoing.get("target") == GUARD_NAME
+	_check(outgoing.get("actor") == "Player" and outgoing.get("target") == ACTOR_NAME
 		and _describes_ability(outgoing) and is_equal_approx(float(outgoing.get("amount", 0.0)), 15.0)
 		and is_equal_approx(float(outgoing.get("amount", 0.0)), target_life - enemy.health),
 		"A weapon hit logs one combined Physical and Fire amount")
@@ -143,24 +135,24 @@ func _check_log_rows(overlay: Control, table: Tree) -> void:
 			and _has_label(tooltip, String(first_event.get("description", ""))),
 			"Hovering an ability displays its combat description")
 
-	_check(_row_count(table, "Damage", "Player") > 0 and _row_count(table, "Damage", GUARD_NAME) > 0,
+	_check(_row_count(table, "Damage", "Player") > 0 and _row_count(table, "Damage", ACTOR_NAME) > 0,
 		"Player and enemy damage both appear by default")
 	if not await _toggle_filter(overlay, "Filter_player"):
 		return
-	_check(_row_count(table, "", "Player") == 0 and _row_count(table, "Damage", GUARD_NAME) > 0
-		and _row_count(table, "Cast Started", GUARD_NAME) > 0,
+	_check(_row_count(table, "", "Player") == 0 and _row_count(table, "Damage", ACTOR_NAME) > 0
+		and _row_count(table, "Cast Started", ACTOR_NAME) > 0,
 		"Disabling Player hides all player events and keeps enemy damage and casts visible")
 	await _toggle_filter(overlay, "Filter_player")
 	if not await _toggle_filter(overlay, "Filter_enemy"):
 		return
-	_check(_row_count(table, "", GUARD_NAME) == 0 and _row_count(table, "Damage", "Player") > 0
+	_check(_row_count(table, "", ACTOR_NAME) == 0 and _row_count(table, "Damage", "Player") > 0
 		and _row_count(table, "Cast Started", "Player") > 0 and _row_count(table, "Cast Ended", "Player") > 0,
 		"Disabling Enemies hides all enemy events and keeps player damage and casts visible")
 	await _toggle_filter(overlay, "Filter_enemy")
 	if not await _toggle_filter(overlay, "Filter_cast_cancel"):
 		return
-	_check(_row_count(table, "Cast Cancelled", GUARD_NAME) == 0 and _row_count(table, "Cast Started", GUARD_NAME) > 0
-		and _row_count(table, "Cast Ended", GUARD_NAME) > 0,
+	_check(_row_count(table, "Cast Cancelled", ACTOR_NAME) == 0 and _row_count(table, "Cast Started", ACTOR_NAME) > 0
+		and _row_count(table, "Cast Ended", ACTOR_NAME) > 0,
 		"Filtering cancelled casts leaves cast starts and completions visible")
 
 
@@ -168,7 +160,7 @@ func _cast_rows_are_ordered(table: Tree) -> bool:
 	var cast_rows: Array[TreeItem] = []
 	var item := table.get_root().get_first_child()
 	while item:
-		if item.get_text(2) == GUARD_NAME and item.get_text(1) in ["Cast Started", "Cast Cancelled", "Cast Ended", "Damage"]:
+		if item.get_text(2) == ACTOR_NAME and item.get_text(1) in ["Cast Started", "Cast Cancelled", "Cast Ended", "Damage"]:
 			cast_rows.append(item)
 		item = item.get_next()
 	var sequence := ["Cast Started", "Cast Cancelled", "Cast Started", "Cast Ended", "Damage"]

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://hf7lldc5s0dw"]
+
+[ext_resource type="Shader" uid="uid://3wf7oajmbfm0" path="res://scenes/enemies/boneworn/magus/eye_glow.gdshader" id="1_eye"]
+[ext_resource type="Script" path="res://scenes/enemies/boneworn/magus/eye_glow.gd" id="2_motion"]
+[ext_resource type="Shader" path="res://scenes/enemies/boneworn/magus/eye_trail.gdshader" id="3_trail"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eye"]
+render_priority = 0
+shader = ExtResource("1_eye")
+shader_parameter/core_color = Color(1, 0.19, 0.064, 1)
+shader_parameter/halo_color = Color(0.9, 0.022, 0.005, 1)
+shader_parameter/core_energy = 4.8499998915928
+shader_parameter/halo_energy = 0.61999998614176
+
+[sub_resource type="QuadMesh" id="QuadMesh_eye"]
+material = SubResource("ShaderMaterial_eye")
+size = Vector2(0.048, 0.036)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_trail"]
+shader = ExtResource("3_trail")
+
+[node name="EyeGlow" type="MeshInstance3D" unique_id=424116872]
+process_priority = 20
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_eye")
+script = ExtResource("2_motion")
+
+[node name="MotionTrail" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_trail")
+cast_shadow = 0
+gi_mode = 0

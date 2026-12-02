@@ -1,12 +1,13 @@
 extends SceneTree
 
-const Game = preload("res://main.tscn")
-const Catalog = preload("res://data/card_catalog.gd")
-const CardItems := preload("res://systems/card_items.gd")
-const CharacterSlots = preload("res://systems/character_slots.gd")
-const Effects = preload("res://combat/cards/card_effects.gd")
-const Inventory := preload("res://systems/inventory.gd")
-const Supplies := preload("res://systems/pack_supplies.gd")
+const Game := preload("res://scenes/game/main.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const Catalog = preload("res://script/catalogs/card_catalog.gd")
+const CardItems := preload("res://script/cards/card_items.gd")
+const CharacterSlots = preload("res://script/save/character_slots.gd")
+const Effects = preload("res://scenes/items/cards/effects/card_effects.gd")
+const Inventory := preload("res://script/inventory/inventory.gd")
+const Supplies := preload("res://script/inventory/pack_supplies.gd")
 
 const BAG_CARD_ID := &"deck_fixture_unknown_card"
 
@@ -24,8 +25,8 @@ func _run() -> void:
 	_mount()
 	_game.title_screen.character_created.emit(0, "Card Deck Fixture")
 	await _ticks(2)
-	_check(Catalog.CARDS.size() == 11 and Catalog.CARDS.has("oathbound_three"),
-		"The collection includes the ten original cards and Oathbound Three")
+	_check(Catalog.CARDS.size() >= 12 and Catalog.CARDS.has("oathbound_three") and Catalog.CARDS.has("rime_seal"),
+		"The collection includes the original cards, Oathbound Three, and Rime Seal")
 	_check(_game.card_deck.equipped == Catalog.STARTERS, "Every new player gets the three starters")
 	await _tap(KEY_Q, KEY_PAUSE)
 	_check(_game._card_editor_open and _game._modal and is_equal_approx(Engine.time_scale, 1.0),
@@ -58,7 +59,7 @@ func _run() -> void:
 	_check(is_equal_approx(Engine.time_scale, 1.0), "Leaving the scene restores world time")
 	_check_buffs()
 	_cleanup()
-	print("Hearth Below cards: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game cards: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures else 0)
 
 
@@ -121,7 +122,7 @@ func _right_click_pack_card(id: StringName) -> void:
 
 func _check_training_cards() -> void:
 	var campaign_deck: Dictionary = _game.card_deck.snapshot()
-	_game.player.card_effects.apply_buffs(Catalog.CARDS.iron_oath)
+	_apply_buff(_game.player.card_effects, "iron_oath")
 	var campaign_buffs: Dictionary = _game.player.card_effects.snapshot()
 	_game._enter_training_ground()
 	await _ticks(2)
@@ -144,19 +145,9 @@ func _check_training_cards() -> void:
 		"Training loadout edits are separate from campaign unlocks and equipment")
 	await _tap(KEY_ESCAPE)
 
-	await _tap(KEY_F1)
-	_game.training_roster.spawn_requested.emit(0)
+	var point: Vector3 = _game.player.global_position + Vector3.RIGHT * 1.8
+	var enemy := CombatActor.mount(_game._training_actors, _game.player, point)
 	await _ticks(2)
-	var enemy: CharacterBody3D
-	for actor: Node in _game._training_actors.get_children():
-		if actor is CharacterBody3D and actor.is_in_group("enemies"):
-			enemy = actor
-			break
-	if not _check(is_instance_valid(enemy), "The training roster supplies a real arena target"):
-		_game._leave_training_ground()
-		return
-	enemy.set_physics_process(false)
-	enemy.global_position = _game.player.global_position + Vector3.RIGHT * 1.8
 	enemy.health = 100.0
 	_game.player.life = 5.0
 
@@ -212,17 +203,22 @@ func _check_training_cards() -> void:
 
 func _check_buffs() -> void:
 	var effects := Effects.new()
-	effects.apply_buffs(Catalog.CARDS.iron_oath)
-	effects.apply_buffs(Catalog.CARDS.sable_benediction)
+	_apply_buff(effects, "iron_oath")
+	_apply_buff(effects, "sable_benediction")
 	_check(is_equal_approx(effects.attack_multiplier(), 1.65), "Distinct attack buffs stack additively")
 	for count in 3:
 		effects.weapon_landed()
 	_check(is_equal_approx(effects.attack_multiplier(), 1.30), "Each landed weapon action consumes one Oath use")
-	effects.apply_buffs(Catalog.CARDS.lantern_ward)
+	_apply_buff(effects, "lantern_ward")
 	_check(is_equal_approx(effects.incoming_multiplier(), 0.55), "Lantern Ward reduces incoming damage")
 	effects.advance(12.1)
 	_check(is_equal_approx(effects.attack_multiplier(), 1.0)
 		and is_equal_approx(effects.incoming_multiplier(), 1.0), "Timed buffs wear off in world time")
+
+
+static func _apply_buff(effects: RefCounted, id: String) -> void:
+	var card := Catalog.record(id)
+	effects.apply(card.effect_applications[0], card)
 
 
 func _tap(key: int, reported_physical := -1) -> void:

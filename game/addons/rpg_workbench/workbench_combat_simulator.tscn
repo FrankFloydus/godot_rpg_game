@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rpg_workbench/workbench_combat_simulator.gd" id="1_simulator"]
+
+[node name="CombatSimulator" type="VBoxContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_simulator")
+
+[node name="Pages" type="TabContainer" parent="."]
+unique_name_in_owner = true
+size_flags_vertical = 3
+
+[node name="Setup" type="ScrollContainer" parent="Pages"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Content" type="VBoxContainer" parent="Pages/Setup"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Scope" type="Label" parent="Pages/Setup/Content"]
+theme_type_variation = &"WorkbenchMuted"
+autowrap_mode = 3
+text = "Schedule each side's actions by time. Impacts connect as scripted. The preview excludes movement, cover, guard, cooldown, AI and animation."
+
+[node name="Scenario" type="GridContainer" parent="Pages/Setup/Content"]
+unique_name_in_owner = true
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+
+[node name="Exchange" type="Label" parent="Pages/Setup/Content"]
+text = "Exchange"
+
+[node name="Actions" type="GridContainer" parent="Pages/Setup/Content"]
+unique_name_in_owner = true
+columns = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 5
+
+[node name="ExtraActions" type="VBoxContainer" parent="Pages/Setup/Content"]
+unique_name_in_owner = true
+theme_override_constants/separation = 12
+
+[node name="AddActions" type="Button" parent="Pages/Setup/Content"]
+unique_name_in_owner = true
+size_flags_horizontal = 0
+text = "Add actions"
+tooltip_text = "Add an independent timed action for either side. Each new pair starts with no action selected."
+
+[node name="Combatants" type="Label" parent="Pages/Setup/Content"]
+text = "Combatants"
+
+[node name="Reset" type="Button" parent="Pages/Setup/Content"]
+unique_name_in_owner = true
+size_flags_horizontal = 0
+text = "Reset combatant defaults"
+tooltip_text = "Reapply starting Life and enemy attack damage from the selected levels and enemy rarity. Clear simulator-only stat overrides."
+
+[node name="Stats" type="GridContainer" parent="Pages/Setup/Content"]
+unique_name_in_owner = true
+columns = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 5
+
+[node name="Results" type="VBoxContainer" parent="Pages"]
+visible = false
+theme_override_constants/separation = 8
+
+[node name="Summary" type="Label" parent="Pages/Results"]
+unique_name_in_owner = true
+autowrap_mode = 3
+text = "Run a simulation to see ending Life and Ward."
+
+[node name="Warnings" type="Label" parent="Pages/Results"]
+unique_name_in_owner = true
+theme_type_variation = &"WorkbenchMuted"
+visible = false
+autowrap_mode = 3
+
+[node name="Timeline" type="Tree" parent="Pages/Results"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+columns = 7
+column_titles_visible = true
+hide_root = true
+tooltip_text = "Click a row to inspect the full damage calculation. Negative resisted amounts indicate increased damage."
+
+[node name="Detail" type="Label" parent="Pages/Results"]
+unique_name_in_owner = true
+autowrap_mode = 3
+theme_type_variation = &"WorkbenchMuted"
+
+[node name="Run" type="Button" parent="."]
+unique_name_in_owner = true
+size_flags_horizontal = 0
+text = "Simulate exchange"
+tooltip_text = "Resolve the current inputs on a fresh timeline using the entered random seed. Values are local to the simulator."

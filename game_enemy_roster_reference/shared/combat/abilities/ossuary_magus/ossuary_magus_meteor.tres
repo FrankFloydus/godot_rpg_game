@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3 uid="uid://d11y51ef6cxye"]
+
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Resource" path="res://shared/combat/abilities/ossuary_magus/gravefall_delivery.tres" id="2"]
+[ext_resource type="Resource" path="res://shared/combat/abilities/ossuary_magus/gravefall_presentation.tres" id="3"]
+
+[resource]
+resource_name = "Gravefall"
+script = ExtResource("1")
+id = &"ossuary_magus_meteor"
+display_name = "Gravefall"
+icon_key = "cinder_sigil"
+description = "Immediately begins channeling. Each incoming meteor marks where the player stands with a red circle. Step out before it lands, or stun the Magus to stop the rain."
+cooldown = 17.0
+cast_mode = 3
+delivery = ExtResource("2")
+damage_type = "fire"
+recovery = 1.17
+damage_multiplier = 1.43
+presentation = ExtResource("3")

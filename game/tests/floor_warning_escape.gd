@@ -1,12 +1,11 @@
 extends SceneTree
 ## A standing Training Ground character at base movement speed can walk past each marked impact.
 
-const Game := preload("res://main.tscn")
-const Colossus := 16
-const GraveThrall := 0
-const Rules := preload("res://data/telegraph_rules.tres")
-const Telegraph := preload("res://combat/effects/enemy_telegraph.gd")
-const FearsomeRage := preload("res://combat/effects/enrage.tres")
+const Game := preload("res://scenes/game/main.tscn")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const Rules := preload("res://shared/combat/telegraphs/telegraph_rules.tres")
+const Telegraph := preload("res://shared/combat/effects/enemy_telegraph.gd")
+const FearsomeRage := preload("res://shared/combat/effects/enrage.tres")
 var _game: Node3D
 var _player: CharacterBody3D
 var _checks := 0
@@ -20,8 +19,12 @@ func _initialize() -> void:
 func _run() -> void:
 	_game = Game.instantiate()
 	_game.save_enabled = false
+	_game.save_directory = "user://test_runs/floor_warning_%d" % OS.get_process_id()
+	_game.preferences_path = _game.save_directory.path_join("settings.cfg")
 	root.add_child(_game)
 	_game.title_screen.training_requested.emit()
+	# Keep the arena and remove the default practice encounter before spawning the test caster.
+	_game._reset_training_combat()
 	_player = _game.player
 	_player.stats.move_speed = 0.0
 	_player.stats.dodge_chance = 0.0
@@ -29,7 +32,7 @@ func _run() -> void:
 	await _check_slam()
 	await _check_volatile()
 	_game.free()
-	print("Hearth Below floor warnings: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game floor warnings: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)
 
 
@@ -59,7 +62,7 @@ func _check_footprints() -> void:
 func _check_slam() -> void:
 	_player.place_at(Vector3(0.0, 0.06, 1.85))
 	await _ticks(8)
-	var enemy := _spawn_enemy(Colossus, ["quick", "enraged"], Vector3(0.0, 0.06, 0.0))
+	var enemy := _spawn_enemy(true, ["quick", "enraged"], Vector3(0.0, 0.06, 0.0))
 	enemy.health = enemy.max_health * 0.40
 	enemy.receive_combat_effect(FearsomeRage, 20.0, 0.0, null, {})
 	var warning: MeshInstance3D
@@ -69,7 +72,7 @@ func _check_slam() -> void:
 			warning = enemy._attack_warning
 			break
 	if not _check(is_instance_valid(warning) and enemy._attack_speed_factor() > 1.0,
-			"A quick, enraged Colossus starts the live Sepulchre Slam warning"):
+			"A quick, enraged caster starts the live area warning"):
 		_game._reset_training_combat()
 		return
 	var center := warning.global_position
@@ -89,7 +92,7 @@ func _check_volatile() -> void:
 	var center := Vector3(0.0, 0.06, -1.0)
 	_player.place_at(center)
 	await _ticks(8)
-	var enemy := _spawn_enemy(GraveThrall, ["volatile"], center)
+	var enemy := _spawn_enemy(false, ["volatile"], center)
 	enemy.collision_layer = 0
 	enemy.take_damage(enemy.max_health * 5.0, "physical")
 	var warning: MeshInstance3D = enemy._attack_warning
@@ -121,15 +124,17 @@ func _walk_out(warning: MeshInstance3D, center: Vector3, direction: Basis,
 	var walked := Vector2(offset.x, offset.z).length()
 	_check(warning_finished and walked >= radius + Rules.edge_clearance_meters
 		and is_equal_approx(_player.life, life),
-		"%s allows a standing player to backpedal clear before damage (%.2f m available, %.2f m needed)"
-		% [label, walked, radius + Rules.edge_clearance_meters])
+		"%s allows a standing player to backpedal clear before damage (walked %.2f m, needed %.2f m, resolved %s, Life %.1f to %.1f)"
+		% [label, walked, radius + Rules.edge_clearance_meters, warning_finished, life, _player.life])
 	return stable
 
 
-func _spawn_enemy(id: int, affixes: Array[String], point: Vector3) -> CharacterBody3D:
+func _spawn_enemy(area: bool, affixes: Array[String], point: Vector3) -> CharacterBody3D:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 483
-	var enemy: CharacterBody3D = _game.EnemyCatalog.instantiate(id)
+	var enemy := CombatActor.new_actor()
+	if area:
+		enemy.ability_loadout = [CombatActor.attack(AbilityDelivery.Kind.AREA)] as Array[AbilityDefinition]
 	enemy.setup(_player, 25, "rare", rng, _game.training_ground.navigation_route,
 		_game.BestiaryData.combat_ability, affixes)
 	enemy.configure_encounter(0, false, 16.0)

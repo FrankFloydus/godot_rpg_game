@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDelivery" format=3 uid="uid://dfv0bohcja2hm"]
+
+[ext_resource type="Script" uid="uid://dpmrsp8p3ayhu" path="res://data/combat/ability_delivery.gd" id="1_delivery"]
+[ext_resource type="Script" uid="uid://bhtfhm1ksm0i8" path="res://data/combat/ability_impact_action.gd" id="2_383o5"]
+[ext_resource type="PackedScene" uid="uid://e7ek57obgqy4" path="res://scenes/enemies/boneworn/magus/life_drain_beam.tscn" id="2_beam"]
+
+[resource]
+resource_name = "Life Drain Target Beam"
+script = ExtResource("1_delivery")
+kind = 13
+start_range = 8.0
+reach = 10.5
+beam_duration = 3.0
+beam_tick_interval = 0.5
+beam_life_return_percent = 100.0
+beam_scene = ExtResource("2_beam")

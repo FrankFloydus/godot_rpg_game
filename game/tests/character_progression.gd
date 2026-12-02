@@ -1,8 +1,8 @@
 extends SceneTree
 ## Run with Godot 4.7: --headless --path <project> --script res://tests/character_progression.gd
 
-const Progression = preload("res://systems/character_progression.gd")
-const SaveStore = preload("res://systems/save_store.gd")
+const Progression = preload("res://script/campaign/character_progression.gd")
+const SaveStore = preload("res://script/save/save_store.gd")
 
 var _checks := 0
 var _failures := 0

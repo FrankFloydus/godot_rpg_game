@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Script" path="res://data/combat/effect_definition.gd" id="Effect"]
+[ext_resource type="Resource" path="res://shared/combat/effects/bleed.tres" id="Bleed"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 2.33
+reach = 2.49
+half_angle = 24.0
+
+[resource]
+resource_name = "Shearing Fold"
+script = ExtResource("Ability")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"slag_shearing_fold"
+display_name = "Shearing Fold"
+icon_key = "pounce"
+description = "Lifts its tail over its carapace, then brings the tail spike down in front of its jaws. Sidestep the narrow strike. A landed hit can cause Bleeding."
+action_key = "slag_shearing_fold"
+damage_type = "physical"
+cooldown = 3.4
+windup = 0.87
+recovery = 0.94
+damage_multiplier = 1.28
+stun_buildup = 28.0
+on_hit_effects = Array[ExtResource("Effect")]([ExtResource("Bleed")])
+

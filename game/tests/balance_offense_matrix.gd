@@ -1,12 +1,17 @@
 extends SceneTree
 ## Deterministic offense simulation using the live player hit and enemy mitigation code.
 
-const PlayerScene := preload("res://player/player.tscn")
-const Items := preload("res://systems/items.gd")
-const BaseItems := preload("res://data/items/bases.gd")
-const EnemyCatalog := preload("res://combat/enemies/enemy_catalog.gd")
-const EnemyStats := preload("res://combat/enemies/enemy_stat_resolver.gd")
-const WeaponRoles := preload("res://combat/weapons/weapon_roles.gd")
+const PlayerScene := preload("res://scenes/player/player.tscn")
+const Items := preload("res://script/items/items.gd")
+const BaseItems := preload("res://script/items/bases.gd")
+# Sample durable size and health brackets independently of the active roster.
+const TARGET_BRACKETS := [
+	{"hp": 8.0, "damage": 2.0, "speed": 3.0, "width": 0.72, "height": 2.06},
+	{"hp": 16.0, "damage": 3.0, "speed": 2.3, "width": 0.95, "height": 2.4},
+	{"hp": 28.0, "damage": 5.0, "speed": 1.6, "width": 1.3, "height": 3.0},
+]
+const EnemyStats := preload("res://script/combat/enemy_stat_resolver.gd")
+const WeaponRoles := preload("res://shared/equipment/combat/weapon_roles.gd")
 const LOADOUTS_PER_ROW := 64
 const STRIKES_PER_LOADOUT := 16
 const ENEMY_LEVELS := [1, 5, 6, 7, 15, 30]
@@ -16,7 +21,7 @@ const LEVEL_OFFSETS := [-2, 0, 2]
 const ITEM_SOURCES := ["normal", "magic", "magic", "rare"]
 const JEWELRY_AND_GLOVES := {"left_ring": "ring", "right_ring": "ring", "amulet": "amulet", "gloves": "gloves"}
 
-class AttackProbe extends "res://player/player.gd":
+class AttackProbe extends "res://scenes/player/player.gd":
 	var last_critical := false
 
 	func report_enemy_hit(_enemy: Node3D, _point: Vector3, _hit: Dictionary, _ability: Dictionary,
@@ -24,7 +29,7 @@ class AttackProbe extends "res://player/player.gd":
 		last_critical = critical
 
 
-class TargetProbe extends "res://combat/enemies/enemy.gd":
+class TargetProbe extends "res://shared/combat/enemies/enemy.gd":
 	var last_resolved_damage := 0
 	var body_resistance := 1.0
 
@@ -64,7 +69,7 @@ class TargetProbe extends "res://combat/enemies/enemy.gd":
 			float(archetype.height) * 0.86 * resolved.size_multiplier)
 
 
-const ImpactRules := preload("res://data/impact_feedback.tres")
+const ImpactRules := preload("res://shared/catalogs/combat/impact_feedback.tres")
 var _player: AttackProbe
 var _target: TargetProbe
 var _rng := RandomNumberGenerator.new()
@@ -90,7 +95,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	_rng.seed = 0xCE6B9A
-	for action: StringName in [&"left", &"right"]:
+	for action: StringName in [&"left", &"right", &"forward", &"back"]:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
 	var player := PlayerScene.instantiate()
@@ -130,7 +135,7 @@ func _run() -> void:
 		var totals: Vector4 = _summary[key]
 		print("%s  %d hits  %5.1f%% one-shot  %5.1f%% noncrit one-shot" % [
 			key, int(totals.x), 100.0 * totals.y / totals.x, 100.0 * totals.w / maxf(1.0, totals.z)])
-	print("Hearth Below offense matrix: %d actual hit resolutions, %.2fs, %d stratified rows, %s" % [
+	print("Godot_RPG_Game offense matrix: %d actual hit resolutions, %.2fs, %d stratified rows, %s" % [
 		_trials, float(Time.get_ticks_usec() - started) / 1000000.0, _rows.size() - 1,
 		"level-one white weapons only" if _white_starters else "rolled equipment"])
 	if _cadence_failures > 0:
@@ -177,7 +182,7 @@ func _measure_row(depth: int, type: String, heavy: bool, gap: int, rank: String)
 		else:
 			_cadence_failures += 1
 		for strike: int in STRIKES_PER_LOADOUT:
-			var archetype: Dictionary = EnemyCatalog.ARCHETYPES[EnemyCatalog.pick_archetype(depth, _rng)]
+			var archetype: Dictionary = TARGET_BRACKETS[_rng.randi_range(0, TARGET_BRACKETS.size() - 1)]
 			_target.sample_target(_player, archetype, rank, depth, _rng, ImpactRules)
 			life_total += _target.health
 			_target.last_resolved_damage = 0

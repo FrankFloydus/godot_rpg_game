@@ -1,18 +1,18 @@
 extends SceneTree
 ## Checks directional impact profiles with a fresh save, a live camera and the Workbench sampler.
 
-const HitShake := preload("res://data/weapon_hit_shake.gd")
-const PlayerScene := preload("res://player/player.tscn")
-const Preview := preload("res://addons/hearth_workbench/workbench_hit_shake_preview.gd")
-const Mace := preload("res://player/weapons/mace_2h.tscn")
-const Sword := preload("res://player/weapons/sword_1h.tscn")
-const MaceRebound := preload("res://player/mace_rebound.gd")
-const AttackAnimation := preload("res://combat/attack_animation.gd")
+const HitShake := preload("res://data/presentation/weapon_hit_shake.gd")
+const PlayerScene := preload("res://scenes/player/player.tscn")
+const Preview := preload("res://addons/rpg_workbench/workbench_hit_shake_preview.gd")
+const Mace := preload("res://scenes/items/weapon_families/mace_2h/mace_2h.tscn")
+const Sword := preload("res://scenes/items/weapon_families/sword_1h/sword_1h.tscn")
+const MaceRebound := preload("res://scenes/player/mace_rebound.gd")
+const AttackAnimation := preload("res://script/combat/attack_animation.gd")
 const MACE := "mace_2h"
 const LEFT := &"light_left"
 const RETIRED_LEFT := &"light_left_close"
 const DOWN := &"light_down_left"
-const GUIDED_STOPS: Array[StringName] = [DOWN, &"light_down_right", &"heavy_left", &"heavy_right"]
+const GUIDED_STOPS: Array[StringName] = [DOWN, &"light_down_right", &"heavy_left", &"heavy_right", &"heavy_down"]
 const SHARED := Vector4(1.5, 2.1, 3.2, 0.31)
 const LATERAL := Vector4(0.8, 6.0, 5.0, 0.51)
 const DESCENDING := Vector4(6.5, 1.7, 0.3, 0.41)
@@ -113,6 +113,11 @@ func _check_mace_pulses(profiles: HitShake) -> void:
 		and down_return.x > 0.7 and down_return.z < -1.4,
 		"Stone downcut pitches into contact and counters with a later roll reversal")
 
+	var overhead := profiles.kick_degrees(MACE, &"stone", true, Vector3.DOWN, Vector3.BACK, 0.0, 1, false, &"heavy_down")
+	_check(overhead.x < down.x and absf(overhead.y) < 0.25 and absf(overhead.z) < absf(overhead.x) * 0.25
+		and HitShake.pulse_for(MACE, &"stone", &"heavy_down") == HitShake.Pulse.MACE_DOWNCUT_STOP,
+		"The charged overhead gives a pitch-led stop with little lateral shake")
+
 	var heavy := profiles.kick_degrees(MACE, &"body", true, Vector3.LEFT, Vector3.ZERO, 0.0, 1, false, &"heavy_left")
 	var through := HitShake.Pulse.MACE_THROUGH
 	var heavy_contact := _pulse_at(heavy, 0.16, through)
@@ -150,15 +155,32 @@ func _check_preview(profiles: HitShake) -> void:
 	_check_ready_rebound(preview)
 	preview.free()
 
-	var dual := Preview.new()
-	dual.configure(Sword, "sword_1h", profiles)
-	root.add_child(dual)
-	dual.set_feedback(&"body", false, &"dual_light")
-	var main_travel: Vector3 = dual._travel
-	dual.set_feedback(&"body", false, &"dual_light_offhand")
-	_check(is_equal_approx(dual._kick.w, OFF_HAND.w) and is_equal_approx(main_travel.x, -dual._travel.x) and
+	var sword_preview := Preview.new()
+	sword_preview.configure(Sword, "sword_1h", profiles)
+	root.add_child(sword_preview)
+	sword_preview.set_feedback(&"stone", false, &"light", Preview.Response.STOP)
+	_check(sword_preview._rebound != null
+		and Vector3(sword_preview._kick.x, sword_preview._kick.y, sword_preview._kick.z).length() > 0.1,
+		"The single sword stone preview uses the live rebound and light contact kick")
+	var contact := sword_preview._pose.position
+	sword_preview._clock = sword_preview._impact_time + 0.062
+	sword_preview._apply_frame()
+	_check(contact.distance_to(sword_preview._pose.position) > 0.04,
+		"The sword hard-stop preview visibly recoils from its contact pose")
+	sword_preview.set_feedback(&"stone", false, &"light", Preview.Response.THROUGH)
+	_check(not sword_preview._stops_weapon and sword_preview._rebound == null and sword_preview._kick.is_zero_approx(),
+		"The sword carry-through preview keeps the attack and omits the hard-stop kick")
+
+	var left := profiles.kick_degrees("sword_1h", &"stone", false, Vector3.LEFT, Vector3.BACK, 0.0, 1, false, &"light")
+	var right := profiles.kick_degrees("sword_1h", &"stone", false, Vector3.RIGHT, Vector3.BACK, 0.0, 1, false, &"light_2")
+	_check(left.y > 0.0 and right.y < 0.0 and left.z < 0.0 and right.z > 0.0,
+		"The same centered solid surface kicks opposite directions for opposite cuts")
+	sword_preview.set_feedback(&"body", false, &"dual_light")
+	var main_travel: Vector3 = sword_preview._travel
+	sword_preview.set_feedback(&"body", false, &"dual_light_offhand")
+	_check(is_equal_approx(sword_preview._kick.w, OFF_HAND.w) and is_equal_approx(main_travel.x, -sword_preview._travel.x) and
 		not is_zero_approx(main_travel.x), "The off-hand preview mirrors the blade and loads its own values")
-	dual.free()
+	sword_preview.free()
 
 
 func _check_guided_rebounds(preview: Preview) -> void:
@@ -412,5 +434,5 @@ func _check(condition: bool, description: String) -> bool:
 
 
 func _finish() -> void:
-	print("Hearth Below weapon hit shake: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game weapon hit shake: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)

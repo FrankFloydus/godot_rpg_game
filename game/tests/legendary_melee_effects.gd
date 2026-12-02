@@ -1,12 +1,10 @@
 extends SceneTree
 ## Exercises legendary melee mechanics through the real hit resolver and enemy combat lifecycle.
 
-const Game := preload("res://main.tscn")
-const Items := preload("res://systems/items.gd")
-const Roster := preload("res://combat/enemies/enemy_catalog.gd")
-const Roles := preload("res://combat/weapons/weapon_roles.gd")
-const Sweep := preload("res://combat/abilities/stone_arm_sweep.tres")
-const Ritual := preload("res://combat/abilities/standard_rally.tres")
+const Game := preload("res://scenes/game/main.tscn")
+const Items := preload("res://script/items/items.gd")
+const CombatActor := preload("res://tests/fixtures/combat_actor.gd")
+const Roles := preload("res://shared/equipment/combat/weapon_roles.gd")
 
 var _game: Node
 var _player: CharacterBody3D
@@ -92,12 +90,12 @@ func _check_stillstone() -> void:
 func _check_gravegate() -> void:
 	if not _equip("gravegate"):
 		return
-	var utility := _spawn(12.0, Ritual)
+	var utility := _spawn(12.0, CombatActor.attack(AbilityDelivery.Kind.CUSTOM))
 	utility._begin_attack(Vector3.BACK)
 	_hit(utility, true)
 	utility._drive_attack(&"stop", {})
-	_check(utility.is_stunned() and not utility._statuses.has("chilled"), "Interrupting a utility rally does not proc Gravegate")
-	var normal := _spawn(12.0, Sweep)
+	_check(utility.is_stunned() and not utility._statuses.has("chilled"), "Interrupting a utility cast does not proc Gravegate")
+	var normal := _spawn(12.0, CombatActor.attack(AbilityDelivery.Kind.MELEE_SWEEP))
 	normal._begin_attack(Vector3.BACK)
 	_hit(normal, true)
 	_check(normal.is_stunned() and not normal._statuses.has("chilled"), "Gravegate waits for the real cast-cancel event")
@@ -105,7 +103,7 @@ func _check_gravegate() -> void:
 	_check(not normal._attack_cast_open and normal._statuses.has("chilled")
 		and is_equal_approx(float(normal._statuses["chilled"].potency), 0.18),
 		"A confirmed stun interrupt Chills the same enemy by 18%")
-	var next := _spawn(12.0, Sweep)
+	var next := _spawn(12.0, CombatActor.attack(AbilityDelivery.Kind.MELEE_SWEEP))
 	next._begin_attack(Vector3.BACK)
 	_hit(next, true)
 	next._drive_attack(&"stop", {})
@@ -164,7 +162,7 @@ func _equip(item_id: String, offhand_id := "") -> bool:
 
 
 func _spawn(stun := 200.0, move: AbilityDefinition = null) -> CharacterBody3D:
-	var target := Roster.instantiate(16 if move != null else 0)
+	var target := CombatActor.new_actor()
 	if move != null:
 		var actions: Array[AbilityDefinition] = [move]
 		target.ability_loadout = actions

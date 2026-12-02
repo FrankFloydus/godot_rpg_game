@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3 uid="uid://cvrxafnu4iigd"]
+
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/staff_bolt.tres" id="2"]
+[ext_resource type="Resource" path="res://shared/combat/abilities/ossuary_magus/necrotic_bolt_delivery.tres" id="3"]
+[ext_resource type="Resource" path="res://shared/combat/abilities/ossuary_magus/necrotic_bolt_presentation.tres" id="4"]
+
+[resource]
+resource_name = "Necrotic Bolt"
+script = ExtResource("1")
+id = &"ossuary_magus_bolt"
+display_name = "Necrotic Bolt"
+icon = ExtResource("2")
+icon_key = "bolt"
+description = "Gathers violet energy and fires a single bolt. Sidestep or take cover."
+cooldown = 1.25
+cast_mode = 2
+delivery = ExtResource("3")
+damage_type = "poison"
+windup = 0.68
+recovery = 0.86
+damage_multiplier = 1.16
+knockback_speed = 10.0
+presentation = ExtResource("4")

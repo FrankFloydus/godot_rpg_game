@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bmjg6v0kheyfb"]
+
+[ext_resource type="Script" uid="uid://d0g5db0oo51xh" path="res://scenes/enemies/boneworn/magus/boneworn_magus_enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://cd8eohg56orfi" path="res://shared/combat/enemies/enemy_model.gd" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://bk7j6nfxe7hlw" path="res://scenes/enemies/boneworn/magus/magus.tscn" id="3_visual"]
+[ext_resource type="Resource" uid="uid://g00kulmmc553" path="res://scenes/enemies/boneworn/magus/boneworn_magus_ragdoll.tres" id="4_ragdoll"]
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="5_ability"]
+[ext_resource type="Script" uid="uid://b2vc3wrll5wfd" path="res://data/combat/enemy_ability_binding.gd" id="6_binding"]
+[ext_resource type="Resource" uid="uid://ncm4t4s0a2y0" path="res://scenes/enemies/boneworn/magus/necrotic_bolt.tres" id="7_bolt"]
+[ext_resource type="Resource" uid="uid://debqqiqlv2xbo" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_binding.tres" id="8_bolt_binding"]
+[ext_resource type="Resource" uid="uid://lthgkqstooag" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_arc.tres" id="9_arc"]
+[ext_resource type="Resource" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_arc_binding.tres" id="10_arc_binding"]
+[ext_resource type="Resource" uid="uid://dvgjgyudns34m" path="res://scenes/enemies/boneworn/magus/life_drain.tres" id="11_life_drain"]
+[ext_resource type="Resource" uid="uid://bbsu3c1qaab5d" path="res://scenes/enemies/boneworn/magus/life_drain_binding.tres" id="12_life_drain_binding"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.3
+height = 1.7
+
+[node name="BonewornMagusEnemy" type="CharacterBody3D" unique_id=1995317024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008075722, 0.019958138, -0.00022211671)
+collision_layer = 4
+script = ExtResource("1_enemy")
+preferred_range = 5.35
+retreat_duration = 0.48
+base_life = 40.0
+base_attack_damage = 2.45
+base_move_speed = 2.0
+strafe_while_targeting = true
+ragdoll_profile = ExtResource("4_ragdoll")
+ability_loadout = Array[ExtResource("5_ability")]([ExtResource("7_bolt"), ExtResource("9_arc"), ExtResource("11_life_drain")])
+ability_bindings = Array[ExtResource("6_binding")]([ExtResource("8_bolt_binding"), ExtResource("10_arc_binding"), ExtResource("12_life_drain_binding")])
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1340728483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Model" type="Node3D" parent="." unique_id=676353432]
+script = ExtResource("2_model")
+
+[node name="Visual" parent="Model" unique_id=173540739 instance=ExtResource("3_visual")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)

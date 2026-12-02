@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3 uid="uid://bwmm3b7cwsnfs"]
+
+[ext_resource type="Script" uid="uid://c31cit7ltypa1" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Script" uid="uid://vwpgt8m4nfgc" path="res://data/combat/effect_definition.gd" id="2_unsh0"]
+[ext_resource type="Texture2D" path="res://scenes/enemies/chalice_fiend/abilities/icons/twin_libations.tres" id="icon_art"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+[ext_resource type="Resource" path="res://shared/combat/effects/standard_ability_projectile.tres" id="ProjectilePreset"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 2
+projectile = ExtResource("ProjectilePreset")
+start_range = 13.25
+reach = 13.6
+projectile_speed = 15.8
+follow_up_seconds = 0.25
+
+[resource]
+resource_name = "Twin Libations"
+script = ExtResource("1_definition")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"twin_libations"
+display_name = "Twin Libations"
+icon = ExtResource("icon_art")
+icon_key = "doublet"
+description = "Fires two aimed projectiles in quick succession."
+action_key = "doublet"
+damage_type = "fire"
+windup = 0.63
+recovery = 1.05
+damage_multiplier = 0.92

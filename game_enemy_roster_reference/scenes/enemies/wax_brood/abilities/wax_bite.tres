@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/mandible_snip.tres" id="2_icon"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.85
+reach = 2.05
+half_angle = 56.0
+
+[resource]
+resource_name = "Wax Bite"
+script = ExtResource("1_definition")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"wax_bite"
+display_name = "Wax Bite"
+icon = ExtResource("2_icon")
+icon_key = "cut"
+description = "Bites a target that gets close to the hive."
+action_key = "wax_bite"
+damage_type = "physical"
+windup = 0.28
+recovery = 1.05
+cooldown = 1.8
+damage_multiplier = 0.78

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bk7j6nfxe7hlw"]
+
+[ext_resource type="PackedScene" uid="uid://bqg6emjlk46j0" path="res://scenes/enemies/boneworn/magus/models/boneworn_magus.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://dfrmppi2sn3ap" path="res://scenes/enemies/boneworn/magus/necro_staff.tscn" id="2_staff"]
+[ext_resource type="PackedScene" uid="uid://hf7lldc5s0dw" path="res://scenes/enemies/boneworn/magus/eye_glow.tscn" id="3_eye"]
+
+[node name="BonewornMagus" unique_id=964598992 instance=ExtResource("1_model")]
+
+[node name="NecroStaff" parent="char_grp/Boneworn Magus Rig/Skeleton3D/staff_carry/Socket_NecroStaff" index="0" unique_id=2688913 instance=ExtResource("2_staff")]
+
+[node name="Boneworn Magus" parent="char_grp/Boneworn Magus Rig/Skeleton3D" index="1" unique_id=1512028375]
+layers = 16
+
+[node name="EyeSocketAttachment" type="BoneAttachment3D" parent="char_grp/Boneworn Magus Rig/Skeleton3D" index="2" unique_id=1926297335]
+transform = Transform3D(1, 9.048314e-15, -6.357302e-08, 9.855052e-10, 0.9998794, 0.01550208, 6.356538e-08, -0.015502076, 0.9998797, 3.8852263e-17, 1.5379508, -0.023411438)
+bone_name = "head.x"
+bone_idx = 18
+
+[node name="LeftEyeSocket" type="Marker3D" parent="char_grp/Boneworn Magus Rig/Skeleton3D/EyeSocketAttachment" index="0" unique_id=758290524]
+transform = Transform3D(0.9993712, -0.03173318, -0.015822716, 0.03220824, 0.9990091, 0.030731311, 0.014831831, -0.031221595, 0.9994025, 0.030777462, 0.10784137, 0.108222)
+
+[node name="EyeGlow" parent="char_grp/Boneworn Magus Rig/Skeleton3D/EyeSocketAttachment/LeftEyeSocket" index="0" unique_id=683186437 instance=ExtResource("3_eye")]
+
+[node name="RightEyeSocket" type="Marker3D" parent="char_grp/Boneworn Magus Rig/Skeleton3D/EyeSocketAttachment" index="1" unique_id=1267298280]
+transform = Transform3D(0.9993712, -0.03173318, -0.015822716, 0.03220824, 0.9990091, 0.030731311, 0.014831831, -0.031221595, 0.9994025, -0.03362699, 0.1057657, 0.107266165)
+
+[node name="EyeGlow" parent="char_grp/Boneworn Magus Rig/Skeleton3D/EyeSocketAttachment/RightEyeSocket" index="0" unique_id=869815727 instance=ExtResource("3_eye")]

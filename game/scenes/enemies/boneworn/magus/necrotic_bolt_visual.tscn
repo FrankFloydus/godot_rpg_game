@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://8jogjy1pey1r"]
+
+[ext_resource type="Shader" uid="uid://ujcxxgy1aekc" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_core.gdshader" id="1_core"]
+[ext_resource type="Shader" uid="uid://dbdn1howd7bd7" path="res://scenes/enemies/boneworn/magus/necrotic_bolt_wisp.gdshader" id="2_wisp"]
+[ext_resource type="Texture2D" uid="uid://egga43kt2usx" path="res://scenes/enemies/boneworn/magus/textures/necrotic_bolt_cloud.png" id="3_cloud"]
+[ext_resource type="Texture2D" uid="uid://c22w372ddu0gg" path="res://scenes/enemies/boneworn/magus/textures/necrotic_bolt_flame_side.png" id="3_side"]
+[ext_resource type="Texture2D" uid="uid://4jid0g5f46qr" path="res://scenes/enemies/boneworn/magus/textures/necrotic_bolt_flame_front.png" id="4_front"]
+[ext_resource type="Texture2D" uid="uid://c87jxc0qep6lo" path="res://scenes/enemies/boneworn/magus/textures/necrotic_bolt_motion_side.png" id="6_side_motion"]
+[ext_resource type="Texture2D" uid="uid://cmnokg61xwfn8" path="res://scenes/enemies/boneworn/magus/textures/necrotic_bolt_motion_front.png" id="7_front_motion"]
+
+[sub_resource type="ParticleProcessMaterial" id="FlameParticles"]
+gravity = Vector3(0, 0, 0)
+anim_speed_min = 2.0
+anim_speed_max = 2.0
+
+[sub_resource type="ShaderMaterial" id="FlameMaterial"]
+render_priority = 0
+shader = ExtResource("1_core")
+shader_parameter/side_atlas = ExtResource("3_side")
+shader_parameter/front_atlas = ExtResource("4_front")
+shader_parameter/side_motion = ExtResource("6_side_motion")
+shader_parameter/front_motion = ExtResource("7_front_motion")
+shader_parameter/brightness = 1.3
+
+[sub_resource type="QuadMesh" id="FlameCard"]
+material = SubResource("FlameMaterial")
+size = Vector2(0.76, 0.76)
+
+[sub_resource type="Curve" id="EmberSize"]
+_data = [Vector2(0, 0.8), 0.0, 0.0, 0, 0, Vector2(0.32, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="EmberSizeOverLife"]
+curve = SubResource("EmberSize")
+
+[sub_resource type="ParticleProcessMaterial" id="EmberParticles"]
+lifetime_randomness = 0.32
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.04
+direction = Vector3(0, 0, 1)
+spread = 33.0
+initial_velocity_min = 0.22
+initial_velocity_max = 0.86
+gravity = Vector3(0, 0.65, 0)
+scale_min = 0.45
+scale_max = 0.95
+scale_curve = SubResource("EmberSizeOverLife")
+anim_offset_max = 1.0
+
+[sub_resource type="ShaderMaterial" id="EmberMaterial"]
+render_priority = 0
+shader = ExtResource("2_wisp")
+shader_parameter/cloud_map = ExtResource("3_cloud")
+shader_parameter/shadow_tint = Color(0.22, 0.41, 0.27, 1)
+shader_parameter/vapor_tint = Color(0.53, 0.77, 0.54, 1)
+shader_parameter/opacity = 0.72
+
+[sub_resource type="SphereMesh" id="EmberMesh"]
+material = SubResource("EmberMaterial")
+radius = 0.005
+height = 0.017
+radial_segments = 5
+rings = 3
+
+[node name="NecroticBoltVisual" type="Node3D" unique_id=1978782243]
+
+[node name="Flame" type="GPUParticles3D" parent="." unique_id=517259690]
+cast_shadow = 0
+amount = 1
+lifetime = 1.4
+preprocess = 0.024
+fixed_fps = 0
+visibility_aabb = AABB(-0.5, -0.5, -0.5, 1, 1, 1)
+local_coords = true
+process_material = SubResource("FlameParticles")
+draw_pass_1 = SubResource("FlameCard")
+
+[node name="Embers" type="GPUParticles3D" parent="." unique_id=2008870283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.15)
+cast_shadow = 0
+amount = 3
+lifetime = 0.062
+fixed_fps = 120
+visibility_aabb = AABB(-0.44, -0.44, -0.29, 0.88, 0.88, 1.73)
+process_material = SubResource("EmberParticles")
+draw_pass_1 = SubResource("EmberMesh")
+
+[node name="GreenSpill" type="OmniLight3D" parent="." unique_id=469543695]
+light_color = Color(0.55, 0.85, 0.24, 1)
+light_energy = 0.27
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+omni_range = 1.0
+omni_attenuation = 2.0

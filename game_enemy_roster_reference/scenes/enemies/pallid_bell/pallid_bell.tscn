@@ -1,0 +1,42 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scenes/enemies/pallid_bell/pallid_bell_ai.gd" id="AI"]
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Resource" path="res://scenes/enemies/pallid_bell/abilities/pallid_aftertone.tres" id="First"]
+[ext_resource type="Resource" path="res://scenes/enemies/pallid_bell/abilities/pallid_frill_draw.tres" id="Second"]
+[ext_resource type="Script" path="res://shared/combat/enemies/enemy_model.gd" id="Model"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pallid_bell/models/pallid_bell.glb" id="Rig"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/pallid_bell/pallid_bell_motion.tres" id="Motion"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.61
+height = 1.55
+
+[node name="PallidBell" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+floor_snap_length = 0.22
+script = ExtResource("AI")
+base_life = 17.5
+base_attack_damage = 3.1
+base_move_speed = 2.55
+stun_threshold = 94
+turn_speed = 520
+preferred_range = 4.65
+retreat_duration = 0.52
+ability_loadout = Array[ExtResource("Ability")]([ExtResource("First"), ExtResource("Second")])
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.775, 0)
+shape = SubResource("Body")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("Model")
+
+[node name="Rig" parent="Model" instance=ExtResource("Rig")]
+
+[node name="AnimationPlayer" parent="Model/Rig" index="1"]
+libraries/ = ExtResource("Motion")
+
+[editable path="Model/Rig"]
+

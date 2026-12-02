@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EffectDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/effect_definition.gd" id="1_effect"]
+
+[resource]
+resource_name = "Fire Damage"
+script = ExtResource("1_effect")
+id = &"fire_damage"
+display_name = "Fire Damage"
+description = "Deals a direct Fire hit."
+archetype = 1
+damage_type = "fire"

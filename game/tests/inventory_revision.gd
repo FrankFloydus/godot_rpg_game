@@ -1,22 +1,23 @@
 extends SceneTree
 
-const Inventory := preload("res://systems/inventory.gd")
-const Items := preload("res://systems/items.gd")
-const Board := preload("res://ui/inventory_ui.gd")
-const BOARD_SCENE := preload("res://ui/inventory_ui.tscn")
-const Supplies := preload("res://systems/pack_supplies.gd")
-const Grid := preload("res://ui/inventory_grid.gd")
-const CardItems := preload("res://systems/card_items.gd")
-const CardDeck := preload("res://systems/card_deck.gd")
-const Art := preload("res://ui/item_art.gd")
+const Inventory := preload("res://script/inventory/inventory.gd")
+const Items := preload("res://script/items/items.gd")
+const Board := preload("res://scenes/ui/inventory/inventory_ui.gd")
+const BOARD_SCENE := preload("res://scenes/ui/inventory/inventory_ui.tscn")
+const Supplies := preload("res://script/inventory/pack_supplies.gd")
+const Grid := preload("res://scenes/ui/inventory/inventory_grid.gd")
+const CardItems := preload("res://script/cards/card_items.gd")
+const CardDeck := preload("res://script/cards/card_deck.gd")
+const Art := preload("res://shared/ui/items/item_art.gd")
 var _inventory := Inventory.new()
 var _panel: Board
+var _fixture_viewport: SubViewport
 var _failures := 0
 var _checks := 0
 var _drops: Array[Array] = []
 
 
-class InventoryCueProbe extends "res://systems/game_audio.gd":
+class InventoryCueProbe extends "res://script/services/game_audio.gd":
 	var requested: Array[StringName] = []
 
 	func _play(event: StringName, _pitch: float, _extra_gain: float) -> bool:
@@ -34,6 +35,18 @@ func _initialize() -> void:
 
 func _run() -> void:
 	root.size = Vector2i(1280, 800)
+	_fixture_viewport = SubViewport.new()
+	_fixture_viewport.size = root.size
+	_fixture_viewport.handle_input_locally = true
+	# A standalone viewport uses injected GUI coordinates for drop validation.
+	root.add_child(_fixture_viewport)
+	_fixture_viewport.notify_mouse_entered()
+	var preview := TextureRect.new()
+	preview.texture = _fixture_viewport.get_texture()
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(preview)
+	preview.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var candidate := _weapon("delvers_edge", "Delver's Edge", 5)
 	var worn := _weapon("sanctum_edge", "Sanctum Edge", 3)
 	worn.base_stats["move_speed"] = 7
@@ -55,7 +68,7 @@ func _run() -> void:
 	_panel = BOARD_SCENE.instantiate()
 	_panel.bind(_inventory)
 	_panel.item_drop_requested.connect(func(source: String, id: StringName) -> void: _drops.append([source, id]))
-	root.add_child(_panel)
+	_fixture_viewport.add_child(_panel)
 	_panel.open()
 	await _frames()
 	var pack := _panel._bag_grid
@@ -143,7 +156,7 @@ func _run() -> void:
 	_check_native_record_transactions()
 	await _check_physical_card_controls()
 	await _check_inventory_sounds()
-	print("Hearth Below inventory revision: %d checks, %d failures" % [_checks, _failures])
+	print("Godot_RPG_Game inventory revision: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 func _weapon(id: String, label: String, stamina: int) -> Dictionary:
@@ -163,7 +176,7 @@ func _check_hand_wells() -> void:
 	stock.add_item(mace)
 	_panel = BOARD_SCENE.instantiate()
 	_panel.bind(stock)
-	root.add_child(_panel)
+	_fixture_viewport.add_child(_panel)
 	_panel.open()
 	await _frames()
 	var main: Control = _panel._slots["main_hand"]
@@ -235,7 +248,7 @@ func _check_centered_placement() -> void:
 		bag.try_move(blocker, last_origin + Vector2i(index, 0), false)
 	_panel = BOARD_SCENE.instantiate()
 	_panel.bind(stock)
-	root.add_child(_panel)
+	_fixture_viewport.add_child(_panel)
 	_panel.open()
 	await _frames()
 	var pack := _panel._bag_grid
@@ -269,10 +282,10 @@ func _check_centered_placement() -> void:
 	var expected_native_origin := Vector2i(last_origin.x, 0)
 	var drag_started := await _drag(_grid_point(pack, last_origin), right_edge, func() -> void:
 		_check(main._carry_fit and not off._carry_fit, "Native drag highlights the same valid weapon well"))
-	_check(drag_started and root.gui_is_drag_successful()
+	_check(drag_started and _fixture_viewport.gui_is_drag_successful()
 		and bag.get_placement(id).origin == expected_native_origin,
 		"Native drag from an item's corner commits the centered footprint just beyond the right edge (%s, %s)" %
-			[root.gui_is_drag_successful(), bag.get_placement(id).origin])
+			[_fixture_viewport.gui_is_drag_successful(), bag.get_placement(id).origin])
 	_check(not main._carry_fit and not carry._outline.has_area(), "Drag completion clears both placement previews")
 	_panel.free()
 	await process_frame
@@ -292,7 +305,7 @@ func _check_cursor_swaps() -> void:
 	var initial_ring := bag.get_placement(&"ring_a")
 	_panel = BOARD_SCENE.instantiate()
 	_panel.bind(stock)
-	root.add_child(_panel)
+	_fixture_viewport.add_child(_panel)
 	_panel.open()
 	await _frames()
 	var pack := _panel._bag_grid
@@ -349,7 +362,7 @@ func _check_stash_controls() -> void:
 	stock.grant_gold(25)
 	_panel = BOARD_SCENE.instantiate()
 	_panel.bind(stock)
-	root.add_child(_panel)
+	_fixture_viewport.add_child(_panel)
 	_panel.open("stash")
 	await _frames()
 	var pack := _panel._bag_grid
@@ -397,7 +410,7 @@ func _check_stash_controls() -> void:
 	var dragged := await _drag(in_pack, in_stash)
 	_check(dragged and stock.get_grid("stash:3").get_placement(id).get("origin") == Vector2i(1, 1)
 		and bag.get_placement(id).is_empty(), "Native drag transfers pack gear into stash (%s, %s, %s)" %
-			[dragged, root.gui_is_drag_successful(), stock.get_grid("stash:3").get_placement(id)])
+			[dragged, _fixture_viewport.gui_is_drag_successful(), stock.get_grid("stash:3").get_placement(id)])
 	var returned := await _drag(in_stash, pack_corner)
 	_check(returned and bag.get_placement(id).get("origin") == Vector2i.ZERO
 		and stock.get_grid("stash:3").get_placement(id).is_empty(), "Native drag transfers stash gear into pack")
@@ -470,7 +483,7 @@ func _check_identification() -> void:
 		"Stash search matches visible base and rarity without revealing hidden name or stats")
 	_panel = BOARD_SCENE.instantiate()
 	_panel.bind(stock)
-	root.add_child(_panel)
+	_fixture_viewport.add_child(_panel)
 	_panel.open()
 	await _frames()
 	var gear_placement := bag.get_placement(&"masked_gear")
@@ -519,7 +532,7 @@ func _check_stack_controls() -> void:
 	stock.add_material("bone_shard", 54)
 	_panel = BOARD_SCENE.instantiate()
 	_panel.bind(stock)
-	root.add_child(_panel)
+	_fixture_viewport.add_child(_panel)
 	_panel.open("stash")
 	await _frames()
 	var pack := _panel._bag_grid
@@ -625,7 +638,7 @@ func _check_physical_card_controls() -> void:
 	_panel = BOARD_SCENE.instantiate()
 	_panel.bind(stock)
 	_panel.bind_card_deck(deck)
-	root.add_child(_panel)
+	_fixture_viewport.add_child(_panel)
 	_panel.open()
 	await _frames()
 	var grid := _panel._bag_grid
@@ -705,7 +718,7 @@ func _check_inventory_sounds() -> void:
 	bag.try_move(&"audio_ring", Vector2i(4, 1), false)
 	_panel = BOARD_SCENE.instantiate()
 	_panel.bind(stock)
-	root.add_child(_panel)
+	_fixture_viewport.add_child(_panel)
 	_panel.open()
 	await _frames()
 	var pack := _panel._bag_grid
@@ -739,7 +752,7 @@ func _check_inventory_sounds() -> void:
 		"A click return plays one grab and place cue without writing equipment")
 	_panel._carry.cancel()
 	var ring_dragged := await _drag(ring_position, ring_position)
-	_check(ring_dragged and root.gui_is_drag_successful() and stock._gear.revision == equipment_revision
+	_check(ring_dragged and _fixture_viewport.gui_is_drag_successful() and stock._gear.revision == equipment_revision
 		and probe.take_events() == [&"item_grab", &"item_place_ring"],
 		"A native drag can land back in the source slot with the same cues and no equipment write")
 	probe.take_events()
@@ -793,15 +806,15 @@ func _drag(start: Vector2, destination: Vector2, on_start: Callable = Callable()
 	press.global_position = start
 	press.button_index = MOUSE_BUTTON_LEFT
 	press.pressed = true
-	root.push_input(press, true)
+	_fixture_viewport.push_input(press, true)
 	var travel := InputEventMouseMotion.new()
 	travel.relative = Vector2(16.0, 0.0)
 	travel.position = start + travel.relative
 	travel.global_position = travel.position
 	travel.button_mask = MOUSE_BUTTON_MASK_LEFT
-	root.push_input(travel, true)
+	_fixture_viewport.push_input(travel, true)
 	await _frames()
-	var active := root.gui_is_dragging()
+	var active := _fixture_viewport.gui_is_dragging()
 	if active and on_start.is_valid():
 		on_start.call()
 	var destination_motion := InputEventMouseMotion.new()
@@ -809,22 +822,12 @@ func _drag(start: Vector2, destination: Vector2, on_start: Callable = Callable()
 	destination_motion.global_position = destination
 	destination_motion.relative = destination - travel.position
 	destination_motion.button_mask = MOUSE_BUTTON_MASK_LEFT
-	var native := DisplayServer.get_name() != "headless"
-	var restore_pointer := DisplayServer.mouse_get_position() if native else Vector2i.ZERO
-	# The root Viewport validates engine drag/drop at the current display pointer.
-	if native:
-		root.warp_mouse(destination)
-	else:
-		Input.parse_input_event(destination_motion)
-		Input.flush_buffered_events()
-	root.push_input(destination_motion, true)
+	_fixture_viewport.push_input(destination_motion, true)
 	press = press.duplicate()
 	press.position = destination
 	press.global_position = destination
 	press.pressed = false
-	root.push_input(press, true)
-	if native:
-		Input.warp_mouse(restore_pointer)
+	_fixture_viewport.push_input(press, true)
 	await _frames()
 	return active
 
@@ -832,7 +835,7 @@ func _hover(at: Vector2) -> void:
 	var event := InputEventMouseMotion.new()
 	event.position = at
 	event.global_position = at
-	root.push_input(event, true)
+	_fixture_viewport.push_input(event, true)
 
 func _click(at: Vector2, control := false, button := MOUSE_BUTTON_LEFT, shift := false) -> void:
 	for pressed in [true, false]:
@@ -843,7 +846,7 @@ func _click(at: Vector2, control := false, button := MOUSE_BUTTON_LEFT, shift :=
 		event.pressed = pressed
 		event.ctrl_pressed = control
 		event.shift_pressed = shift
-		root.push_input(event, true)
+		_fixture_viewport.push_input(event, true)
 
 func _shift(pressed: bool) -> void:
 	_modifier(KEY_SHIFT, pressed)
@@ -862,7 +865,7 @@ func _press_key(key: Key) -> void:
 		event.keycode = key
 		event.physical_keycode = key
 		event.pressed = pressed
-		root.push_input(event, true)
+		_fixture_viewport.push_input(event, true)
 
 func _frames() -> void:
 	for index in 4:
@@ -875,6 +878,3 @@ func _check(condition: bool, description: String) -> void:
 	else:
 		_failures += 1
 		push_error("FAIL " + description)
-
-
-

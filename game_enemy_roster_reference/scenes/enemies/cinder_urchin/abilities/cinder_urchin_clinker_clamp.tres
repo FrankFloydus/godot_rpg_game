@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+start_range = 1.55
+reach = 1.68
+half_angle = 49.0
+
+[resource]
+resource_name = "Clinker Clamp"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"cinder_urchin_clinker_clamp"
+display_name = "Clinker Clamp"
+icon_key = "cut"
+description = "Opens its forward shell plates before clamping shut. Land a damaging hit from the front while the plates are open, or back out of their reach."
+action_key = "cinder_urchin_clinker_clamp"
+damage_type = "physical"
+cooldown = 3.6
+windup = 0.81
+recovery = 0.83
+damage_multiplier = 1.20
+stun_buildup = 12.0
+execution_profile = {
+"break_angle": 40.0
+}

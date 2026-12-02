@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1_definition"]
+[ext_resource type="Script" path="res://data/combat/effect_definition.gd" id="2_effect"]
+[ext_resource type="Resource" path="res://shared/combat/effects/poisoned.tres" id="3_poison"]
+[ext_resource type="Texture2D" path="res://shared/ui/combat/icons/venom_spray.tres" id="4_icon"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 3
+floor_warning = true
+start_range = 4.65
+reach = 0.86
+forward_offset = 3.1
+
+[resource]
+resource_name = "Split Spit"
+script = ExtResource("1_definition")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"saltjaw_split_spit"
+display_name = "Split Spit"
+icon = ExtResource("4_icon")
+icon_key = "venom"
+description = "Both throat sacs swell. Paired globs of brine burst on the marked patches of floor and can Poison you. The space between them is clear."
+action_key = "saltjaw_split_spit"
+damage_type = "poison"
+windup = 0.89
+recovery = 1.13
+cooldown = 3.2
+damage_multiplier = 1.18
+execution_profile = {
+"lateral_offset": 1.4,
+"minimum_forward": 1.1
+}
+on_hit_effects = Array[ExtResource("2_effect")]([ExtResource("3_poison")])

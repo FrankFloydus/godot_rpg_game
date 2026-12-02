@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+[ext_resource type="Resource" path="res://shared/combat/effects/silk_needle_ability_projectile.tres" id="ProjectilePreset"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 2
+projectile = ExtResource("ProjectilePreset")
+start_range = 5.6
+reach = 5.85
+projectile_speed = 10.1
+
+[resource]
+resource_name = "Ivory Quill"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"marrow_kite_husk_scissor"
+display_name = "Ivory Quill"
+icon_key = "cut"
+description = "Flares its wing and flicks a single loose, ivory quill. Move across the shot or put solid cover between you and the Shrike."
+action_key = "marrow_kite_husk_scissor"
+damage_type = "physical"
+cooldown = 3.65
+windup = 0.71
+recovery = 0.88
+damage_multiplier = 1.09
+execution_profile = {
+"projectile_style": "silk_needle"
+}

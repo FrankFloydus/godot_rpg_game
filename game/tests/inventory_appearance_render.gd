@@ -1,12 +1,12 @@
 extends SceneTree
 ## Native pixel regression for Workbench alpha and its saved gameplay colors.
 
-const Inventory := preload("res://systems/inventory.gd")
-const Items := preload("res://systems/items.gd")
-const BoardScene := preload("res://ui/inventory_ui.tscn")
-const Appearance := preload("res://ui/inventory_appearance.gd")
-const Preview := preload("res://ui/inventory_appearance_preview.gd")
-const Frame := preload("res://ui/menu_frame.gd")
+const Inventory := preload("res://script/inventory/inventory.gd")
+const Items := preload("res://script/items/items.gd")
+const BoardScene := preload("res://scenes/ui/inventory/inventory_ui.tscn")
+const Appearance := preload("res://shared/ui/inventory/inventory_appearance.gd")
+const Preview := preload("res://shared/ui/inventory/inventory_appearance_preview.gd")
+const Frame := preload("res://shared/ui/theme/menu_frame.gd")
 const GRID_SAMPLE := Vector2(7, 16)
 const PIXEL_TOLERANCE := 2.0 / 255.0
 

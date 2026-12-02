@@ -1,11 +1,14 @@
 extends SceneTree
 
-const Game = preload("res://main.tscn")
-const SaveStore = preload("res://systems/save_store.gd")
-const CharacterSlots = preload("res://systems/character_slots.gd")
-const Items = preload("res://systems/items.gd")
-const Inventory = preload("res://systems/inventory.gd")
-const BaseItems = preload("res://data/items/bases.gd")
+const Game = preload("res://scenes/game/main.tscn")
+const SaveStore = preload("res://script/save/save_store.gd")
+const WindowPreferences = preload("res://script/services/window_preferences.gd")
+const CharacterSlots = preload("res://script/save/character_slots.gd")
+const BestiaryData = preload("res://script/catalogs/bestiary.gd")
+const CombatActor = preload("res://tests/fixtures/combat_actor.gd")
+const Items = preload("res://script/items/items.gd")
+const Inventory = preload("res://script/inventory/inventory.gd")
+const BaseItems = preload("res://script/items/bases.gd")
 
 var _errors := 0
 var _checks := 0
@@ -19,6 +22,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	_check_saved_gear_balance()
+	_check(WindowPreferences.save_fullscreen(_save_path.path_join("settings.cfg"), false) == OK,
+		"Write older global preferences without a focus setting")
 	_mount_game(false)
 	_check(_game.title_screen.is_open() and _game._modal,
 		"Boot shows the title screen with gameplay paused")
@@ -30,6 +35,11 @@ func _run() -> void:
 	_game.title_screen.settings_requested.emit()
 	_check(_game._modal and is_instance_valid(_menu_button("Fullscreen")),
 		"Title Settings opens while gameplay stays paused")
+	var title_focus_pause := _menu_button("Pause on focus loss") as CheckButton
+	_game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_check(is_instance_valid(title_focus_pause) and not title_focus_pause.button_pressed
+		and title_focus_pause.is_visible_in_tree() and _game._modal,
+		"Older settings default to leaving focus pausing off and keep Title Settings open")
 	await _tap(KEY_ESCAPE)
 	_check(_game.title_screen.is_open() and _game._modal,
 		"Escape from title Settings returns to the title")
@@ -40,6 +50,9 @@ func _run() -> void:
 	_check(_game.player.weapon_type == "sword_1h", "Starter sword is equipped")
 	var starting_gold: int = _game.inventory.gold
 	_check(_game.bestiary_discoveries.is_empty(), "A fresh character starts with an undiscovered bestiary")
+	_game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_check(not _game._modal and _game.player.gameplay_enabled and not _game.hud.is_menu_open(),
+		"By default, gameplay continues across focus loss")
 	await _tap(KEY_ESCAPE)
 	var settings := _menu_button("Settings")
 	_check(is_instance_valid(settings), "Pause menu offers Settings")
@@ -50,6 +63,19 @@ func _run() -> void:
 		if is_instance_valid(fullscreen):
 			fullscreen.button_pressed = true
 			_check(_game._fullscreen, "Fullscreen checkbox updates the game preference")
+		var mouse_charge := _menu_button("Mouse-directed charged attacks") as CheckButton
+		_check(is_instance_valid(mouse_charge) and not mouse_charge.button_pressed,
+			"Combat Settings starts with Classic selected")
+		if is_instance_valid(mouse_charge):
+			mouse_charge.button_pressed = true
+			_check(_game.player.directional_charge_enabled, "The combat checkbox enables the live player mode")
+		var focus_pause := _menu_button("Pause on focus loss") as CheckButton
+		_check(is_instance_valid(focus_pause) and not focus_pause.button_pressed, "Pause Settings shares the title preference")
+		if is_instance_valid(focus_pause):
+			focus_pause.grab_focus()
+			await _tap(KEY_SPACE)
+			_check(focus_pause.button_pressed and _game._pause_on_focus_loss,
+				"Keyboard activation turns on pause on focus loss")
 		var library := _menu_button("Bestiary")
 		_check(is_instance_valid(library), "Settings offers the Bestiary")
 		if is_instance_valid(library):
@@ -64,6 +90,11 @@ func _run() -> void:
 			"Escape from Settings returns to the paused menu")
 		await _tap(KEY_ESCAPE)
 		_check(not _game._modal, "Escape from Pause resumes play")
+	_game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	var resume := _menu_button("Resume")
+	_check(_game._modal and not _game.player.gameplay_enabled and is_instance_valid(resume) and resume.is_visible_in_tree(),
+		"Explicitly enabling focus pausing opens the pause menu on focus loss")
+	await _tap(KEY_ESCAPE)
 	_check(_game.inventory.get_grid("vendor").get_placements().size() == 10, "Initial vendor catalogue has ten offers")
 	var before: Vector3 = _game.player.global_position
 	Input.action_press("forward")
@@ -102,6 +133,15 @@ func _run() -> void:
 	_mount_game(false)
 	_check(_game.title_screen.is_open() and _game.title_screen._characters.has(0),
 		"The character roster lists the saved slot")
+	_game.title_screen.settings_requested.emit()
+	var mouse_charge := _menu_button("Mouse-directed charged attacks") as CheckButton
+	_check(_game.player.directional_charge_enabled and _game._fullscreen
+		and is_instance_valid(mouse_charge) and mouse_charge.button_pressed,
+		"Reopening the game restores the saved combat mode and existing display preference")
+	var saved_focus_pause := _menu_button("Pause on focus loss") as CheckButton
+	_check(_game._pause_on_focus_loss and is_instance_valid(saved_focus_pause) and saved_focus_pause.button_pressed,
+		"Reopening the game restores explicitly enabled focus pausing")
+	await _tap(KEY_ESCAPE)
 	_game._save_now()
 	await _ticks(30)
 	_check(DirAccess.get_files_at(directory) == legacy_files and
@@ -111,7 +151,7 @@ func _run() -> void:
 	_check(_game.hub.is_inside_tree() and _game.bestiary_discoveries.is_empty(),
 		"New starts a fresh character with an existing checkpoint present")
 	_check(_game.inventory.gold == starting_gold, "New starts with the starter purse")
-	_check(_game._fullscreen, "Global settings apply to a New character")
+	_check(_game._fullscreen and _game.player.directional_charge_enabled, "Global settings apply to a New character")
 	_game.inventory.grant_gold(57)
 	_game._save_now()
 	await _ticks(30)
@@ -134,6 +174,15 @@ func _run() -> void:
 		"Legacy restore preserves level, XP, attributes, and equipped cards")
 	_check(_game.bestiary_discoveries.has(0) and _game.unlocked == 3 and _game.completions == 2,
 		"Legacy restore preserves Bestiary and completion history")
+	await _tap(KEY_ESCAPE)
+	_game.hud.settings_requested.emit()
+	_game.hud.bestiary_requested.emit()
+	_check(_game.bestiary.is_open() and _game.bestiary._cards.size() == BestiaryData.entry_count()
+		and not BestiaryData.entry_ids().has(0),
+		"The retained retired discovery does not create an active Bestiary card")
+	await _tap(KEY_ESCAPE)
+	await _tap(KEY_ESCAPE)
+	await _tap(KEY_ESCAPE)
 	var restored_statistics: Dictionary = _game.lifetime.snapshot()
 	_check(int(restored_statistics.totals.get("gold_collected", 0)) == 62,
 		"Legacy restore preserves lifetime gold collected")
@@ -145,9 +194,13 @@ func _run() -> void:
 	_check(not migrated.is_empty() and not migrated.has("run") and not migrated.has("in_dungeon")
 		and not migrated.has("open_world_quests") and not migrated.has("open_world_climate"),
 		"The next checkpoint drops the retired world payloads")
+	_check(migrated.get("bestiary", []) == legacy_checkpoint.get("bestiary", []),
+		"The next checkpoint preserves the retired Bestiary discoveries")
 	_game.free()
 	await _ticks(4)
-	for slot in [0, 1]:
+	await _check_invalid_checkpoint_inventory()
+	await _check_training_focus_pause()
+	for slot in [0, 1, 2, 3]:
 		var slot_directory := CharacterSlots.directory_for(_save_path, slot)
 		for filename in DirAccess.get_files_at(slot_directory):
 			DirAccess.remove_absolute(slot_directory.path_join(filename))
@@ -155,8 +208,76 @@ func _run() -> void:
 	for filename in DirAccess.get_files_at(_save_path):
 		DirAccess.remove_absolute(_save_path.path_join(filename))
 	DirAccess.remove_absolute(_save_path)
-	print("Hearth Below integration: %d checks, %d failures" % [_checks, _errors])
+	print("Godot_RPG_Game integration: %d checks, %d failures" % [_checks, _errors])
 	quit(1 if _errors > 0 else 0)
+
+
+func _check_invalid_checkpoint_inventory() -> void:
+	var unsupported_layout := {
+		"character_name": "Unsupported Layout", "inventory": {"gold": 941, "bag_columns": 13},
+	}
+	var invalid_record := {"character_name": "Invalid Inventory", "inventory": "old inventory record"}
+	var directory := CharacterSlots.directory_for(_save_path, 2)
+	var invalid_directory := CharacterSlots.directory_for(_save_path, 3)
+	_check(SaveStore.write_game(unsupported_layout, directory) == OK
+		and SaveStore.write_game(invalid_record, invalid_directory) == OK,
+		"Stage checksummed checkpoints with unsupported inventory layouts")
+	var original := CharacterSlots.load_slot(_save_path, 2)
+	var filenames := DirAccess.get_files_at(directory)
+	_mount_game(false)
+	for slot in [2, 3]:
+		_game.title_screen._buttons[slot].pressed.emit()
+		_check(_game.title_screen.is_open() and _game._modal and not _game.player.gameplay_enabled
+			and _game._character_slot == -1 and _game.title_screen._error.is_visible_in_tree()
+			and _game.title_screen._error.text.contains("inventory"),
+			"A rejected restore keeps title open and explains the inventory failure for slot %d" % slot)
+	_game._save_now()
+	_check(DirAccess.get_files_at(directory) == filenames and CharacterSlots.load_slot(_save_path, 2) == original,
+		"A rejected inventory does not publish an empty replacement checkpoint")
+	_game.title_screen._buttons[0].pressed.emit()
+	_check(not _game.title_screen.is_open() and _game._character_slot == 0
+		and _game.inventory.gold > 0 and _game.player.weapon_type == "sword_1h",
+		"The same title session can still continue a valid character")
+	_game.free()
+	await _ticks(2)
+
+
+func _check_training_focus_pause() -> void:
+	_mount_game(false)
+	_game.title_screen.settings_requested.emit()
+	var focus_pause := _menu_button("Pause on focus loss") as CheckButton
+	if _check(is_instance_valid(focus_pause), "Title Settings exposes the focus pause preference"):
+		focus_pause.grab_focus()
+		await _tap(KEY_SPACE)
+		_check(not focus_pause.button_pressed and not _game._pause_on_focus_loss,
+			"Keyboard activation turns focus pausing back off before training")
+	await _tap(KEY_ESCAPE)
+	_game.title_screen.training_requested.emit()
+	await _ticks(4)
+	await _tap(KEY_F1)
+	var actors: Node3D = _game._training_actors
+	var enemy: CharacterBody3D
+	if is_instance_valid(actors):
+		var idle_point := actors.to_local(Vector3(-3.0, 0.08, -3.0))
+		enemy = CombatActor.mount(actors, _game.player, idle_point)
+		enemy.set_physics_process(true)
+	_game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_check(_game.training_roster.is_open() and _game._modal,
+		"Focus loss leaves the open Training Ground roster paused")
+	await _tap(KEY_F1)
+	if _check(is_instance_valid(enemy), "A live combat fixture runs under the Training Ground actor owner"):
+		var time_before: float = enemy._combat_time
+		_game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+		await _ticks(8)
+		_check(not _game._modal and enemy._combat_time > time_before,
+			"With focus pausing off, enemy combat advances across a focus loss")
+		await _tap(KEY_ESCAPE)
+		time_before = enemy._combat_time
+		await _ticks(8)
+		_check(_game._modal and enemy._combat_time == time_before,
+			"Escape still pauses Training Ground enemy combat")
+	_game.free()
+	await _ticks(2)
 
 
 func _check_saved_gear_balance() -> void:
@@ -256,11 +377,13 @@ func _mount_game(start_session := true) -> void:
 
 func _tap(key: Key) -> void:
 	var event := InputEventKey.new()
+	event.keycode = key
 	event.physical_keycode = key
 	event.pressed = true
 	Input.parse_input_event(event)
 	await _ticks(3)
 	event = InputEventKey.new()
+	event.keycode = key
 	event.physical_keycode = key
 	Input.parse_input_event(event)
 	await _ticks(3)
@@ -272,10 +395,11 @@ func _ticks(count: int) -> void:
 		await process_frame
 
 
-func _check(condition: bool, description: String) -> void:
+func _check(condition: bool, description: String) -> bool:
 	_checks += 1
 	if condition:
 		print("PASS  " + description)
 	else:
 		_errors += 1
 		push_error("FAIL  " + description)
+	return condition

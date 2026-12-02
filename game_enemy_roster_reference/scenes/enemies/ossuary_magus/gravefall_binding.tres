@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/ossuary_magus/magus_ability_binding.gd" id="1"]
+[ext_resource type="Resource" path="res://shared/combat/abilities/ossuary_magus/ossuary_magus_meteor.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ossuary_magus/magus_cast_focus.tscn" id="3"]
+
+[resource]
+resource_name = "Ossuary Magus Gravefall binding"
+script = ExtResource("1")
+ability = ExtResource("2")
+cast_bone = &"StaffHead"
+channel_bone = &"StaffHead"
+windup_clip = &"Windup_ossuary_magus_meteor"
+release_clip = &"Strike_ossuary_magus_meteor"
+channel_clip = &"Channel_ossuary_magus_meteor"
+track_target_during_channel = false
+focus_scene = ExtResource("3")
+energy_tint = Color(1, 0.37, 0.14, 1)
+glow_color = Color(1, 0.63, 0.35, 1)
+focus_size = 0.31
+glow_energy = 2.45
+glow_toward_chest = 0.56

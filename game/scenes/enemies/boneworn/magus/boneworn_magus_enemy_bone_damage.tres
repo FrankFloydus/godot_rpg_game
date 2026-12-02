@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyBoneDamageProfile" format=3 uid="uid://c87ehgt8jolvs"]
+
+[ext_resource type="Script" uid="uid://cmiv0oaalqo5h" path="res://data/combat/enemy_bone_damage_profile.gd" id="1_8boh2"]
+
+[resource]
+script = ExtResource("1_8boh2")
+heavy = Dictionary[StringName, float]({
+&"head.x": 1.2
+})

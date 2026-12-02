@@ -1,8 +1,8 @@
 extends SceneTree
 ## Runs actual item rolls in equally sized item level, quality profile and player rarity strata.
 
-const Items := preload("res://systems/items.gd")
-const Legendaries := preload("res://data/items/legendaries.gd")
+const Items := preload("res://script/items/items.gd")
+const Legendaries := preload("res://script/items/legendaries.gd")
 const ITEM_LEVELS := [1, 3, 6, 7, 10, 15, 20, 30, 40, 50]
 const SOURCES := ["normal", "magic", "rare"]
 const RARITY_BONUSES := [0, 50, 100, 250]

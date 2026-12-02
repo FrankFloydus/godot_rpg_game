@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://d16mfeay84tub"]
+
+[ext_resource type="Script" uid="uid://br12qf48bx7v0" path="res://data/equipment/card_definition.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c3hcoxkvlsmyb" path="res://data/combat/effect_application.gd" id="2_application"]
+[ext_resource type="Script" uid="uid://c0awk8je544yp" path="res://data/combat/lethal_impact_profile.gd" id="3_impact"]
+[ext_resource type="Resource" path="res://shared/combat/effects/fire_damage.tres" id="effect1"]
+
+[sub_resource type="Resource" id="LethalImpact"]
+script = ExtResource("3_impact")
+launch_speed = 4.2
+contact_kick_speed = 0.0
+
+[sub_resource type="Resource" id="EffectItem1"]
+script = ExtResource("2_application")
+effect = ExtResource("effect1")
+magnitude = 2.0
+area = 4.0
+weapon_damage_multiplier = 2.0
+lethal_impact = SubResource("LethalImpact")
+
+[resource]
+resource_name = "Cinder Circle"
+script = ExtResource("1_card")
+id = &"cinder_circle"
+display_name = "Cinder Circle"
+description = "Deal 200% average weapon damage + 2 as Fire within 4 m."
+art_index = 1
+effect_applications = Array[ExtResource("2_application")]([SubResource("EffectItem1")])

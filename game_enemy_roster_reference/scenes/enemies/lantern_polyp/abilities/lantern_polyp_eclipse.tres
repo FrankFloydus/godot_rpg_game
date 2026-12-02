@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 3
+floor_warning = true
+start_range = 5.1
+reach = 1.64
+forward_offset = 3.1
+
+[resource]
+resource_name = "Bladder Eclipse"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"lantern_polyp_eclipse"
+display_name = "Bladder Eclipse"
+icon_key = "blast"
+description = "The crown bladder flashes across the marked floor. Step inside the offset shadow, leave the bright area, or put solid cover between you and the crown."
+action_key = "lantern_polyp_eclipse"
+damage_type = "fire"
+windup = 0.91
+recovery = 1.12
+cooldown = 8.0
+damage_multiplier = 1.22
+execution_profile = {
+"minimum_start": 3.0,
+"shadow_offset": Vector2(0.82, 0.30),
+"shadow_radius": 0.73
+}

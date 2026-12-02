@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="1"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 4
+floor_warning = true
+start_range = 4.28
+reach = 4.65
+attack_cost = 1.15
+width = 0.57
+
+[resource]
+resource_name = "Tallow Wake"
+script = ExtResource("1")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"tallow_wake"
+display_name = "Tallow Wake"
+icon_key = "cinder_sigil"
+description = "Lifts its mantle and pours hot wax down a narrow floor lane. The wake keeps scalding anything that stays in it. Step to either side."
+action_key = "tallow_wake"
+damage_type = "fire"
+cooldown = 6.4
+windup = 0.96
+recovery = 1.16
+damage_multiplier = 1.16
+execution_profile = {
+"pool_seconds": 2.85,
+"tick_interval": 0.52,
+"tick_multiplier": 0.36
+}

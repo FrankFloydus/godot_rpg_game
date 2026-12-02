@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/combat/ability_definition.gd" id="Ability"]
+[ext_resource type="Script" path="res://data/combat/ability_delivery.gd" id="DeliverySchema"]
+
+[sub_resource type="Resource" id="DeliveryRecord"]
+script = ExtResource("DeliverySchema")
+kind = 1
+floor_warning = true
+start_range = 4.45
+reach = 4.65
+half_angle = 26.0
+
+[resource]
+resource_name = "Salt Funnel"
+script = ExtResource("Ability")
+delivery = SubResource("DeliveryRecord")
+cast_mode = 2
+id = &"salt_funnel"
+display_name = "Salt Funnel"
+icon_key = "fan"
+description = "The lamprey anchors its body and inhales through a marked cone. Anyone caught inside takes Cold damage and is drawn toward its mouth. Step sideways out of the cone."
+action_key = "salt_funnel"
+damage_type = "cold"
+cooldown = 5.2
+windup = 0.96
+recovery = 1.18
+damage_multiplier = 0.83
+knockback_speed = 4.1
+execution_profile = {
+"minimum_distance": 2.45
+}
