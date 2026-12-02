@@ -4,6 +4,21 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-02 23:47:08+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Required a brief with observable acceptance and routed milestone plans and durable decisions to their registers. |
+| 2026-12-02 23:47:08+01:00 | [`codex/agents/README.md`](../codex/agents/README.md) | Updated | Linked the task brief from the normal subagent assignment workflow. |
+| 2026-12-02 23:47:08+01:00 | [`docs/art/world-and-assets.md`](art/world-and-assets.md) | Updated | Linked the decision behind the Blender source and published GLB boundary. |
+| 2026-12-02 23:47:08+01:00 | [`docs/campaign/campaign-and-saves.md`](campaign/campaign-and-saves.md) | Updated | Linked the decision behind versioned and recoverable character checkpoints. |
+| 2026-12-02 23:47:08+01:00 | [`docs/workbench/workbench-and-data.md`](workbench/workbench-and-data.md) | Updated | Linked the decision for shared effect presets and inline applications. |
+| 2026-12-02 23:47:08+01:00 | [`docs/project/engineering-and-verification.md`](project/engineering-and-verification.md) | Updated | Integrated task briefs, execution plans, and ADRs with the existing ownership and verification workflow. |
+| 2026-12-02 23:47:08+01:00 | [`docs/plans/README.md`](plans/README.md) | Added | Defined the short task brief and the lifecycle of a milestone-based execution plan. |
+| 2026-12-02 23:47:08+01:00 | [`docs/plans/TEMPLATE.md`](plans/TEMPLATE.md) | Added | Provided a reusable template for scope, milestones, verification evidence, and handoff. |
+| 2026-12-02 23:47:08+01:00 | [`docs/plans/active/README.md`](plans/active/README.md) | Added | Documented where to keep in-progress execution plans. |
+| 2026-12-02 23:47:08+01:00 | [`docs/plans/completed/README.md`](plans/completed/README.md) | Added | Documented where to retain completed plans and acceptance evidence. |
+| 2026-12-02 23:47:08+01:00 | [`docs/decisions/README.md`](decisions/README.md) | Added | Indexed established architecture decisions and defined how to propose, accept, and supersede a decision. |
+| 2026-12-02 23:47:08+01:00 | [`docs/decisions/TEMPLATE.md`](decisions/TEMPLATE.md) | Added | Provided the standard ADR format with a verification section. |
+| 2026-12-02 23:47:08+01:00 | [`docs/decisions/0001-publish-glb-for-godot-runtime.md`](decisions/0001-publish-glb-for-godot-runtime.md) | Added | Recorded the existing source-assets to runtime GLB policy and its clean import and scene verification conditions. |
+| 2026-12-02 23:47:08+01:00 | [`docs/decisions/0002-versioned-character-checkpoints.md`](decisions/0002-versioned-character-checkpoints.md) | Added | Recorded versioned and checksummed character checkpoints, generation recovery, and compatibility ownership. |
+| 2026-12-02 23:47:08+01:00 | [`docs/decisions/0003-share-effect-definitions-with-per-use-items.md`](decisions/0003-share-effect-definitions-with-per-use-items.md) | Added | Recorded reusable effect defaults, inline application tuning, and saved-reference validation. |
 | 2026-12-02 23:37:50+01:00 | [`.agents/skills/godot-rpg-game-blender-animation/SKILL.md`](../.agents/skills/godot-rpg-game-blender-animation/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
 | 2026-12-02 23:37:50+01:00 | [`.agents/skills/godot-rpg-game-rigging/SKILL.md`](../.agents/skills/godot-rpg-game-rigging/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
 | 2026-12-02 23:37:50+01:00 | [`.agents/skills/godot-rpg-game-textures/SKILL.md`](../.agents/skills/godot-rpg-game-textures/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |

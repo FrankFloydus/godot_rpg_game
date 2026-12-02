@@ -23,7 +23,7 @@ Use this guide when a task crosses owners or needs a repeatable test, a native v
 
 Avoid a second mutable copy of save state, item ownership, active location state, or editable settings. Use the existing typed resource and signal APIs. Derived render state can be rebuilt from the owner and must refresh after the owning state changes. Keep private testing hooks out of the normal runtime unless the existing Training Ground or Workbench already owns that function.
 
-For complex changes, find the user-visible outcome and list the involved owners, stable inputs or saved data, and observable acceptance criteria. Read scenes as well as scripts since scene values can override exported defaults. Trace an affected value from its authoring entry to its actual runtime use. When delegating, give each agent disjoint files or clear read-only roles, and integrate their work through a single coordinated edit.
+Use a [task brief](../plans/README.md#write-a-task-brief) to identify the intended outcome, owning files, write scope, and acceptance evidence. For changes that span milestones, use an [execution plan](../plans/TEMPLATE.md) to record the baseline, compatibility constraints, and checks actually run. Read scenes as well as scripts since scene values can override exported defaults. Trace an affected value from its authoring entry to its actual runtime use. When delegating, give each agent disjoint files or clear read-only roles, and integrate their work through a single coordinated edit.
 
 ## Commands from the project root
 
@@ -101,6 +101,8 @@ Apply [the root maintenance rule](../../AGENTS.md#required-documentation-mainten
 Use the [project subagent registry](../../codex/agents/README.md) to give delegated work a clear owner, a bounded write scope, and an observable check. The integrator verifies the combined result.
 
 A new owner, removed file, altered input, schema migration, revised asset pipeline, or changed test invocation should be traceable from the topical guide. State current behavior. Preserve historical experiments in their own plan or report and distinguish past evidence from current qualification. Check links when moving or deleting files.
+
+Record choices that establish or change a durable contract in the [architecture decision register](../decisions/README.md). Link the relevant owner guide and a check that demonstrates the decision still holds.
 
 These guides use compact repository and scoped instructions backed by linked references, following [OpenAI's AGENTS.md guidance](https://developers.openai.com/codex/guides/agents-md) and [Codex best practices](https://developers.openai.com/codex/learn/best-practices).
 

@@ -15,6 +15,12 @@
 | [`dependencies/`](dependencies/blender/README.md) | Vendored authoring add-on sources and setup for licensed tools and Tripo Studio. |
 | [`game_enemy_roster_reference/`](game_enemy_roster_reference/README.md) | Pre-reset Godot snapshot with a separate user-data directory. Its editable creature files are under [`source_assets/archive/pre_reset/creatures/`](source_assets/archive/pre_reset/creatures/). |
 
+## Define the work and record durable decisions
+
+- Before implementing or delegating a change, identify the outcome, owner, write scope, and observable acceptance check. Use a short [task brief](docs/plans/README.md#write-a-task-brief) for routine work.
+- Use a [versioned execution plan](docs/plans/README.md#keep-a-versioned-plan-when-work-spans-milestones) for migrations, risky changes across owners, or work that spans sessions. Update its milestones and evidence as the work progresses.
+- Record durable architecture choices in the [decision register](docs/decisions/README.md) and link them from their owner guides. Link an earlier decision to its replacement when the contract changes.
+
 ## Required documentation maintenance
 
 **Every project change must update its affected documentation in the same change set. Do this automatically, without waiting for a request. Apply this across the workspace, including delegated work.**

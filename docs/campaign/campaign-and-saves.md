@@ -23,6 +23,8 @@ The **Natural Expeditions** portal launches a disposable [traversal preview](../
 
 ## Checkpoint format and failure handling
 
+The [checkpoint decision](../decisions/0002-versioned-character-checkpoints.md) records the storage boundary and the rationale for retaining recoverable generations.
+
 [SaveStore](../../game/script/save/save_store.gd) publishes append-only `RPGSAVE` checkpoints. The version-1 record uses `g-%020d-%s.save` filenames with a sequence and nonce. The writer serializes a bounded JSON payload, flushes a temporary file, verifies the staged contents, renames to a new generation in the same directory, verifies the published file, and retains three healthy generations. The reader verifies header, filename, SHA-256, and payload, then walks back from a damaged generation. A valid checkpoint with a future format version stops the read and prevents an older generation from being used for a replacement write.
 
 Only JSON-compatible values belong in a checkpoint. The store caps files at 8 MiB and JSON nesting at 32, accepts finite numbers, and bounds integers to the exact JSON integer range (±9,007,199,254,740,991). Serialize RNG state as a string. Model durable state explicitly before saving it. Scene nodes, projectiles, timers, tweens, drag visuals, and pending input are runtime state.

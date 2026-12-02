@@ -13,6 +13,6 @@ The [project config](../../.codex/config.toml) registers each canonical TOML und
 | [`rpg_gdscript_plugins`](custom/rpg_gdscript_plugins.toml) | Typed GDScript, runtime systems, editor plugins, and their entry points and lifecycle. |
 | [`rpg_godot_ui`](custom/rpg_godot_ui.toml) | Game and editor UI, shared theme, input and focus, accessibility, and layout. |
 
-Name the role and assignment in the prompt. For example, “Use `rpg_vfx` to review Life Drain smoke from the player's view. Read the current asset and approved references, reproduce the issue, and report findings with captured comparisons.” For coupled work, give one agent writes to each affected file, Resource, or Blender scene and collect independent reviews before integrating.
+Name the role and use a [task brief](../../docs/plans/README.md#write-a-task-brief) for the assignment. For example, “Use `rpg_vfx` to review Life Drain smoke from the player's view. Read the current asset and approved references, reproduce the issue, and report findings with captured comparisons.” For coupled work, give one agent writes to each affected file, Resource, or Blender scene and collect independent reviews before integrating.
 
 [Codex custom subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
