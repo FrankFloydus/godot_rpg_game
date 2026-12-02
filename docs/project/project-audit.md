@@ -6,7 +6,9 @@ The Git root is `Godot_RPG_Game/`. The structural commit `383edd7` wraps the old
 
 The active runtime and the reference project have distinct project and data directory names. The launcher icon is [the blue shield and steel sword](../../game/project_icon.png). The [portable setup](portable-setup.md) records where to transfer checkpoints. The [Blender setup](../../dependencies/blender/README.md) records pinned addon sources and the licensed components installed separately.
 
-An isolated Windows Godot 4.7 working-tree copy imported and started with a fresh cache and without `source_assets`. The reference project also imported and started separately. Training Ground, Life Drain, and Magus ranged combat returned **191, 80, and 29 checks** respectively with zero failures. These runs verified a working-tree copy, with remote cloning and LFS delivery still to be verified after publication.
+An isolated Windows Godot 4.7 working-tree copy imported and started with a fresh cache and without `source_assets`. The reference project also imported and started separately. Before the rename, Training Ground, Life Drain, and Magus ranged combat returned **191, 80, and 29 checks** with zero failures. After the rename, Workbench validation, Training Ground, native AI integration, and Life Drain returned **38, 191, 25, and 80 checks** with zero failures.
+
+An independent local clone of the workspace snapshot passed Git LFS hydration and integrity checks, matched the launcher icon and Boneworn source bytes, and imported and started in Godot 4.7 without diagnostics. Remote delivery remains a separate publication check.
 
 All 85 unique relocated Blender files were inspected with scripts disabled for dependency discovery. The two base-race FBXs still import at 1.90 m with the neighboring 4K diffuse. The skinned handoff contains 65 deform bones and binds. The old Magus A-pose FBX loaded its embedded JPEG in Blender. Godot's probe emits an initial decode diagnostic before successfully reading that legacy embedded image. The A-pose package belongs to offline texturing. Substance Painter was outside this read-back.
 
@@ -36,7 +38,7 @@ The safe candidates for removal from operational guidance are the old workstatio
 
 ## Codex workflows
 
-Keep workspace structure and requirements in [AGENTS.md](../../AGENTS.md). Keep authored values, source paths, intentional exceptions, and evidence in the owning project guide. The [Godot_RPG_Game plugin and repository skill discovery](../../codex/README.md) distribute four workflows from a single maintained copy. Record changes to these procedures in the [documentation changelog](../CHANGELOG.md).
+Keep workspace structure and requirements in [AGENTS.md](../../AGENTS.md). Keep authored values, source paths, intentional exceptions, and evidence in the owning project guide. The [Godot_RPG_Game plugin and repository skill discovery](../../codex/README.md) distribute five workflows from a single maintained copy. Record changes to these procedures in the [documentation changelog](../CHANGELOG.md).
 
 | Workflow | Status | Scope |
 | --- | --- | --- |
@@ -44,5 +46,6 @@ Keep workspace structure and requirements in [AGENTS.md](../../AGENTS.md). Keep 
 | Creature rigging | Available | Reuse the humanoid template where suitable and verify the deform skeleton, controls, bends, grips, sockets, and export for the asset's anatomy. |
 | Blender animation | Available | Verify contacts, timing, cloth, and sockets in Blender and compare evaluated poses with Godot after export. |
 | Workbench and gameplay authoring | Available | Trace Effect Items, cards, ability delivery and presentation, and owner bindings through edit, save, reload, and runtime validation. |
+| GPU particles and VFX | Available | Inspect shared visual references and verify particle layers, contact, occlusion and fades in gameplay. |
 | Godot asset publishing | Candidate for a shared verifier | Compare axes, scale, texture bindings, skeletons and animation paths across the published asset and owning scene. |
 | Reference research and visual approval | Candidate workflow | Record reference provenance and run repeatable in-game visual checks while leaving the mouse free. |

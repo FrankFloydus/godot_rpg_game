@@ -9,6 +9,7 @@
 | [`game/`](game/) | Active Godot runtime, addons, published art and audio, scenes, gameplay code, tools, and tests. Godot resource paths start here. |
 | [`source_assets/`](source_assets/README.md) | Editable Blender scenes and texturing inputs, reference images, and artist handoffs. Creature sources use `creatures/races/<race>/base_race/` and `creatures/races/<race>/variants/<variant>/`. |
 | [`texture_style_references/`](texture_style_references/README.md) | Approved shared texture style images for the authoring workflow. |
+| [`vfx_references/`](vfx_references/README.md) | Shared particle textures, motion references, and Niagara examples for visual effects. |
 | [`docs/`](docs/) | Development guides, asset provenance, verification, and research by domain. |
 | [`codex/`](codex/README.md) | Canonical project skills and the Godot_RPG_Game plugin. |
 | [`dependencies/`](dependencies/blender/README.md) | Vendored authoring add-on sources and setup for licensed tools and Tripo Studio. |
@@ -53,6 +54,7 @@ For authoring on a new machine, run the applicable steps in [Blender and Tripo s
 | UVs, textures, bakes, or material maps | [`$godot-rpg-game-textures`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md) |
 | Creature or humanoid rigs, weight painting, IK/FK, or deform export | [`$godot-rpg-game-rigging`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-rigging/SKILL.md) |
 | Blender Actions, poses, locomotion, casts, reactions, or animation publishing | [`$godot-rpg-game-blender-animation`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/SKILL.md) |
+| In-world VFX, GPU particles, beams, smoke, and impact presentation | [`$godot-rpg-game-vfx`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md) |
 | Workbench, abilities, effects, cards, and gameplay data authoring or balancing | [`$godot-rpg-game-workbench`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-workbench/SKILL.md) |
 
 ## Working contracts

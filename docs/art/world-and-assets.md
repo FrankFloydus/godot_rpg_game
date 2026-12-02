@@ -237,6 +237,8 @@ The [Training Ground](../../game/scenes/locations/training_ground/training_groun
 
 ## VFX and audio boundaries
 
+Use [`$godot-rpg-game-vfx`](../../codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md) for particle authoring and review. The [shared VFX reference folder](../../vfx_references/README.md) holds particle textures, annotated captures and Unreal Niagara examples.
+
 Author new in-world VFX as `GPUParticles3D` unless the brief calls for a different technique. Put visual geometry in the emitter's draw-pass resources so the particle system owns its placement, motion, and lifetime. Keep dedicated HUD effects with their existing CanvasLayer owners.
 
 The Magus's **Life Drain** uses GPU particle emitters for its palm charge, beam, contact, and wall impact. On release the controller extends the shaft from the palm over **Beam Launch → Extension Seconds**. The bright core and two outer filaments occupy fixed positions along the changing length. Their stream pattern moves independently of the emitter's lifetime. Each particle projects a rounded cross-section when seen along the shaft. Opaque equipment and terrain can cover the shaft through the normal depth test. [Hand charge](../../game/scenes/enemies/boneworn/magus/life_drain_hand_glow.tscn) · [Continuous beam](../../game/scenes/enemies/boneworn/magus/life_drain_beam.tscn) · [Shaft emitter](../../game/scenes/enemies/boneworn/magus/life_drain_shaft_particles.tscn)

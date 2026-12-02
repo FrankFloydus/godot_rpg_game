@@ -8,6 +8,8 @@
 *.gltf filter=lfs diff=lfs merge=lfs -text
 *.obj filter=lfs diff=lfs merge=lfs -text
 *.bin filter=lfs diff=lfs merge=lfs -text
+*.uasset filter=lfs diff=lfs merge=lfs -text
+*.umap filter=lfs diff=lfs merge=lfs -text
 
 # Substance Painter, Substance Designer, Photoshop, and Krita.
 *.spp filter=lfs diff=lfs merge=lfs -text

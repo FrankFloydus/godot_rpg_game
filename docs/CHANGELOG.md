@@ -4,6 +4,15 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-02 23:32:58+01:00 | [`vfx_references/README.md`](../vfx_references/README.md) | Added | Defined a place for particle textures, motion captures and original Unreal examples. |
+| 2026-12-02 23:32:58+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md) | Added | Documented GPU particle authoring, reference use, world and camera spaces, smoke, beams, depth and verification. |
+| 2026-12-02 23:32:58+01:00 | [`.agents/skills/godot-rpg-game-vfx/SKILL.md`](../.agents/skills/godot-rpg-game-vfx/SKILL.md) | Added | Registered the new VFX skill for direct discovery from a checkout. |
+| 2026-12-02 23:32:58+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Routed particle requests to the VFX skill and shared VFX references. |
+| 2026-12-02 23:32:58+01:00 | [`codex/README.md`](../codex/README.md) | Updated | Documented the fifth bundled skill and its use cases. |
+| 2026-12-02 23:32:58+01:00 | [`docs/art/world-and-assets.md`](art/world-and-assets.md) | Updated | Linked the VFX authoring skill and the shared particle reference folder. |
+| 2026-12-02 23:32:58+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Recorded Git LFS support for Unreal example assets and levels. |
+| 2026-12-02 23:32:58+01:00 | [`docs/project/project-audit.md`](project/project-audit.md) | Updated | Recorded the clean local clone, renamed-runtime checks and particle authoring workflow. |
+| 2026-12-02 23:32:58+01:00 | [`texture_style_references/README.md`](../texture_style_references/README.md) | Updated | Linked the active texture skill and routed particle-specific images to VFX references. |
 | 2026-12-02 23:27:50+01:00 | [`docs/art/provenance/card-art.md`](art/provenance/card-art.md) | Updated | Normalized the document ending for the snapshot. |
 | 2026-12-02 23:27:50+01:00 | [`docs/art/provenance/creature-palette.md`](art/provenance/creature-palette.md) | Updated | Normalized the document ending for the snapshot. |
 | 2026-12-02 23:27:50+01:00 | [`docs/art/provenance/grounded-assets.md`](art/provenance/grounded-assets.md) | Updated | Normalized the document ending for the snapshot. |

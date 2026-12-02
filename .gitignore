@@ -20,6 +20,10 @@ export_credentials.cfg
 /game/exports/
 /game_enemy_roster_reference/builds/
 /game_enemy_roster_reference/exports/
+/vfx_references/**/Binaries/
+/vfx_references/**/DerivedDataCache/
+/vfx_references/**/Intermediate/
+/vfx_references/**/Saved/
 
 # Working copies and local data.
 *.blend[0-9]
