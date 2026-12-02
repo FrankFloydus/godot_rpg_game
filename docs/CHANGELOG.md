@@ -4,6 +4,8 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-03 00:32:38+01:00 | [`source_assets/rig_library/README.md`](../source_assets/rig_library/README.md) | Updated | Indexed the spider candidate and its authoring guide. |
+| 2026-12-03 00:32:38+01:00 | [`source_assets/rig_library/arachnids/README.md`](../source_assets/rig_library/arachnids/README.md) | Added | Documented controls, two locomotion Actions, visual sources, and how to fit a different leg count. |
 | 2026-12-03 00:30:22+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Instructed agents to restore and verify the owner's Blender 4.2 profile after cloning on a new Windows machine. |
 | 2026-12-03 00:30:22+01:00 | [`dependencies/blender/README.md`](../dependencies/blender/README.md) | Updated | Documented the private profile transfer, MACHIN3tools and Zen UV, and post-install checks. |
 | 2026-12-03 00:30:22+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Routed new authoring workstations to the Blender profile restore workflow. |
