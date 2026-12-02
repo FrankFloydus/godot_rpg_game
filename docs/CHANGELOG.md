@@ -4,6 +4,8 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-02 23:52:02+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Recorded the published branch and the GitHub clone command. |
+| 2026-12-02 23:52:02+01:00 | [`docs/project/project-audit.md`](project/project-audit.md) | Updated | Recorded remote branch, document, and LFS sample verification. |
 | 2026-12-02 23:47:08+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Required a brief with observable acceptance and routed milestone plans and durable decisions to their registers. |
 | 2026-12-02 23:47:08+01:00 | [`codex/agents/README.md`](../codex/agents/README.md) | Updated | Linked the task brief from the normal subagent assignment workflow. |
 | 2026-12-02 23:47:08+01:00 | [`docs/art/world-and-assets.md`](art/world-and-assets.md) | Updated | Linked the decision behind the Blender source and published GLB boundary. |
