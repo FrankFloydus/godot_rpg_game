@@ -5,9 +5,9 @@ Start here when rigging a new creature. Pick a template by joint layout, contact
 | Family | Template | Use |
 | --- | --- | --- |
 | Humanoids | [Humanoid Base Rig](humanoids/humanoid_base_rig.blend) | Standard bipeds with humanoid joints, hands, jaw, and foot contacts. Derived from the [Boneworn reference](../creatures/races/boneworn/base_race/boneworm_2.0.blend). |
-| Arachnids | [Spider rig authoring guide](arachnids/README.md) | Eight-legged controls and locomotion in local review with the fit mesh. |
+| Arachnids | [Spider Base Rig](arachnids/spider_base_rig.blend) | Eight independent IK legs, body controls and two 60 fps locomotion Actions. [Spider authoring and reuse](arachnids/README.md) |
 
-Add family directories such as `arachnids/`, `quadrupeds/`, or `winged/` when a reusable rig for that family is ready. Give each new template a source and owner, a rig revision, supported anatomy, a neutral pose, and a successful import and deformation check on a representative creature.
+Add family directories such as `quadrupeds/` or `winged/` when a reusable rig for that family is ready. Give each new template a source and owner, a rig revision, supported anatomy, a neutral pose, and a successful import and deformation check on a representative creature.
 
 ## Reuse the humanoid rig
 

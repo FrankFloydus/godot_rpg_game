@@ -1,6 +1,16 @@
 # Spider rig authoring
 
-The eight-legged spider candidate is under visual review on a Black Widow proxy. Keep the fit mesh in that review scene until the pose and motion are approved. Publish the rig collection and approved Blender Actions as the shared template after removing the proxy and its assets. Keep the authoring file separate from any future creature's rigged game mesh.
+Use the [Spider Base Rig](spider_base_rig.blend) revision **1.0.0** for a spider with eight legs and similar articulation. The Blender 4.2 library contains the neutral **Spider Rig** Collection, its 59 deform bones, control shapes, embedded rig tools, and two reusable movement Actions. The Black Widow fit mesh belongs to the local review scene. Each creature owns its fitted copy, skin weights, and game export.
+
+## Append the template
+
+1. In the new creature's Blender file, use **File → Append → Collection → Spider Rig**. Fit the joints, poles and ground contacts to the new mesh before binding it.
+2. Use **File → Append → Action** to add `Walk_Slow_Loop` and `Run_Loop`. Assign the desired Action to the appended armature in the Action Editor. Set the scene to **60 fps** and match the range for the selected loop.
+3. Check each IK foot, body height with planted feet, and the skinned mesh during both cycles. Record the template revision used. Refit stride distance and floor contact when creature proportions change.
+
+For the optional **Spider Rig** sidebar panel, open `Spider Rig UI.py` in Blender's Text Editor, review the project-owned script and use **Run Script**. `Spider Rig Guide` is the embedded control reference.
+
+Verified in Blender 4.2.1 by reopening the library and appending the Collection into a blank scene. Both texts followed the Collection. The two separately appended Actions evaluated on the rig and returned to their starting pose at the final key.
 
 ## Controls and fit
 

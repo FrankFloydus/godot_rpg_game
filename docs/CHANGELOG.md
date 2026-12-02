@@ -4,6 +4,12 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-03 00:40:22+01:00 | [`source_assets/rig_library/arachnids/README.md`](../source_assets/rig_library/arachnids/README.md) | Updated | Published the path and Append instructions for the Spider Rig Collection and both locomotion Actions. |
+| 2026-12-03 00:40:22+01:00 | [`source_assets/rig_library/README.md`](../source_assets/rig_library/README.md) | Updated | Indexed the reusable Spider Base Rig Blender file in the shared library. |
+| 2026-12-03 00:40:22+01:00 | [`source_assets/README.md`](../source_assets/README.md) | Updated | Directed eight-legged creature sources to the shared spider rig and Actions. |
+| 2026-12-03 00:40:22+01:00 | [`docs/art/model-catalogue.md`](art/model-catalogue.md) | Updated | Catalogued the reusable Spider Base Rig and movement Actions. |
+| 2026-12-03 00:40:22+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-rigging/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-rigging/SKILL.md) | Updated | Made the Spider Rig the starting template for standard eight-legged spiders. |
+| 2026-12-03 00:40:22+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/SKILL.md) | Updated | Routed spider locomotion work to the shared Actions and documented the loop boundary. |
 | 2026-12-03 00:32:38+01:00 | [`source_assets/rig_library/README.md`](../source_assets/rig_library/README.md) | Updated | Indexed the spider candidate and its authoring guide. |
 | 2026-12-03 00:32:38+01:00 | [`source_assets/rig_library/arachnids/README.md`](../source_assets/rig_library/arachnids/README.md) | Added | Documented controls, two locomotion Actions, visual sources, and how to fit a different leg count. |
 | 2026-12-03 00:30:22+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Instructed agents to restore and verify the owner's Blender 4.2 profile after cloning on a new Windows machine. |

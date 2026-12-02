@@ -4,7 +4,7 @@ This directory holds editable art and its inputs. Keep the published Godot model
 
 ## Shared rigs
 
-Use the [rig library](rig_library/README.md) to choose a reusable template by creature family. Append the humanoid template for standard bipeds and fit the copy in the character's own source file. The Boneworn source remains the worked anatomy and weighting reference.
+Use the [rig library](rig_library/README.md) to choose a reusable template by creature family. Append the humanoid template for standard bipeds or the [Spider Rig and movement Actions](rig_library/arachnids/README.md) for eight-legged spiders. Fit the copy in the character's own source file. The Boneworn source remains the humanoid anatomy and weighting reference.
 
 ## Creature sources
 

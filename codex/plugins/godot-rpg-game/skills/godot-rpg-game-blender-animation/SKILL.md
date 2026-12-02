@@ -5,12 +5,13 @@ description: Author or review original godot_rpg_game Blender character Actions,
 
 # godot_rpg_game Blender animation
 
-Find the godot_rpg_game checkout with `git rev-parse --show-toplevel` and confirm it contains `game/project.godot`. When this skill is loaded from the plugin cache, resolve its `docs/` links from that checkout and its own `references/` from the skill folder.
+Find the godot_rpg_game checkout with `git rev-parse --show-toplevel` and confirm it contains `game/project.godot`. When this skill is loaded from the plugin cache, resolve `docs/` and `source_assets/` links from that checkout and `references/` from the skill folder.
 
 ## Work in the live source
 
 - Confirm the actual editable scene, active armature, Action and slot in the user's visible Blender window. Use Blender MCP when connected. Protect unsaved work before opening another file. Make changes and check poses in the visible source under `source_assets`.
 - Match the deliverable. Pose-only, stepped blocking, and Blender review end with the named Action available in the visible scene. Publish to Godot when the request includes integration. Preserve approved actions, bind transforms, attachments, and runtime identifiers unless the user asks to change them. For motion clips, read [posing and verification](references/posing-and-verification.md).
+- For an eight-legged spider with the shared rig, start from `Walk_Slow_Loop` or `Run_Loop` in the [spider library](../../../../../source_assets/rig_library/arachnids/README.md). Check ground contact and stride after fitting, and keep the duplicate final pose outside the repeating playback range.
 - Read [humanoid rigging](../../../../../docs/art/humanoid-rigging.md) when a deformation problem involves pivots, controls, weights, IK/FK, or grips. Read [combat and player](../../../../../docs/combat/combat-and-player.md) when motion must meet a cast, hit, stun, or locomotion contract. Keep exact asset-specific details in those guides and [world and assets](../../../../../docs/art/world-and-assets.md).
 
 ## Block, refine, and check
