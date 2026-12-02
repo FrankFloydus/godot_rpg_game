@@ -1,0 +1,46 @@
+# Godot caches and local exporter settings in both projects.
+.godot/
+.import/
+*.translation
+export.cfg
+export_credentials.cfg
+.nomedia
+/game/override.cfg
+/game_enemy_roster_reference/override.cfg
+
+# Native hot reload copies and transient editor writes.
+~*.dll
+*.[Tt][Mm][Pp]
+
+# Local export output. Keep authored export presets and runtime addon binaries.
+/builds/
+/dist/
+/exports/
+/game/builds/
+/game/exports/
+/game_enemy_roster_reference/builds/
+/game_enemy_roster_reference/exports/
+
+# Working copies and local data.
+*.blend[0-9]
+*.blend[0-9][0-9]
+/source_assets/**/backups/
+*.save
+!/game/tests/fixtures/**/*.save
+!/game_enemy_roster_reference/tests/fixtures/**/*.save
+*.log
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Workstation and interpreter caches.
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
