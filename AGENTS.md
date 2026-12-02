@@ -39,7 +39,7 @@ For each code commit published on `main`, wait for the [release workflow](docs/p
 
 Open the Git root in Codex and trust the checkout after reviewing it. The project skills have discovery entries in `.agents/skills/`. A supported Codex client reads the repository marketplace and enables the bundled plugin from the trusted project configuration. Use the [Codex setup](codex/README.md) to verify discovery and the [laptop setup](docs/project/portable-setup.md) for Git LFS and Godot.
 
-For authoring on a new machine, run the applicable steps in [Blender and Tripo setup](dependencies/blender/README.md) and verify each tool from its normal entry point. Install the bundled Blender MCP and UVPackmaster addon as needed. Use the user's licensed installers for Auto-Rig Pro and the UVPackmaster engine, and ask the user to complete Tripo's OAuth when required.
+For authoring on a new Windows machine, look for the owner's private Blender 4.2 profile archive and apply it through the [Blender and Tripo setup](dependencies/blender/README.md#restore-the-owners-blender-42-profile-after-cloning). Verify the restored theme, keymap, MACHIN3tools, Zen UV, and the other requested tools from their normal entry points. Install any missing Blender MCP and UVPackmaster addon from the checkout. Use the user's licensed installers when required, and ask the user to complete Tripo's OAuth when needed.
 
 ## Choose the guide for the task
 

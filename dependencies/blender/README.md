@@ -7,9 +7,24 @@ These dependencies support asset creation. Godot runs from the published resourc
 | MCP for Blender 2.2.4 | [Pinned MIT Python server, addon and dependency lock](mcp-for-blender/SOURCE.md) | Install the addon into the Blender version in use and register its server in Codex. |
 | UVPackmaster 3.2.0 | [GPL Blender UI and Python source](uvpackmaster-3/uvpackmaster3/) with its [license](uvpackmaster-3/COPYING) | Install the Blender addon and obtain the compatible UVPackmaster 3 engine from the licensed account. Set its location in the addon's preferences. |
 | Auto-Rig Pro 3.76.43 | [GPL Python source](auto-rig-pro-source/src/) with its [source license](auto-rig-pro-source/src/LICENSE.txt) and [package notice](auto-rig-pro-source/PACKAGE-LICENSE.txt) | Install the full vendor ZIP from the licensed account. The source copy supports audit and recovery. The installed extension also needs its vendor assets. |
+| MACHIN3tools 1.10.1 DeusEx | Reinstall from the owner's private Blender profile archive or original vendor ZIP. | Confirm its menus and pies load in Blender 4.2. [Vendor installation guide](https://machin3.io/MACHIN3tools/docs/installation/) |
+| Zen UV 4.5.2.14 | Reinstall from the owner's private Blender profile archive or original vendor ZIP. | Check its UV Editor panel and a test unwrap. Install the matching Zen UV Core separately when using Stack. [Zen UV installation guide](https://zenmastersteam.github.io/Zen-UV/latest/installation/) |
 | Tripo Studio MCP | The public endpoint and official setup below | Authorize the user's Tripo Studio account in the browser. The service runs remotely. |
 
 Keep the full Auto-Rig Pro archive, the UVPackmaster engine installer and any license files in personal licensed storage outside the checkout. The addon and engine have separate licenses. [Auto-Rig Pro license](https://www.lucky3d.fr/auto-rig-pro/doc/license.html) · [UVPackmaster addon license](https://superhivemarket.com/products/uvpackmaster/docs) · [UVPackmaster engine downloads](https://uvpackmaster.com/for-blender/downloads/) · [UVPackmaster engine EULA](https://uvpackmaster.com/wp-content/uploads/Downloads/uvpm-engine-EULA-3.0.4.pdf)
+
+## Restore the owner's Blender 4.2 profile after cloning
+
+1. Install Blender 4.2 LTS on the new Windows machine. Transfer the owner-provided `blender-4.2-profile.zip` privately to `dependencies/blender/private/` or give the installer its path. This archive contains the restored `userpref.blend`, `startup.blend`, custom presets, and the enabled local add-on packages, including the installed MACHIN3tools DeusEx and Zen UV versions. The `private/` folder is Git-ignored. Keep backups that contain personal settings or licensed packages in private storage.
+2. Save open work and close Blender on the destination. From the Git root run the command below with Python 3.10 or later. The installer stages and checks the archive before changing the profile and backs up any existing destination profile beside it. Apply the 4.2 profile to Blender 4.2 on Windows. [Blender user directories and portable installation](https://docs.blender.org/manual/en/4.2/advanced/blender_directory_layout.html)
+
+```powershell
+python -B ./dependencies/blender/blender_profile.py install ./dependencies/blender/private/blender-4.2-profile.zip
+```
+
+3. Open Blender normally and verify the theme, keymap, enabled add-ons and custom presets. Check MACHIN3tools and Zen UV in the viewport or UV Editor. Reconnect MCP in Codex for this checkout, confirm the new machine's UVPackmaster engine path, and complete any sign-in or license activation required by the owning tools. Local asset-library, executable and project paths in the restored profile may need to be pointed at their corresponding locations on the new machine. Use the existing manual steps below for a missing package or dependency.
+
+To refresh the private bundle, save Blender preferences and capture the enabled module names as a JSON list from `bpy.context.preferences.addons.keys()`. Run `python -B ./dependencies/blender/blender_profile.py export <new-private-zip> --addon-list <private-json>`. Review what the exporter reports as supplied by Blender or installed separately.
 
 ## Set up Blender on a new Windows machine
 
@@ -31,6 +46,7 @@ codex mcp add blender -- uv run --locked --project $mcpSource mcp-for-blender
 ```
 
 5. Install the full **Auto-Rig Pro** ZIP through **Install from Disk** and enable it. Check its panel and open the intended rig without saving changes for the initial verification. The specimen source tree can inform debugging of that version.
+6. If the private profile archive is unavailable, install the owner's **MACHIN3tools DeusEx** and **Zen UV** vendor ZIPs via **Install from Disk**. Enable both and verify a normal operation from each in Blender. [MACHIN3tools vendor download](https://machin3.gumroad.com/l/MACHIN3tools) · [Zen UV vendor download](https://superhivemarket.com/products/zen-uv)
 
 [MCP for Blender upstream](https://github.com/ahujasid/mcp-for-blender) · [Installing Blender add-ons](https://docs.blender.org/manual/en/4.2/editors/preferences/extensions.html) · [UVPackmaster setup](https://uvpackmaster.com/doc3/blender/3.1.0/10-uvpackmaster-setup/) · [Auto-Rig Pro documentation](https://www.lucky3d.fr/auto-rig-pro/doc/)
 

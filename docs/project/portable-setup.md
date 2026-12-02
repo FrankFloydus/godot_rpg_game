@@ -20,7 +20,7 @@ If the first Windows scan fails to register the native extension classes, open t
 
 Open the Git root in a current Codex client and review and trust the checkout. The repository provides skill discovery entries and a local plugin configured for the trusted project. [Codex setup and plugin fallback](../../codex/README.md)
 
-Follow [Blender and Tripo setup](../../dependencies/blender/README.md) for a new authoring workstation. The current project name selects `%APPDATA%/Godot/app_userdata/godot_rpg_game` on Windows. The roster reference uses the separate `%APPDATA%/godot_rpg_game_enemy_roster_reference` folder. Transfer any needed checkpoints and preferences separately from Git.
+Follow [Blender and Tripo setup](../../dependencies/blender/README.md) for a new authoring workstation. When the owner's private Blender 4.2 profile archive is present, restore and verify it after cloning. The current project name selects `%APPDATA%/Godot/app_userdata/godot_rpg_game` on Windows. The roster reference uses the separate `%APPDATA%/godot_rpg_game_enemy_roster_reference` folder. Transfer any needed game checkpoints separately from Git.
 
 ## Repository assets
 

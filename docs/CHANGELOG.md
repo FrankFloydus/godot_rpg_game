@@ -4,6 +4,9 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-03 00:30:22+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Instructed agents to restore and verify the owner's Blender 4.2 profile after cloning on a new Windows machine. |
+| 2026-12-03 00:30:22+01:00 | [`dependencies/blender/README.md`](../dependencies/blender/README.md) | Updated | Documented the private profile transfer, MACHIN3tools and Zen UV, and post-install checks. |
+| 2026-12-03 00:30:22+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Routed new authoring workstations to the Blender profile restore workflow. |
 | 2026-12-03 00:23:10+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Required isolated Blender profiles for validation and preservation of personal preferences. |
 | 2026-12-03 00:23:10+01:00 | [`docs/project/engineering-and-verification.md`](project/engineering-and-verification.md) | Updated | Documented temporary Blender config and resource directories for validation. |
 | 2026-12-03 00:23:10+01:00 | [`docs/project/releases.md`](project/releases.md) | Updated | Documented release verification for drafts created on either Windows or Linux. |
