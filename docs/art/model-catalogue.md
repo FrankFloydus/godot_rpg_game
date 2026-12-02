@@ -120,7 +120,7 @@ The [weapon gallery](../../source_assets/equipment/shared/weapon_bases.blend), [
 - [x] [Crypt forged sconce](../../game/shared/world/props/lighting/sconce/crypt_forged_sconce.glb)
 - [x] [Dungeon Preview crypt fittings](../../game/scenes/locations/dungeon_preview/dungeon_preview_props.gd) · Original parametric coffins, grave markers, ossuary niches, wall shackles, broken masonry, altars, and bone piles. The socket catalogue also instantiates the existing vessel, brazier, and votive models.
 - [x] [Dungeon holding bay](../../game/scenes/locations/dungeon_preview/dungeon_preview_gaol.gd) · Original fitted stonework and gate leaves with bolted, partly open, and breached variants.
-- [x] [Dungeon vault bays](../../game/scenes/locations/dungeon_preview/dungeon_preview_vault_props.gd) · Original masonry surrounds and steps with built-in burial, reliquary, and ossuary arrangements using Godot_RPG_Game fittings and textures.
+- [x] [Dungeon vault bays](../../game/scenes/locations/dungeon_preview/dungeon_preview_vault_props.gd) · Original masonry surrounds and steps with built-in burial, reliquary, and ossuary arrangements using godot_rpg_game fittings and textures.
 - [x] [Dungeon masonry thresholds](../../game/scenes/locations/dungeon_preview/dungeon_preview_thresholds.gd) · Seeded stone jambs, lintels, and segmented arches textured with the project's chiseled limestone.
 - [x] [Dungeon wall fittings](../../game/scenes/locations/dungeon_preview/dungeon_preview_wall_fittings.gd) · Original procedural sealed tombs, vault ribs, restraint panels, damaged masonry, and votive and ossuary shelves in existing stone and iron textures.
 - [x] [Dungeon floor features](../../game/scenes/locations/dungeon_preview/dungeon_preview_props.gd) · Original low bier, votive dais, and ruined foundation with reusable stone, coffin, and wax geometry for larger chambers.
@@ -159,7 +159,7 @@ Matched Vulkan captures verified the restored finishes on the six affected model
 
 ## Material reference study
 
-The reference pass decoded 120 albedo DDS files from the local Skyrim Special Edition texture archives. It sampled 20 textures each from stonework, timber, cloth and leather, weapons and armour, creatures, and props. Chips and mineral weathering in masonry and the placement of seams and wear in cloth and leather informed the original Godot_RPG_Game materials. The new hub textures use the game's own stone and fabric sources. Skyrim image files were used for review.
+The reference pass decoded 120 albedo DDS files from the local Skyrim Special Edition texture archives. It sampled 20 textures each from stonework, timber, cloth and leather, weapons and armour, creatures, and props. Chips and mineral weathering in masonry and the placement of seams and wear in cloth and leather informed the original godot_rpg_game materials. The new hub textures use the game's own stone and fabric sources. Skyrim image files were used for review.
 
 ## Surface authoring sources
 

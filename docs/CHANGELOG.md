@@ -4,6 +4,62 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-02 23:37:50+01:00 | [`.agents/skills/godot-rpg-game-blender-animation/SKILL.md`](../.agents/skills/godot-rpg-game-blender-animation/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`.agents/skills/godot-rpg-game-rigging/SKILL.md`](../.agents/skills/godot-rpg-game-rigging/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`.agents/skills/godot-rpg-game-textures/SKILL.md`](../.agents/skills/godot-rpg-game-textures/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`.agents/skills/godot-rpg-game-vfx/SKILL.md`](../.agents/skills/godot-rpg-game-vfx/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`.agents/skills/godot-rpg-game-workbench/SKILL.md`](../.agents/skills/godot-rpg-game-workbench/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Used the lowercase workspace name and routed independent assignments to registered project subagents. |
+| 2026-12-02 23:37:50+01:00 | [`codex/README.md`](../codex/README.md) | Updated | Linked the project subagent registry and explained how profiles load. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/README.md`](../codex/agents/README.md) | Added | Listed the eight profiles, their responsibilities, and how to delegate work to them. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/custom/TEMPLATE.md`](../codex/agents/custom/TEMPLATE.md) | Added | Provided a reusable role design, TOML schema, project registration, and verification checklist. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/custom/rpg_animation.toml`](../codex/agents/custom/rpg_animation.toml) | Added | Registered the specialist for Blender animation and published motion. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/custom/rpg_cpp_gdextension.toml`](../codex/agents/custom/rpg_cpp_gdextension.toml) | Added | Registered the specialist for native Godot ABI, resource and thread lifetimes, and C++ performance. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/custom/rpg_gdscript_plugins.toml`](../codex/agents/custom/rpg_gdscript_plugins.toml) | Added | Registered the specialist for runtime and editor GDScript and plugin lifecycle. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/custom/rpg_generalist.toml`](../codex/agents/custom/rpg_generalist.toml) | Added | Registered the specialist for cross-domain routing, integration and baseline verification. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/custom/rpg_godot_ui.toml`](../codex/agents/custom/rpg_godot_ui.toml) | Added | Registered the specialist for Godot UI authoring, layout, focus, and accessibility. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/custom/rpg_rigging.toml`](../codex/agents/custom/rpg_rigging.toml) | Added | Registered the specialist for deform rig, weights, IK/FK, and Blender-to-Godot export. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/custom/rpg_vfx.toml`](../codex/agents/custom/rpg_vfx.toml) | Added | Registered the specialist for GPU particles, smoke, beams, depth, and in-game VFX verification. |
+| 2026-12-02 23:37:50+01:00 | [`codex/agents/custom/rpg_workbench.toml`](../codex/agents/custom/rpg_workbench.toml) | Added | Registered the specialist for designer-facing Workbench, gameplay records, and save and reload verification. |
+| 2026-12-02 23:37:50+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/references/posing-and-verification.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/references/posing-and-verification.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-rigging/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-rigging/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-workbench/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-workbench/SKILL.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/ai/rpg-enemy-ai.md`](ai/rpg-enemy-ai.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/art/model-catalogue.md`](art/model-catalogue.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/art/provenance/card-art.md`](art/provenance/card-art.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/art/provenance/material-rework.md`](art/provenance/material-rework.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/art/world-and-assets.md`](art/world-and-assets.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/combat/combat-and-player.md`](combat/combat-and-player.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/combat/weapon-motion-reference.md`](combat/weapon-motion-reference.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/project/engineering-and-verification.md`](project/engineering-and-verification.md) | Updated | Linked the registry to delegation and integration checks. |
+| 2026-12-02 23:37:50+01:00 | [`docs/project/game-guide.md`](project/game-guide.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Recorded the canonical GitHub repository and lowercase setup paths. |
+| 2026-12-02 23:37:50+01:00 | [`docs/project/project-audit.md`](project/project-audit.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/research/creation-kit-authoring-audit.md`](research/creation-kit-authoring-audit.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/research/reference-game-systems.md`](research/reference-game-systems.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/research/skyrim-combat-ai-audit.md`](research/skyrim-combat-ai-audit.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/research/vermintide-animation-research.md`](research/vermintide-animation-research.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/ui/scene-authoring.md`](ui/scene-authoring.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`docs/workbench/workbench-and-data.md`](workbench/workbench-and-data.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game/README.md`](../game/README.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/AGENTS.md`](../game_enemy_roster_reference/AGENTS.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/MODEL_CATALOGUE.md`](../game_enemy_roster_reference/MODEL_CATALOGUE.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/README.md`](../game_enemy_roster_reference/README.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/docs/agents/combat-and-player.md`](../game_enemy_roster_reference/docs/agents/combat-and-player.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/docs/agents/reference-game-systems.md`](../game_enemy_roster_reference/docs/agents/reference-game-systems.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/docs/agents/vermintide-animation-research.md`](../game_enemy_roster_reference/docs/agents/vermintide-animation-research.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/docs/agents/weapon-motion-reference.md`](../game_enemy_roster_reference/docs/agents/weapon-motion-reference.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/docs/agents/workbench-and-data.md`](../game_enemy_roster_reference/docs/agents/workbench-and-data.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/docs/agents/world-and-assets.md`](../game_enemy_roster_reference/docs/agents/world-and-assets.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/scenes/items/cards/art/imagegen-prompts.md`](../game_enemy_roster_reference/scenes/items/cards/art/imagegen-prompts.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/scenes/ui/AGENTS.md`](../game_enemy_roster_reference/scenes/ui/AGENTS.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/shared/authoring/rework_imagegen_prompts.md`](../game_enemy_roster_reference/shared/authoring/rework_imagegen_prompts.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`game_enemy_roster_reference/shared/combat/ai/AGENTS.md`](../game_enemy_roster_reference/shared/combat/ai/AGENTS.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`source_assets/README.md`](../source_assets/README.md) | Updated | Normalized the project display name and paths to lowercase. |
+| 2026-12-02 23:37:50+01:00 | [`texture_style_references/README.md`](../texture_style_references/README.md) | Updated | Normalized the project display name and paths to lowercase. |
 | 2026-12-02 23:32:58+01:00 | [`vfx_references/README.md`](../vfx_references/README.md) | Added | Defined a place for particle textures, motion captures and original Unreal examples. |
 | 2026-12-02 23:32:58+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md) | Added | Documented GPU particle authoring, reference use, world and camera spaces, smoke, beams, depth and verification. |
 | 2026-12-02 23:32:58+01:00 | [`.agents/skills/godot-rpg-game-vfx/SKILL.md`](../.agents/skills/godot-rpg-game-vfx/SKILL.md) | Added | Registered the new VFX skill for direct discovery from a checkout. |

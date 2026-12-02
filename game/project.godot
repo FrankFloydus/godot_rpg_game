@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Godot_RPG_Game"
+config/name="godot_rpg_game"
 config/icon="res://project_icon.png"
 config/description="A first-person dark fantasy action RPG"
 run/main_scene="res://scenes/game/main.tscn"

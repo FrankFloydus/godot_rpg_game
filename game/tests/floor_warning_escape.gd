@@ -32,7 +32,7 @@ func _run() -> void:
 	await _check_slam()
 	await _check_volatile()
 	_game.free()
-	print("Godot_RPG_Game floor warnings: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game floor warnings: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)
 
 

@@ -58,7 +58,7 @@ theme_override_constants/separation = 12
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 39
-text = "Godot_RPG_Game"
+text = "godot_rpg_game"
 horizontal_alignment = 1
 
 [node name="Divider" type="HSeparator" parent="Center/MenuFrame/Menu"]

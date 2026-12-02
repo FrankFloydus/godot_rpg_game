@@ -99,7 +99,7 @@ func _run() -> void:
 	_check(matchups.get_child_count() == 2 and root.gui_get_focus_owner() == panel.get_node("%AddEnemy"),
 		"Remove restores keyboard focus to Add enemy")
 	panel.free()
-	print("Godot_RPG_Game Workbench scaling simulator: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game Workbench scaling simulator: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

@@ -1,14 +1,16 @@
-# Godot_RPG_Game in Codex
+# godot_rpg_game in Codex
 
 Open the cloned Git root in Codex. Review the checkout, then mark the project trusted so Codex can load its project configuration. Start a new session after changing the setup.
 
 The [repository skill entries](../.agents/skills/) make the five skills discoverable directly from the checkout. The [project config](../.codex/config.toml) enables `godot-rpg-game@godot-rpg-game-local` in clients that support trusted project plugin configuration. The [repository marketplace](../.agents/plugins/marketplace.json) points to the [plugin package](plugins/godot-rpg-game/.codex-plugin/plugin.json). Codex can install or refresh configured local plugins when it refreshes the marketplace.
 
-If the plugin shows as available without a local installation after opening the trusted project, run [the Windows setup script](Install-ProjectPlugin.ps1) from the Git root. It registers this checkout as the local marketplace and installs the project plugin through the Codex CLI. In the desktop app you can also open the Plugins Directory, choose **Godot_RPG_Game**, and install **Godot_RPG_Game**.
+If the plugin shows as available without a local installation after opening the trusted project, run [the Windows setup script](Install-ProjectPlugin.ps1) from the Git root. It registers this checkout as the local marketplace and installs the project plugin through the Codex CLI. In the desktop app you can also open the Plugins Directory, choose **godot_rpg_game**, and install **godot_rpg_game**.
 
 ```powershell
 ./codex/Install-ProjectPlugin.ps1
 ```
+
+If Codex already points to a different copy of the project, pass `-UseThisCheckout` to switch the local marketplace to the current checkout.
 
 Git checkout copies these definitions. Discovery and installation run in Codex. The plugin bundles project skills. The [Blender and Tripo setup](../dependencies/blender/README.md) configures the separately installed authoring tools, including pinned source snapshots in the checkout.
 
@@ -21,5 +23,7 @@ Git checkout copies these definitions. Discovery and installation run in Codex. 
 | [`$godot-rpg-game-vfx`](plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md) | GPU particle authoring, smoke, beams, impact effects, and repeatable render checks. |
 
 Edit procedures in `codex/plugins/godot-rpg-game/skills/`. Update the matching discovery entry when its name or description changes. Update the owning domain guide for project facts and record the affected files in the [documentation changelog](../docs/CHANGELOG.md). After importing a changed skill, verify that Codex can find it from the checkout and that the guide it opens matches the requested work.
+
+For delegated work, use the [project subagents and authoring template](agents/README.md). Their TOML files are scoped to this repository through the trusted project config.
 
 [Codex skill discovery](https://developers.openai.com/codex/skills) · [Local plugin packaging and repository settings](https://developers.openai.com/plugins/build/plugins)

@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Bridges Crimson Carnage's camera effects to Godot_RPG_Game's live player.
+## Bridges Crimson Carnage's camera effects to godot_rpg_game's live player.
 
 enum ShakePriority { WEAPON = 1, WEAPON_STOP, BLOCK, DAMAGE, GUARD_BREAK }
 

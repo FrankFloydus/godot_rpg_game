@@ -476,7 +476,7 @@ volume_db = -11.0
 pitch_variation = 0.075
 
 [resource]
-resource_name = "Godot_RPG_Game Sound Catalogue"
+resource_name = "godot_rpg_game Sound Catalogue"
 script = ExtResource("1_catalogue")
 light_blade_swing = SubResource("Cue_light_blade_swing")
 heavy_blade_swing = SubResource("Cue_heavy_blade_swing")

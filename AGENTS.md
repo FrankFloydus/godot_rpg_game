@@ -1,8 +1,8 @@
-# Godot_RPG_Game workspace
+# godot_rpg_game workspace
 
 ## Start here
 
-`Godot_RPG_Game/` is the Git root. Open [game/project.godot](game/project.godot) in **Godot 4.7 for Windows x86-64, standard single precision**. The project main scene is [game/scenes/game/main.tscn](game/scenes/game/main.tscn). Forward+ is the visual baseline. Use the [game setup guide](game/README.md) to start the game.
+`godot_rpg_game/` is the Git root. Open [game/project.godot](game/project.godot) in **Godot 4.7 for Windows x86-64, standard single precision**. The project main scene is [game/scenes/game/main.tscn](game/scenes/game/main.tscn). Forward+ is the visual baseline. Use the [game setup guide](game/README.md) to start the game.
 
 | Folder | Ownership |
 | --- | --- |
@@ -11,7 +11,7 @@
 | [`texture_style_references/`](texture_style_references/README.md) | Approved shared texture style images for the authoring workflow. |
 | [`vfx_references/`](vfx_references/README.md) | Shared particle textures, motion references, and Niagara examples for visual effects. |
 | [`docs/`](docs/) | Development guides, asset provenance, verification, and research by domain. |
-| [`codex/`](codex/README.md) | Canonical project skills and the Godot_RPG_Game plugin. |
+| [`codex/`](codex/README.md) | Canonical project skills and the godot_rpg_game plugin. |
 | [`dependencies/`](dependencies/blender/README.md) | Vendored authoring add-on sources and setup for licensed tools and Tripo Studio. |
 | [`game_enemy_roster_reference/`](game_enemy_roster_reference/README.md) | Pre-reset Godot snapshot with a separate user-data directory. Its editable creature files are under [`source_assets/archive/pre_reset/creatures/`](source_assets/archive/pre_reset/creatures/). |
 
@@ -39,7 +39,7 @@ For authoring on a new machine, run the applicable steps in [Blender and Tripo s
 | Launch, import, port to another computer, or run checks | [Laptop setup and Git LFS](docs/project/portable-setup.md), [test fixtures](docs/project/test-fixtures.md) |
 | Runtime services, reusable components, and published assets | [Runtime scripts](docs/project/runtime-scripts.md), [shared assets](docs/project/shared-assets.md) |
 | Creature rigs, UVs and texturing, and model publishing | [Humanoid rigging](docs/art/humanoid-rigging.md), [UV and texture authoring](docs/art/uv-and-texture-authoring.md), [world and assets](docs/art/world-and-assets.md), [model catalogue](docs/art/model-catalogue.md) |
-| Register a creature, tune its AI, or rebuild the native addon | [Enemy authoring](docs/ai/enemy-authoring.md), [Godot_RPG_Game enemy AI](docs/ai/rpg-enemy-ai.md), [native addon guide](docs/ai/native-addon-guide.md) |
+| Register a creature, tune its AI, or rebuild the native addon | [Enemy authoring](docs/ai/enemy-authoring.md), [godot_rpg_game enemy AI](docs/ai/rpg-enemy-ai.md), [native addon guide](docs/ai/native-addon-guide.md) |
 | Player controls, combat, weapons, and animation | [Combat and player](docs/combat/combat-and-player.md), [player scenes](docs/combat/player-scenes.md), [shared combat](docs/combat/shared-combat.md), [weapon motion](docs/combat/weapon-motion-reference.md) |
 | Workbench, abilities, effects, and loot | [Workbench and data](docs/workbench/workbench-and-data.md), [Workbench addon](docs/workbench/addon-guide.md), [resource schemas](docs/workbench/resource-schemas.md) |
 | HUD, inventory, and UI scene authoring | [UI and inventory](docs/ui/ui-and-inventory.md), [UI scene authoring](docs/ui/scene-authoring.md) |
@@ -56,6 +56,8 @@ For authoring on a new machine, run the applicable steps in [Blender and Tripo s
 | Blender Actions, poses, locomotion, casts, reactions, or animation publishing | [`$godot-rpg-game-blender-animation`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/SKILL.md) |
 | In-world VFX, GPU particles, beams, smoke, and impact presentation | [`$godot-rpg-game-vfx`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md) |
 | Workbench, abilities, effects, cards, and gameplay data authoring or balancing | [`$godot-rpg-game-workbench`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-workbench/SKILL.md) |
+
+For independently delegated work, select a [project subagent](codex/agents/README.md) with the relevant ownership and verification responsibilities. Use the generalist for integration across domains.
 
 ## Working contracts
 

@@ -42,7 +42,7 @@ func _run() -> void:
 	await _check_wall(profile)
 	_world.free()
 	await _check_linked_magus()
-	print("Godot_RPG_Game blunt launch curve: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game blunt launch curve: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

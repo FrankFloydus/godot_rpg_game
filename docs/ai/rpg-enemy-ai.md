@@ -2,7 +2,7 @@
 
 Applies to the [ai directory](../../game/shared/combat/ai/).
 
-Read the [combat, player, and enemy AI guide](../combat/combat-and-player.md) and the [native AI addon guide](native-addon-guide.md) for ownership. This directory contains Godot_RPG_Game's game behavior tree and encounter pacing.
+Read the [combat, player, and enemy AI guide](../combat/combat-and-player.md) and the [native AI addon guide](native-addon-guide.md) for ownership. This directory contains godot_rpg_game's game behavior tree and encounter pacing.
 
 - Update the combat guide and any affected linked guides in the same change whenever you add, modify, move, or delete a file in this package. Keep driver ownership, blackboard contracts, editor paths, and verification current.
 - Keep behavior tree facts and callbacks in sync with the shared enemy runtime. Preserve selector order, entry conditions, cleanup, and pack admission when editing an existing task.

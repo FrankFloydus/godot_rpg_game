@@ -30,7 +30,7 @@ func _initialize() -> void:
 		"The player has a shorter stun duration cap")
 	player.clear()
 	_check(not player.is_stunned() and player.start(0.3) == 0.3, "Clearing resets both stun and immunity")
-	print("Godot_RPG_Game stun runtime: 9 checks, %d failures" % _failures)
+	print("godot_rpg_game stun runtime: 9 checks, %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
 
 

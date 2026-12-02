@@ -39,7 +39,7 @@ func _run() -> void:
 	await _ticks(2)
 	await _check_interrupted_context(true, true)
 	await _check_interrupted_context(false, false)
-	print("Godot_RPG_Game native AI integration: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game native AI integration: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

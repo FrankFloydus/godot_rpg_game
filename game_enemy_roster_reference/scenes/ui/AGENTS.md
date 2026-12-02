@@ -1,4 +1,4 @@
-# Godot_RPG_Game UI agent guide
+# godot_rpg_game UI agent guide
 
 Read the [project agent guide](../../AGENTS.md), then the [UI and inventory reference](../../docs/agents/ui-and-inventory.md). The reference maps the production scene, game session, model, appearance resources, input, and affected tests.
 

@@ -24,7 +24,7 @@ func _run() -> void:
 	_check_status_refresh()
 	_check_existing_channel()
 	await _check_panel()
-	print("Godot_RPG_Game Workbench combat simulator: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game Workbench combat simulator: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

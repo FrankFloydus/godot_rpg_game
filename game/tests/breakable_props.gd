@@ -77,7 +77,7 @@ func _run() -> void:
 	await _test_melee_contact_policy()
 	_stage.free()
 	await _ticks(2)
-	print("Godot_RPG_Game breakable props: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game breakable props: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

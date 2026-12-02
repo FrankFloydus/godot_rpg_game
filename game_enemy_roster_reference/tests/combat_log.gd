@@ -27,7 +27,7 @@ func _run() -> void:
 			await _exercise_log()
 	_game.free()
 	await _ticks(2)
-	print("Godot_RPG_Game combat log: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game combat log: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

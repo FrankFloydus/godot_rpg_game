@@ -1,9 +1,9 @@
 ---
 name: godot-rpg-game-vfx
-description: Author or review Godot_RPG_Game in-world particle effects, including magical projectiles, beams, impacts, smoke, and trails. Use for GPUParticles3D scenes, particle shaders, VFX textures, Niagara reference studies, and camera or clipping regressions in these effects.
+description: Author or review godot_rpg_game in-world particle effects, including magical projectiles, beams, impacts, smoke, and trails. Use for GPUParticles3D scenes, particle shaders, VFX textures, Niagara reference studies, and camera or clipping regressions in these effects.
 ---
 
-# Godot_RPG_Game VFX
+# godot_rpg_game VFX
 
 Find the Git root with `git rev-parse --show-toplevel` and confirm `game/project.godot` exists. When this skill is loaded from a plugin cache, resolve project links from that checkout.
 

@@ -1,11 +1,11 @@
 ---
 name: godot-rpg-game-blender-animation
-description: Author or review original Godot_RPG_Game Blender character Actions, key poses, locomotion, hand and prop grips, cloth motion, hit reactions, staggers, and casts. Use when editing a live rig or publishing animation to the Godot model.
+description: Author or review original godot_rpg_game Blender character Actions, key poses, locomotion, hand and prop grips, cloth motion, hit reactions, staggers, and casts. Use when editing a live rig or publishing animation to the Godot model.
 ---
 
-# Godot_RPG_Game Blender animation
+# godot_rpg_game Blender animation
 
-Find the Godot_RPG_Game checkout with `git rev-parse --show-toplevel` and confirm it contains `game/project.godot`. When this skill is loaded from the plugin cache, resolve its `docs/` links from that checkout and its own `references/` from the skill folder.
+Find the godot_rpg_game checkout with `git rev-parse --show-toplevel` and confirm it contains `game/project.godot`. When this skill is loaded from the plugin cache, resolve its `docs/` links from that checkout and its own `references/` from the skill folder.
 
 ## Work in the live source
 

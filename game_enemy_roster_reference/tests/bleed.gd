@@ -57,7 +57,7 @@ func _run() -> void:
 	_check_outgoing_level_gap(player)
 	_game.free()
 	await process_frame
-	print("Godot_RPG_Game Bleed: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game Bleed: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

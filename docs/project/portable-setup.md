@@ -2,6 +2,8 @@
 
 ## First launch on another Windows computer
 
+The remote repository is [FrankFloydus/godot_rpg_game](https://github.com/FrankFloydus/godot_rpg_game). For a local-only branch, clone the local Git repository or publish that branch and its LFS objects first.
+
 1. Install Git with Git LFS and **Godot 4.7 for Windows x86-64, standard single precision**. Use the console executable in a terminal. If it is outside `PATH`, bind its actual path to a session variable such as `$GodotConsole` and invoke it with `& $GodotConsole`.
 2. Clone the published workspace revision into any directory and open that checkout. Run `git lfs install --local`, `git lfs pull`, and `git lfs fsck` there. Confirm that Git shows the expected branch and that `game/`, `docs/`, `source_assets/`, and `codex/` are present.
 3. Import [game/project.godot](../../game/project.godot) in the editor or run the commands below from the workspace. Keep the two Godot projects' user data separate. [Verification guide](engineering-and-verification.md) · [Archived project](../../game_enemy_roster_reference/project.godot)
@@ -18,7 +20,7 @@ If the first Windows scan fails to register the native extension classes, open t
 
 Open the Git root in a current Codex client and review and trust the checkout. The repository provides skill discovery entries and a local plugin configured for the trusted project. [Codex setup and plugin fallback](../../codex/README.md)
 
-Follow [Blender and Tripo setup](../../dependencies/blender/README.md) for a new authoring workstation. The current project name selects `%APPDATA%/Godot/app_userdata/Godot_RPG_Game` on Windows. The roster reference uses the separate `%APPDATA%/Godot_RPG_Game_Enemy_Roster_Reference` folder. Transfer any needed checkpoints and preferences separately from Git.
+Follow [Blender and Tripo setup](../../dependencies/blender/README.md) for a new authoring workstation. The current project name selects `%APPDATA%/Godot/app_userdata/godot_rpg_game` on Windows. The roster reference uses the separate `%APPDATA%/godot_rpg_game_enemy_roster_reference` folder. Transfer any needed checkpoints and preferences separately from Git.
 
 ## Repository assets
 

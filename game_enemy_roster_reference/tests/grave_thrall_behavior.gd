@@ -53,7 +53,7 @@ func _run() -> void:
 		await _check_enrage(shared)
 	_game.free()
 	await _ticks(2)
-	print("Godot_RPG_Game Grave Thrall behavior: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game Grave Thrall behavior: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

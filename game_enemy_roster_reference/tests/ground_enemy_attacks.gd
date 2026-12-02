@@ -38,7 +38,7 @@ func _run() -> void:
 		await _check_scurrers()
 	_game.free()
 	await process_frame
-	print("Godot_RPG_Game ground attacks: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game ground attacks: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

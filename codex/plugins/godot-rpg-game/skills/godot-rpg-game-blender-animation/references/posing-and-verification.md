@@ -1,10 +1,10 @@
-# Pose and verify Godot_RPG_Game character motion
+# Pose and verify godot_rpg_game character motion
 
 ## Key poses and timing
 
 - Use distinct poses for the decisions visible to the player. A cast can move through ready, anticipation, release, follow-through and recovery. Select the poses that tell that action and place them at the moments they matter. Step through the block to review the silhouette. Use timing and spacing to make anticipation readable and the commitment decisive. Hold contacts where the character supports weight and offset secondary motion where it follows the primary action. [Lasseter's SIGGRAPH animation paper](https://www.cs.utexas.edu/~fussell/courses/cs384g-fall2011/projects/animator/lasseter.pdf) · [Blender Studio Animation Fundamentals](https://studio.blender.org/training/animation-fundamentals/)
 - Keep separate Actions for loops, transitions, and one-shots when the asset's runtime uses separate clips. Confirm the correct Action slot is assigned to the rig and distinguish its intended range from the viewport playback range. Keep authored Actions available after saving. For a loop, check the last and first pose **and** the motion approaching and leaving the seam. [Blender Actions and slots](https://docs.blender.org/manual/en/5.1/animation/actions.html)
-- Base the gesture on the creature's anatomy, weight, and intended speed. Use live-action or animation studies to infer support, swing arcs, and overlap. Build new silhouettes and timing for Godot_RPG_Game.
+- Base the gesture on the creature's anatomy, weight, and intended speed. Use live-action or animation studies to infer support, swing arcs, and overlap. Build new silhouettes and timing for godot_rpg_game.
 
 ## Hands, feet, and cloth
 

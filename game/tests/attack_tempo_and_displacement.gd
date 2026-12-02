@@ -37,7 +37,7 @@ func _run() -> void:
 	await _check_maul_cleave()
 	_game.free()
 	await process_frame
-	print("Godot_RPG_Game attack tempo and displacement: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game attack tempo and displacement: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

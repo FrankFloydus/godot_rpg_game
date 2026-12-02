@@ -1,6 +1,6 @@
 # Workbench and runtime data
 
-RPG Workbench is a Godot editor plugin for changing the same resources that Godot_RPG_Game reads in play. It owns the editing workflow. The resource and its runtime consumer own what a value means.
+RPG Workbench is a Godot editor plugin for changing the same resources that godot_rpg_game reads in play. It owns the editing workflow. The resource and its runtime consumer own what a value means.
 
 For Codex-assisted authoring or Workbench changes, use [`$godot-rpg-game-workbench`](../../codex/plugins/godot-rpg-game/skills/godot-rpg-game-workbench/SKILL.md) to trace the edit from record selection through save, reload, and in-game verification.
 
@@ -193,7 +193,7 @@ Use the plot to select and drag a point. Double-click the plot or press **Insert
 
 **Player → Life by level** plots base maximum Life at each milestone. The game interpolates between milestones before adding gear bonuses. **Scaling → Item power by level** edits the attack and defense multiplier curves at shared levels. Inserting a level calculates its other multiplier from the existing curve. Moving a point keeps the other multiplier at that level, and removing a level removes it from both curves. The graphs preserve the typed data and runtime interpolation. [Paired curves](../../game/addons/rpg_workbench/workbench_power_curves.tscn)
 
-Defensive item power now grows more strongly above item level 10, reaching `1.32×` at 15 and `2.18×` at 30. This applies to core armor, Ward, maximum Life, and maximum Stamina. New affixes retain the existing partial power rule. Existing gear restores the authored defensive base and implicit values once while keeping its rolled affixes. Open **Combat → Damage rules** from any two-handed melee family to tune the shared charge multiplier. In **Cards**, Red Mercy restores `35%` of maximum Life and The Last Godot_RPG_Game restores `55%` and deals `250%` average weapon damage plus 5 as Fire. Their description and values share the [loot records](../../game/shared/catalogs/equipment/loot_records.tres).
+Defensive item power now grows more strongly above item level 10, reaching `1.32×` at 15 and `2.18×` at 30. This applies to core armor, Ward, maximum Life, and maximum Stamina. New affixes retain the existing partial power rule. Existing gear restores the authored defensive base and implicit values once while keeping its rolled affixes. Open **Combat → Damage rules** from any two-handed melee family to tune the shared charge multiplier. In **Cards**, Red Mercy restores `35%` of maximum Life and The Last godot_rpg_game restores `55%` and deals `250%` average weapon damage plus 5 as Fire. Their description and values share the [loot records](../../game/shared/catalogs/equipment/loot_records.tres).
 
 ### Tune weapon hit shake
 

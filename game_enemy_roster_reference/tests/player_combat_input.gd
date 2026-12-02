@@ -56,7 +56,7 @@ func _run() -> void:
 			await _check_world_warnings()
 	_game.free()
 	await _ticks(2)
-	print("Godot_RPG_Game combat input: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game combat input: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

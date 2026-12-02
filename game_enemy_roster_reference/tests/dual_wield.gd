@@ -88,7 +88,7 @@ func _run() -> void:
 			_check_support_pose(sword, base_id)
 		game.free()
 		await _ticks(2)
-	print("Godot_RPG_Game dual wield: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game dual wield: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

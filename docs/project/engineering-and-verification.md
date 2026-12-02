@@ -98,6 +98,8 @@ For inventory, procedural layout, progression, and world materials, verify the l
 
 Apply [the root maintenance rule](../../AGENTS.md#required-documentation-maintenance) in the same task as each change. Check affected guides, skill workflows, examples, and verification. Record each changed document in the [documentation changelog](../CHANGELOG.md). Keep instructions concise in AGENTS.md and put detailed explanation in the topic guide. Put required commands and constraints up front, then add owner paths, symptoms, and verification that an agent can execute. Use headings that let readers load one topic without reading everything. Use relative links and refer to source code for exact constants.
 
+Use the [project subagent registry](../../codex/agents/README.md) to give delegated work a clear owner, a bounded write scope, and an observable check. The integrator verifies the combined result.
+
 A new owner, removed file, altered input, schema migration, revised asset pipeline, or changed test invocation should be traceable from the topical guide. State current behavior. Preserve historical experiments in their own plan or report and distinguish past evidence from current qualification. Check links when moving or deleting files.
 
 These guides use compact repository and scoped instructions backed by linked references, following [OpenAI's AGENTS.md guidance](https://developers.openai.com/codex/guides/agents-md) and [Codex best practices](https://developers.openai.com/codex/learn/best-practices).

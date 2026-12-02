@@ -39,7 +39,7 @@ func _run() -> void:
 	await _check_render_substeps()
 	_game.free()
 	await process_frame
-	print("Godot_RPG_Game charge return: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game charge return: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

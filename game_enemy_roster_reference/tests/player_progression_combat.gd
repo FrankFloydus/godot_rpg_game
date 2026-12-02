@@ -22,7 +22,7 @@ func _run() -> void:
 	_check_incoming(player)
 	_check_outgoing(player)
 	player.free()
-	print("Godot_RPG_Game player progression combat: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game player progression combat: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

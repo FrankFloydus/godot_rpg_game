@@ -31,7 +31,7 @@ func _run() -> void:
 		await _exercise_attack(1, &"thornback_lash", "Thornback Lash")
 	_game.free()
 	await _ticks(2)
-	print("Godot_RPG_Game Thornback combat: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game Thornback combat: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

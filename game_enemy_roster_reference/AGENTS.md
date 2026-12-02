@@ -1,8 +1,8 @@
-# Godot_RPG_Game agent guide
+# godot_rpg_game agent guide
 
 ## Start here
 
-Godot_RPG_Game is a first-person dark fantasy action RPG built with Godot 4.7 and GDScript. Players manage their characters in Cinderhold Refuge and test combat in the Training Ground. Both locations use the same player, grid inventory, and equipment systems.
+godot_rpg_game is a first-person dark fantasy action RPG built with Godot 4.7 and GDScript. Players manage their characters in Cinderhold Refuge and test combat in the Training Ground. Both locations use the same player, grid inventory, and equipment systems.
 
 The project root contains [project.godot](project.godot). [scenes/game/main.tscn](scenes/game/main.tscn) composes the game and [scenes/game/main.gd](scenes/game/main.gd) coordinates session transitions. Work in this tree and identify the affected owner before editing. Read the nearest AGENTS.md for each directory you touch and open the relevant reference guide below.
 

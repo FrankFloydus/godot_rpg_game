@@ -1,6 +1,6 @@
-# Godot_RPG_Game
+# godot_rpg_game
 
-Godot_RPG_Game is a first-person dark fantasy action RPG. Manage your equipment and deck in Cinderhold Refuge, test combat in the Training Ground, or explore the three procedural Natural Expeditions prototypes.
+godot_rpg_game is a first-person dark fantasy action RPG. Manage your equipment and deck in Cinderhold Refuge, test combat in the Training Ground, or explore the three procedural Natural Expeditions prototypes.
 
 ## Run the project
 

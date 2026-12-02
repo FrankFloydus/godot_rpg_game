@@ -1,4 +1,4 @@
-# Godot_RPG_Game UI agent guide
+# godot_rpg_game UI agent guide
 
 Applies to the [ui directory](../../game/scenes/ui/).
 

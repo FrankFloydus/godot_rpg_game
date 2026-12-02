@@ -71,7 +71,7 @@ func _run() -> void:
 	await _check_wall_handoff(ground, rng)
 	ground.queue_free()
 	await process_frame
-	print("Godot_RPG_Game enemy ragdolls: %d archetypes, %d failures" % [actors.size(), _failures])
+	print("godot_rpg_game enemy ragdolls: %d archetypes, %d failures" % [actors.size(), _failures])
 	quit(0 if _failures == 0 else 1)
 
 

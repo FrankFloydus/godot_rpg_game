@@ -135,7 +135,7 @@ func _run() -> void:
 		var totals: Vector4 = _summary[key]
 		print("%s  %d hits  %5.1f%% one-shot  %5.1f%% noncrit one-shot" % [
 			key, int(totals.x), 100.0 * totals.y / totals.x, 100.0 * totals.w / maxf(1.0, totals.z)])
-	print("Godot_RPG_Game offense matrix: %d actual hit resolutions, %.2fs, %d stratified rows, %s" % [
+	print("godot_rpg_game offense matrix: %d actual hit resolutions, %.2fs, %d stratified rows, %s" % [
 		_trials, float(Time.get_ticks_usec() - started) / 1000000.0, _rows.size() - 1,
 		"level-one white weapons only" if _white_starters else "rolled equipment"])
 	if _cadence_failures > 0:

@@ -1,7 +1,7 @@
 [gd_resource type="AIBehaviorTree" format=3]
 
 [resource]
-resource_name = "Godot_RPG_Game Enemy"
+resource_name = "godot_rpg_game Enemy"
 nodes = [{
 "id": 0,
 "kind": "root",

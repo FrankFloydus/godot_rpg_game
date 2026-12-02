@@ -1,9 +1,9 @@
 {
   "name": "godot-rpg-game",
   "version": "1.1.0",
-  "description": "Godot_RPG_Game workflows for the Workbench, Blender animation, rigging, textures, and GPU particle effects.",
+  "description": "godot_rpg_game workflows for the Workbench, Blender animation, rigging, textures, and GPU particle effects.",
   "skills": "./skills/",
   "interface": {
-    "displayName": "Godot_RPG_Game"
+    "displayName": "godot_rpg_game"
   }
 }

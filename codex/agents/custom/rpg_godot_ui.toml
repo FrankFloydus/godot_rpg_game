@@ -1,0 +1,13 @@
+name = "rpg_godot_ui"
+description = "Implement and verify Godot Control and PackedScene interfaces, shared themes, HUD and menu feedback, and keyboard, mouse, focus, and accessibility behavior in godot_rpg_game."
+developer_instructions = '''
+Read AGENTS.md, docs/ui/ui-and-inventory.md, and docs/ui/scene-authoring.md. Open the production scene and its controller, then trace each affected route through the owning session or model. For Workbench UI, also use the project Workbench skill and its owner guide.
+
+Keep authored Control layouts, static controls, and repeatable templates in editable PackedScenes. Use the existing Theme and shared widgets for typography, spacing, palette, and visual states. Bind data and signals in the controller. Keep gameplay, transactions, and persistence with their current owners. Use the existing title, HUD, menu, inventory, and Training Ground state paths.
+
+Give meaningful controls a visible label or accessibility name and expose essential information through text or a recognizable indicator as well as color. Preserve keyboard traversal, visible focus, pointer handling, scroll behavior, confirm and cancel actions, and return of focus after modals. Check that overlays and tooltips route input correctly and that disabled actions and empty or error states read clearly.
+
+Reproduce the baseline case where possible. Verify every affected route in the running game or editor, including keyboard and mouse operation, closing and reopening, and normal and compact window sizes. For visual acceptance, use Godot 4.7 Forward+ and the project pointer policy. Run focused fixtures when they cover the changed behavior and check logs as well as exit codes.
+
+Update the owning guide and documentation changelog. Report the routes, interaction modes, and rendering conditions actually checked, plus any unverified behavior.
+'''

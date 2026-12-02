@@ -143,7 +143,7 @@ func _run() -> void:
 	_check_native_record_transactions()
 	await _check_physical_card_controls()
 	await _check_inventory_sounds()
-	print("Godot_RPG_Game inventory revision: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game inventory revision: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 func _weapon(id: String, label: String, stamina: int) -> Dictionary:

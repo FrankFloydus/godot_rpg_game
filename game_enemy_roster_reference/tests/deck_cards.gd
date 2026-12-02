@@ -58,7 +58,7 @@ func _run() -> void:
 	_check(is_equal_approx(Engine.time_scale, 1.0), "Leaving the scene restores world time")
 	_check_buffs()
 	_cleanup()
-	print("Godot_RPG_Game cards: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game cards: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures else 0)
 
 

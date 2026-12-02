@@ -31,7 +31,7 @@ func _run() -> void:
 	if _check(NavigationServer3D.map_get_iteration_id(map) > 0, "The open arena has a working navigation mesh"):
 		await _check_pursuit(arena, map)
 	arena.free()
-	print("Godot_RPG_Game ranged retreat: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game ranged retreat: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

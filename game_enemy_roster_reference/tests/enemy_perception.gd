@@ -27,7 +27,7 @@ func _run() -> void:
 	await _check_around_a_wall()
 	_game.free()
 	await _ticks(2)
-	print("Godot_RPG_Game enemy vision: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game enemy vision: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

@@ -2,7 +2,7 @@
 
 ## Verified workspace
 
-The Git root is `Godot_RPG_Game/`. The structural commit `383edd7` wraps the old committed tree under `game/` with the previous `main` commit as its parent. The existing remote and history are retained. The workspace snapshot belongs on `codex/workspace-root`. A laptop can clone it directly from the local repository when reachable, or from the remote after the branch and its LFS objects are published.
+The Git root is `godot_rpg_game/`. The structural commit `383edd7` wraps the old committed tree under `game/` with the previous `main` commit as its parent. The existing remote and history are retained. The workspace snapshot belongs on `codex/workspace-root`. A laptop can clone it directly from the local repository when reachable, or from the remote after the branch and its LFS objects are published.
 
 The active runtime and the reference project have distinct project and data directory names. The launcher icon is [the blue shield and steel sword](../../game/project_icon.png). The [portable setup](portable-setup.md) records where to transfer checkpoints. The [Blender setup](../../dependencies/blender/README.md) records pinned addon sources and the licensed components installed separately.
 
@@ -38,11 +38,11 @@ The safe candidates for removal from operational guidance are the old workstatio
 
 ## Codex workflows
 
-Keep workspace structure and requirements in [AGENTS.md](../../AGENTS.md). Keep authored values, source paths, intentional exceptions, and evidence in the owning project guide. The [Godot_RPG_Game plugin and repository skill discovery](../../codex/README.md) distribute five workflows from a single maintained copy. Record changes to these procedures in the [documentation changelog](../CHANGELOG.md).
+Keep workspace structure and requirements in [AGENTS.md](../../AGENTS.md). Keep authored values, source paths, intentional exceptions, and evidence in the owning project guide. The [godot_rpg_game plugin and repository skill discovery](../../codex/README.md) distribute five workflows from a single maintained copy. Record changes to these procedures in the [documentation changelog](../CHANGELOG.md).
 
 | Workflow | Status | Scope |
 | --- | --- | --- |
-| Godot_RPG_Game texturing | Available | Use the approved texture style and asset images, preserve accepted color, and verify UVs, texture reprojection, and exported maps. |
+| godot_rpg_game texturing | Available | Use the approved texture style and asset images, preserve accepted color, and verify UVs, texture reprojection, and exported maps. |
 | Creature rigging | Available | Reuse the humanoid template where suitable and verify the deform skeleton, controls, bends, grips, sockets, and export for the asset's anatomy. |
 | Blender animation | Available | Verify contacts, timing, cloth, and sockets in Blender and compare evaluated poses with Godot after export. |
 | Workbench and gameplay authoring | Available | Trace Effect Items, cards, ability delivery and presentation, and owner bindings through edit, save, reload, and runtime validation. |

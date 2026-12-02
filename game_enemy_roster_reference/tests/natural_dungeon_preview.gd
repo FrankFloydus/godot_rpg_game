@@ -38,7 +38,7 @@ func _run() -> void:
 		await _check_biome(biome)
 	_preview.free()
 	await _ticks(2)
-	print("Godot_RPG_Game Natural Expeditions: %d checks, %d failures" % [_checks, _errors])
+	print("godot_rpg_game Natural Expeditions: %d checks, %d failures" % [_checks, _errors])
 	quit(0 if _errors == 0 else 1)
 
 

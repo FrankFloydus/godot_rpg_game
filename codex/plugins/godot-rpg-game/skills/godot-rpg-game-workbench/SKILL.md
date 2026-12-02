@@ -1,11 +1,11 @@
 ---
 name: godot-rpg-game-workbench
-description: Create or change Godot_RPG_Game abilities, deliveries, projectiles, cues, Magic Effects, Effect Items, cards, and equipment links, or work on any RPG Workbench tool, form, preview, simulator, validation, or save workflow. Use for both authoring gameplay records and changing the Godot editor addon.
+description: Create or change godot_rpg_game abilities, deliveries, projectiles, cues, Magic Effects, Effect Items, cards, and equipment links, or work on any RPG Workbench tool, form, preview, simulator, validation, or save workflow. Use for both authoring gameplay records and changing the Godot editor addon.
 ---
 
-# Godot_RPG_Game Workbench
+# godot_rpg_game Workbench
 
-Run `git rev-parse --show-toplevel` from the Godot_RPG_Game checkout. If the current directory is elsewhere, use `git -C <workspace> rev-parse --show-toplevel`. Resolve every filesystem path below from that Git root, including when this skill is loaded from a plugin cache. Confirm `game/project.godot` and `docs/workbench/workbench-and-data.md` exist there. The active Godot project is `game/`, so `res://` starts there.
+Run `git rev-parse --show-toplevel` from the godot_rpg_game checkout. If the current directory is elsewhere, use `git -C <workspace> rev-parse --show-toplevel`. Resolve every filesystem path below from that Git root, including when this skill is loaded from a plugin cache. Confirm `game/project.godot` and `docs/workbench/workbench-and-data.md` exist there. The active Godot project is `game/`, so `res://` starts there.
 
 Read `AGENTS.md` and the relevant sections of `docs/workbench/workbench-and-data.md`. For Resource contracts read `docs/workbench/resource-schemas.md`. For addon work read `docs/workbench/addon-guide.md`. Follow `docs/ai/enemy-authoring.md` or `docs/combat/combat-and-player.md` for the actor, clip, socket, and gameplay side of a change.
 

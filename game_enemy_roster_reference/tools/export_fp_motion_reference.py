@@ -122,7 +122,7 @@ def sample_bundle(config, staging):
         write_json(folder / "manifest.json", {
             "format": "vermintide_analytical_motion_reference",
             "version": 1,
-            "purpose": "Isolated motion reference for Godot_RPG_Game authoring.",
+            "purpose": "Isolated motion reference for godot_rpg_game authoring.",
             "capture": {
                 "clip": clip_info,
                 "model": {"resource": str(model_path)},

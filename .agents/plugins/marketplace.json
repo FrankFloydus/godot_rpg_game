@@ -1,7 +1,7 @@
 {
   "name": "godot-rpg-game-local",
   "interface": {
-    "displayName": "Godot_RPG_Game"
+    "displayName": "godot_rpg_game"
   },
   "plugins": [
     {

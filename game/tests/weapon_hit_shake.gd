@@ -434,5 +434,5 @@ func _check(condition: bool, description: String) -> bool:
 
 
 func _finish() -> void:
-	print("Godot_RPG_Game weapon hit shake: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game weapon hit shake: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)

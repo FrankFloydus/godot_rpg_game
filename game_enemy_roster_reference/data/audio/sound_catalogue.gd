@@ -1,6 +1,6 @@
 class_name RPGSoundCatalogue
 extends Resource
-## The sound assignments for Godot_RPG_Game. Each inspector entry can contain several audio files.
+## The sound assignments for godot_rpg_game. Each inspector entry can contain several audio files.
 
 const SoundCue = preload("res://data/audio/sound_cue.gd")
 

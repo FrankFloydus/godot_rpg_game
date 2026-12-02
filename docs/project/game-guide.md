@@ -1,8 +1,8 @@
-# Godot_RPG_Game agent guide
+# godot_rpg_game agent guide
 
 ## Start here
 
-Godot_RPG_Game is a first-person dark fantasy action RPG built with Godot 4.7 and GDScript. Players manage their characters in Cinderhold Refuge and test combat in the Training Ground. Both locations use the same player, grid inventory, and equipment systems.
+godot_rpg_game is a first-person dark fantasy action RPG built with Godot 4.7 and GDScript. Players manage their characters in Cinderhold Refuge and test combat in the Training Ground. Both locations use the same player, grid inventory, and equipment systems.
 
 The project root contains [project.godot](../../game/project.godot). [scenes/game/main.tscn](../../game/scenes/game/main.tscn) composes the game and [scenes/game/main.gd](../../game/scenes/game/main.gd) coordinates session transitions. Work in this tree and identify the affected owner before editing. Start from the [workspace AGENTS.md](../../AGENTS.md). Open the domain guide listed below for each affected owner.
 
@@ -12,7 +12,7 @@ The active roster starts at ID 57 with the Boneworn Magus, a ranged caster avail
 
 ## ImageGen concept art
 
-**For Godot_RPG_Game image generation or edits, pass the relevant files from the relevant [source_assets](../../source_assets/) owner as actual ImageGen image inputs.** Resolve the file paths and pass them through `referenced_image_paths`. In the prompt, say which image governs the design, pose, or texture. For a revision, also attach the current image as the edit target and describe the area to change.
+**For godot_rpg_game image generation or edits, pass the relevant files from the relevant [source_assets](../../source_assets/) owner as actual ImageGen image inputs.** Resolve the file paths and pass them through `referenced_image_paths`. In the prompt, say which image governs the design, pose, or texture. For a revision, also attach the current image as the edit target and describe the area to change.
 
 | ImageGen input | What to use it for |
 | --- | --- |
@@ -24,7 +24,7 @@ Use the [upscaled Magus views](../../source_assets/creatures/races/boneworn/vari
 
 ### Rendering and materials
 
-- Aim for the look of an original **2011 Skyrim-era real-time game asset**. Use natural proportions, a readable mid-poly silhouette, and modest facets at joints, folds, and contours. Keep Godot_RPG_Game designs original.
+- Aim for the look of an original **2011 Skyrim-era real-time game asset**. Use natural proportions, a readable mid-poly silhouette, and modest facets at joints, folds, and contours. Keep godot_rpg_game designs original.
 - Put most surface detail in a coarse, photo-derived diffuse texture. Establish broad material colors first, add medium-sized variations where surfaces rub or collect grime, then apply subdued grain. Keep bone wear, chipped paint, stained cloth, and metal oxidation localized. Use shallow normal detail and restrained highlights. Exclude painterly strokes, glossy photoreal finishes, and fine simulated fibers.
 - Use one neutral key light and simple ambient fill. Keep dark material midtones visible at gameplay distance and confine pale wear to selected edges and patches. For environments, use a wide, eye-level gameplay view with clear access routes and ordinary raster lighting. Exclude cinematic grading, depth of field, and volumetric effects from asset plates.
 

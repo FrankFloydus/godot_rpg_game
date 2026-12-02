@@ -1,13 +1,13 @@
 ---
 name: godot-rpg-game-textures
-description: Author and validate Godot_RPG_Game mesh repairs, UV layouts, texture atlases, and material maps. Use for texture reference selection, anatomical unwrapping, preserving an approved appearance on revised UVs, native-resolution baking, and Blender-to-Godot texture handoffs.
+description: Author and validate godot_rpg_game mesh repairs, UV layouts, texture atlases, and material maps. Use for texture reference selection, anatomical unwrapping, preserving an approved appearance on revised UVs, native-resolution baking, and Blender-to-Godot texture handoffs.
 ---
 
-# Godot_RPG_Game textures and UVs
+# godot_rpg_game textures and UVs
 
 ## Locate the project and source
 
-Run `git rev-parse --show-toplevel` from the active Godot_RPG_Game workspace. If the task started elsewhere, use `git -C "<known workspace path>" rev-parse --show-toplevel`. Resolve repository paths below from that Git root, including when this skill is loaded from a plugin cache or a repository shim. Confirm the root contains `game/project.godot`, `source_assets/`, and `docs/art/uv-and-texture-authoring.md`.
+Run `git rev-parse --show-toplevel` from the active godot_rpg_game workspace. If the task started elsewhere, use `git -C "<known workspace path>" rev-parse --show-toplevel`. Resolve repository paths below from that Git root, including when this skill is loaded from a plugin cache or a repository shim. Confirm the root contains `game/project.godot`, `source_assets/`, and `docs/art/uv-and-texture-authoring.md`.
 
 Read root `AGENTS.md`, `docs/art/uv-and-texture-authoring.md`, and `texture_style_references/README.md`. Consult `docs/art/model-catalogue.md` for current source and published asset paths. Read `docs/art/world-and-assets.md` if publishing a runtime asset or changing a material, socket, or import contract.
 

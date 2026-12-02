@@ -1,9 +1,9 @@
 ---
 name: godot-rpg-game-rigging
-description: Build, adapt, repair, and verify native Blender rigs for Godot_RPG_Game creatures. Use for humanoid template reuse or nonhumanoid rigs, deform bones and weights, IK and FK controls, hand and prop grips, knee and foot articulation, or a rigged model handoff to Godot.
+description: Build, adapt, repair, and verify native Blender rigs for godot_rpg_game creatures. Use for humanoid template reuse or nonhumanoid rigs, deform bones and weights, IK and FK controls, hand and prop grips, knee and foot articulation, or a rigged model handoff to Godot.
 ---
 
-# Godot_RPG_Game rigging
+# godot_rpg_game rigging
 
 ## Find the source
 

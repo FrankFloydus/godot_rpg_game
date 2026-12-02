@@ -1,4 +1,4 @@
-# Godot_RPG_Game source assets
+# godot_rpg_game source assets
 
 This directory holds editable art and its inputs. Keep the published Godot models, runtime textures, materials, `.uid` files, and `.import` settings under their owners in [`game/`](../game/). Publish through the [GLB workflow](../docs/art/world-and-assets.md#publish-creature-and-equipment-glbs).
 

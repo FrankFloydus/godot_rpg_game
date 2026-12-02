@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cvlu6ckk5h4ev" path="res://scenes/locations/hub/hub.tscn" id="10_hub"]
 [ext_resource type="PackedScene" path="res://scenes/ui/cards/card_interface.tscn" id="11_cards"]
 
-[node name="Godot_RPG_Game" type="Node3D" unique_id=387488174]
+[node name="godot_rpg_game" type="Node3D" unique_id=387488174]
 script = ExtResource("1")
 
 [node name="ActiveWorld" type="Node3D" parent="." unique_id=1907589056]

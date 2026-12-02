@@ -55,7 +55,7 @@ func _run() -> void:
 		for filename in DirAccess.get_files_at(_save_path):
 			DirAccess.remove_absolute(_save_path.path_join(filename))
 		DirAccess.remove_absolute(_save_path)
-	print("Godot_RPG_Game Training Ground: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game Training Ground: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 

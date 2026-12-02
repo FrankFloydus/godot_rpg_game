@@ -16,7 +16,7 @@ func _enter_tree() -> void:
 	add_inspector_plugin(_inspector)
 	_button = Button.new()
 	_button.text = "Workbench"
-	_button.tooltip_text = "Open the Godot_RPG_Game data workbench"
+	_button.tooltip_text = "Open the godot_rpg_game data workbench"
 	_button.pressed.connect(open_workbench)
 	add_control_to_container(CONTAINER_TOOLBAR, _button)
 	add_tool_menu_item("RPG Workbench", open_workbench)

@@ -1,2 +1,34 @@
 [plugins."godot-rpg-game@godot-rpg-game-local"]
 enabled = true
+
+[agents.rpg_animation]
+description = "Authors and reviews Blender character Actions, key poses, locomotion, hand and prop contact, casts, reactions, and animation publishing."
+config_file = "../codex/agents/custom/rpg_animation.toml"
+
+[agents.rpg_cpp_gdextension]
+description = "Diagnoses and implements measured C++ performance improvements and Godot 4.7 GDExtension changes for godot_rpg_game, including native ABI, threading, lifetimes, and runtime verification."
+config_file = "../codex/agents/custom/rpg_cpp_gdextension.toml"
+
+[agents.rpg_gdscript_plugins]
+description = "Own Godot GDScript implementation, reusable gameplay and tool scripting, and editor plugin integration, registration, and lifecycle."
+config_file = "../codex/agents/custom/rpg_gdscript_plugins.toml"
+
+[agents.rpg_generalist]
+description = "Own a cross-system godot_rpg_game task or an investigation whose owner is unclear. Trace, implement, and verify changes across runtime, gameplay and services, Workbench, and Blender-to-Godot handoffs."
+config_file = "../codex/agents/custom/rpg_generalist.toml"
+
+[agents.rpg_godot_ui]
+description = "Implement and verify Godot Control and PackedScene interfaces, shared themes, HUD and menu feedback, and keyboard, mouse, focus, and accessibility behavior in godot_rpg_game."
+config_file = "../codex/agents/custom/rpg_godot_ui.toml"
+
+[agents.rpg_rigging]
+description = "Builds, repairs, and verifies native Blender creature rigs for godot_rpg_game, including anatomy, deform binds and weights, IK and FK controls, and game handoffs."
+config_file = "../codex/agents/custom/rpg_rigging.toml"
+
+[agents.rpg_vfx]
+description = "Authors and reviews Godot RPG visual effects, including GPU particles, beams, projectiles, impacts, smoke, and first-person rendering."
+config_file = "../codex/agents/custom/rpg_vfx.toml"
+
+[agents.rpg_workbench]
+description = "Own RPG Workbench authoring, designer-facing editors, and persistence for abilities, effects, cards, enemy bindings, equipment, and other gameplay records."
+config_file = "../codex/agents/custom/rpg_workbench.toml"

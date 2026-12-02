@@ -70,7 +70,7 @@ func _run() -> void:
 		"A deferred strike cannot leave a transient effect after its world has been released")
 	_game.free()
 	await process_frame
-	print("Godot_RPG_Game combat impact: %d checks, %d failures" % [_checks, _failures])
+	print("godot_rpg_game combat impact: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
 
