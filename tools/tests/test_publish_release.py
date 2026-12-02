@@ -214,5 +214,24 @@ class VersionTests(unittest.TestCase):
                     publish_release.next_version(version)
 
 
+class ReleaseVerificationTests(unittest.TestCase):
+    def test_verifies_uploaded_asset_with_windows_release_notes(self):
+        commit = "1" * 40
+        digest = "2" * 64
+        release = {
+            "body": f"Source commit `{commit}`.\r\n\r\nZIP SHA-256 `{digest}`.\r\n",
+            "assets": [{
+                "name": "godot_rpg_game-0.0.1.zip",
+                "state": "uploaded",
+                "size": 1981506029,
+                "digest": f"sha256:{digest}",
+            }],
+        }
+
+        self.assertTrue(publish_release.verify_asset(release, "0.0.1", commit))
+        release["assets"][0]["digest"] = "sha256:" + "3" * 64
+        self.assertFalse(publish_release.verify_asset(release, "0.0.1", commit))
+
+
 if __name__ == "__main__":
     unittest.main()

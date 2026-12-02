@@ -4,6 +4,10 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-03 00:23:10+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Required isolated Blender profiles for validation and preservation of personal preferences. |
+| 2026-12-03 00:23:10+01:00 | [`docs/project/engineering-and-verification.md`](project/engineering-and-verification.md) | Updated | Documented temporary Blender config and resource directories for validation. |
+| 2026-12-03 00:23:10+01:00 | [`docs/project/releases.md`](project/releases.md) | Updated | Documented release verification for drafts created on either Windows or Linux. |
+| 2026-12-03 00:23:10+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Documented case-inclusive WAV rules for Git LFS checkouts. |
 | 2026-12-03 00:13:16+01:00 | [`source_assets/rig_library/README.md`](../source_assets/rig_library/README.md) | Updated | Recorded the humanoid template version, panel setup, and Blender reopen and append checks. |
 | 2026-12-03 00:10:23+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Required release verification for published code commits and routed UV and creature rig work to their dedicated owners. |
 | 2026-12-03 00:10:23+01:00 | [`codex/README.md`](../codex/README.md) | Updated | Listed the dedicated UV skill and distinguished unwrap from texture and map authoring. |

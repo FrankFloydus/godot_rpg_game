@@ -73,6 +73,7 @@ For independently delegated work, select a [project subagent](codex/agents/READM
 ## Working contracts
 
 - Keep Godot runtime resources inside the active project. Publish meshes as GLB, retain textures and `.uid` and `.import` sidecars beside their published resources, and keep direct Blender import disabled. Work on editable art in the actual visible source scene via Blender MCP when connected. Protect unsaved edits before switching files.
+- Keep the user's Blender preferences intact during project work. Give separate automated or factory-startup processes temporary preferences and cache directories for their own writes. See [save and editor checks](docs/project/engineering-and-verification.md#save-and-editor-checks).
 - For a texture generation request, inspect the [approved style references](texture_style_references/README.md) and use the relevant available images alongside the asset's own references. Follow the [texture guide](docs/art/uv-and-texture-authoring.md).
 - Put tunable gameplay data in the owning Resource and use its Workbench route. Preserve authored IDs, persistent saves, scene interfaces, and existing addon contracts.
 - Use repository-relative documentation links. Keep external research and scratch output optional and machine-local.

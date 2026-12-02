@@ -14,7 +14,7 @@ The [publisher](../../tools/publish_release.py#L38) recognizes GDScript, shaders
 
 ## Verify publication or retry
 
-After a code push to `main`, wait for **Publish project releases** to complete. Confirm the Git tag resolves to the intended commit and the release has a downloadable project ZIP. The job verifies the server-side asset checksum before publishing the draft.
+After a code push to `main`, wait for **Publish project releases** to complete. Confirm the Git tag resolves to the intended commit and the release has a downloadable project ZIP. The job verifies the server-side asset checksum before publishing the draft. It accepts both Windows and Unix line endings in the draft notes so a Windows-built draft can resume from Linux.
 
 If publication is interrupted, rerun the workflow from `main` in Actions or with `gh workflow run publish-release.yml --ref main`. It resumes the latest incomplete version and processes later eligible commits in order. Review the failing log when size, LFS, Git tags, or permissions require attention. Keep existing published tags and assets intact.
 

@@ -27,6 +27,7 @@ Follow [Blender and Tripo setup](../../dependencies/blender/README.md) for a new
 - The [root `.gitattributes`](../../.gitattributes) normalizes text to LF and routes large models, Godot binary resources, images, fonts, media, native binaries, and DCC files through LFS. `.spp` and `.spsm` cover Painter, `.sbs` and `.sbsar` cover Designer, `.psd` and `.psb` cover Photoshop, and `.uasset` and `.umap` cover Unreal examples. Readable Godot `.tscn`, `.tres`, scripts, and metadata keep normal diffs. [Godot version control](https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html) · [Git LFS tracking](https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-track.adoc)
 - The [root `.gitignore`](../../.gitignore) covers both Godot caches, imported translation binaries, local credentials, hot-reload copies, recovery files, local saves, and build output directories. Version the runtime `.uid` and `.import` sidecars, intentional export presets, and shipped addon libraries. Keep the author's `.blend1` files local.
 - LFS rules apply when files enter the index. The earlier committed history retains its original objects. Review a release commit in a fresh clone after pushing its LFS objects. The [project audit](project-audit.md) records the current publication boundary.
+- The WAV LFS pattern covers both uppercase and lowercase extensions so case-sensitive clones hydrate the same audio as Windows.
 
 ## Optional authoring and research
 

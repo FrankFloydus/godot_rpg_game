@@ -90,6 +90,7 @@ For inventory, procedural layout, progression, and world materials, verify the l
 ### Save and editor checks
 
 - Use scratch saves and isolated authoring fixtures for destructive or persistent trials. Never point a fixture at the user's live slot directory.
+- Launch Blender validation sessions with temporary `BLENDER_USER_CONFIG` and `BLENDER_USER_RESOURCES` directories scoped to that process. Use a disposable startup profile for factory tests. Keep factory resets and preference saves away from the personal profile. Confirm the normal Blender session and any unsaved scene are preserved.
 - Verify old data when changing a schema. Exercise load, action, save, reload, and blocked or failed transitions.
 - For exported data, inspect the exact property edited, whether the Workbench marks the intended source dirty, the bytes written by **Save**, the reloaded record, and the in-game observation. Respect timing or restart requirements of the owning system.
 - For runtime asset edits, re-export the authored model, preserve its `.import` settings and dependent scene paths, and reimport the checked-in GLB. Verify portability from a clean Godot cache with Blender import disabled.

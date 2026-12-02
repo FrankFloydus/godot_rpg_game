@@ -140,7 +140,7 @@ def uploaded_asset(release: dict, version: str) -> dict | None:
 
 
 def verify_asset(release: dict, version: str, commit: str) -> bool:
-    notes = release.get("body") or ""
+    notes = (release.get("body") or "").replace("\r\n", "\n")
     digest = re.search(r"^ZIP SHA-256 `([a-f0-9]{64})`\.$", notes, re.MULTILINE)
     asset = uploaded_asset(release, version)
     return bool(
