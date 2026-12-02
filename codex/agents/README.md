@@ -8,6 +8,7 @@ The [project config](../../.codex/config.toml) registers each canonical TOML und
 | [`rpg_vfx`](custom/rpg_vfx.toml) | GPU particles, effect shaders, projectile presentation, beams, smoke, and first-person VFX. |
 | [`rpg_animation`](custom/rpg_animation.toml) | Blender poses, Actions, locomotion, and animated sockets through Godot import. |
 | [`rpg_rigging`](custom/rpg_rigging.toml) | Armatures, weights, deform chains, IK/FK, props and validated rig exports. |
+| [`rpg_uv`](custom/rpg_uv.toml) | Anatomy-aware seams, UV charts, texel density, packing, distortion, and evaluation of automatic unwrap. |
 | [`rpg_workbench`](custom/rpg_workbench.toml) | Designer workflows, data definitions, editors, simulation, and authoring persistence. |
 | [`rpg_cpp_gdextension`](custom/rpg_cpp_gdextension.toml) | Native Godot extensions, ABI, resource and thread lifetimes, and C++ performance. |
 | [`rpg_gdscript_plugins`](custom/rpg_gdscript_plugins.toml) | Typed GDScript, runtime systems, editor plugins, and their entry points and lifecycle. |

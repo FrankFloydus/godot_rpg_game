@@ -111,4 +111,4 @@ These guides use compact repository and scoped instructions backed by linked ref
 1. Review the complete staged change set for the authorized scope. Check for user-specific saves, logs, credentials, copied reference materials, generated import caches, and temporary native libraries.
 2. Run the relevant tests against the final inputs. Review the changed docs alongside the code. When Git is available, use git diff --check for changed text and git diff --cached --check for the staged text in scope.
 3. Preserve required addon notices and runtime binaries. Verify a clean checkout when publishing or altering import/build dependencies. Keep original user resources when reproducing persistence failures.
-4. Push only to the requested remote and branch and verify the published ref. Record concrete limitations, exact test commands when useful, and any verification that could not run.
+4. Push only to the requested remote and branch and verify the published ref. For code commits on `main`, verify the [release tag and project ZIP](releases.md). Record concrete limitations, exact test commands when useful, and any verification that could not run.

@@ -38,11 +38,12 @@ The safe candidates for removal from operational guidance are the old workstatio
 
 ## Codex workflows
 
-Keep workspace structure and requirements in [AGENTS.md](../../AGENTS.md). Keep authored values, source paths, intentional exceptions, and evidence in the owning project guide. The [godot_rpg_game plugin and repository skill discovery](../../codex/README.md) distribute five workflows from a single maintained copy. Record changes to these procedures in the [documentation changelog](../CHANGELOG.md).
+Keep workspace structure and requirements in [AGENTS.md](../../AGENTS.md). Keep authored values, source paths, intentional exceptions, and evidence in the owning project guide. The [godot_rpg_game plugin and repository skill discovery](../../codex/README.md) distribute six workflows from a single maintained copy. Record changes to these procedures in the [documentation changelog](../CHANGELOG.md).
 
 | Workflow | Status | Scope |
 | --- | --- | --- |
 | godot_rpg_game texturing | Available | Use the approved texture style and asset images, preserve accepted color, and verify UVs, texture reprojection, and exported maps. |
+| UV layouts and automatic unwrap evaluation | Available | Use anatomical seams, measured chart distortion and density, packing checks, and exact export read-back. |
 | Creature rigging | Available | Reuse the humanoid template where suitable and verify the deform skeleton, controls, bends, grips, sockets, and export for the asset's anatomy. |
 | Blender animation | Available | Verify contacts, timing, cloth, and sockets in Blender and compare evaluated poses with Godot after export. |
 | Workbench and gameplay authoring | Available | Trace Effect Items, cards, ability delivery and presentation, and owner bindings through edit, save, reload, and runtime validation. |

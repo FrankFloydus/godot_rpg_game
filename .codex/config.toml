@@ -32,3 +32,7 @@ config_file = "../codex/agents/custom/rpg_vfx.toml"
 [agents.rpg_workbench]
 description = "Own RPG Workbench authoring, designer-facing editors, and persistence for abilities, effects, cards, enemy bindings, equipment, and other gameplay records."
 config_file = "../codex/agents/custom/rpg_workbench.toml"
+
+[agents.rpg_uv]
+description = "Authors and audits Blender UV layouts for godot_rpg_game, including anatomy-aware seams, distortion, texel density, atlas packing, unwrap evaluation, and export read-back."
+config_file = "../codex/agents/custom/rpg_uv.toml"

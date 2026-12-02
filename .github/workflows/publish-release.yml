@@ -1,0 +1,36 @@
+name: Publish project releases
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-releases-main
+  queue: max
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the current main history
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Initialize Git LFS
+        run: git lfs install --local
+      - name: Verify the release tool
+        run: python3 -B -m unittest discover -s tools/tests -v
+      - name: Publish pending code commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_REPOSITORY: ${{ github.repository }}
+        run: >-
+          python3 tools/publish_release.py
+          --repo "$RELEASE_REPOSITORY"
+          --baseline 775e91a47cc9fbcd2452309d4582550092909a64

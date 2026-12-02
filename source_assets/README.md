@@ -2,13 +2,17 @@
 
 This directory holds editable art and its inputs. Keep the published Godot models, runtime textures, materials, `.uid` files, and `.import` settings under their owners in [`game/`](../game/). Publish through the [GLB workflow](../docs/art/world-and-assets.md#publish-creature-and-equipment-glbs).
 
+## Shared rigs
+
+Use the [rig library](rig_library/README.md) to choose a reusable template by creature family. Append the humanoid template for standard bipeds and fit the copy in the character's own source file. The Boneworn source remains the worked anatomy and weighting reference.
+
 ## Creature sources
 
 Put each race under `creatures/races/<race>/`. Use `base_race/` for the shared body, rig, and textures. Give each character or creature variant its own folder under `variants/`. The folder name uses the catalogued race name **Boneworn**. The base Blender file retains its existing `boneworm_2.0.blend` filename.
 
 | Source | Contents |
 | --- | --- |
-| [Boneworn base race](creatures/races/boneworn/base_race/) | Shared humanoid Blender rig, working textures, and the [FBX handoff](creatures/races/boneworn/base_race/handoff/) with its 4K maps. Keep the handoff files together so the FBXs resolve the diffuse. |
+| [Boneworn base race](creatures/races/boneworn/base_race/) | Original weighted Boneworn Blender source, working textures, and the [FBX handoff](creatures/races/boneworn/base_race/handoff/) with its 4K maps. Keep the handoff files together so the FBXs resolve the diffuse. |
 | [Magus variant](creatures/races/boneworn/variants/magus/) | Body and staff Blender files, original mesh exports, [reference views](creatures/races/boneworn/variants/magus/references/), and [Substance Painter inputs](creatures/races/boneworn/variants/magus/substance/). The A-pose FBX, its `.fbm` companion, and ID map belong together. |
 | [Pre-reset creatures](archive/pre_reset/creatures/) | Archived editable rigs and source maps for the [reference roster](../game_enemy_roster_reference/MODEL_CATALOGUE.md). |
 

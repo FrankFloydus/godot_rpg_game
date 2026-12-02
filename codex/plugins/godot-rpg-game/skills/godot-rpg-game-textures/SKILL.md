@@ -1,6 +1,6 @@
 ---
 name: godot-rpg-game-textures
-description: Author and validate godot_rpg_game mesh repairs, UV layouts, texture atlases, and material maps. Use for texture reference selection, anatomical unwrapping, preserving an approved appearance on revised UVs, native-resolution baking, and Blender-to-Godot texture handoffs.
+description: Author and validate godot_rpg_game texture atlases and material maps. Use for texture reference selection, preserving an approved appearance on revised UVs, native-resolution baking, and Blender-to-Godot texture handoffs.
 ---
 
 # godot_rpg_game textures and UVs
@@ -10,6 +10,8 @@ description: Author and validate godot_rpg_game mesh repairs, UV layouts, textur
 Run `git rev-parse --show-toplevel` from the active godot_rpg_game workspace. If the task started elsewhere, use `git -C "<known workspace path>" rev-parse --show-toplevel`. Resolve repository paths below from that Git root, including when this skill is loaded from a plugin cache or a repository shim. Confirm the root contains `game/project.godot`, `source_assets/`, and `docs/art/uv-and-texture-authoring.md`.
 
 Read root `AGENTS.md`, `docs/art/uv-and-texture-authoring.md`, and `texture_style_references/README.md`. Consult `docs/art/model-catalogue.md` for current source and published asset paths. Read `docs/art/world-and-assets.md` if publishing a runtime asset or changing a material, socket, or import contract.
+
+Use `$godot-rpg-game-uv` for primary seam placement, layout, and packing. Coordinate revisions through the same asset owner when a new layout needs texture reprojection.
 
 Work on the actual editable source owned by the asset in `source_assets/`. Confirm the file is open in the user's visible Blender window, protect unrelated unsaved edits, and use Blender MCP when connected. Perform edits and visual comparisons in that scene. Identify the approved appearance, reported region, UV set, resolution, materials, maps, format and expected geometry or rig changes before choosing a workflow.
 

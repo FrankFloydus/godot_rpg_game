@@ -4,6 +4,26 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-03 00:13:16+01:00 | [`source_assets/rig_library/README.md`](../source_assets/rig_library/README.md) | Updated | Recorded the humanoid template version, panel setup, and Blender reopen and append checks. |
+| 2026-12-03 00:10:23+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Required release verification for published code commits and routed UV and creature rig work to their dedicated owners. |
+| 2026-12-03 00:10:23+01:00 | [`codex/README.md`](../codex/README.md) | Updated | Listed the dedicated UV skill and distinguished unwrap from texture and map authoring. |
+| 2026-12-03 00:10:23+01:00 | [`codex/agents/README.md`](../codex/agents/README.md) | Updated | Listed the dedicated UV specialist and its scope. |
+| 2026-12-03 00:10:23+01:00 | [`codex/agents/custom/rpg_uv.toml`](../codex/agents/custom/rpg_uv.toml) | Added | Defined the specialist for Blender UV seams, measurable atlas quality, and automation evaluation. |
+| 2026-12-03 00:10:23+01:00 | [`codex/agents/custom/rpg_rigging.toml`](../codex/agents/custom/rpg_rigging.toml) | Updated | Made the shared Humanoid Rig collection the starting point for standard humanoids. |
+| 2026-12-03 00:10:23+01:00 | [`.agents/skills/godot-rpg-game-uv/SKILL.md`](../.agents/skills/godot-rpg-game-uv/SKILL.md) | Added | Registered the UV skill for direct checkout discovery. |
+| 2026-12-03 00:10:23+01:00 | [`.agents/skills/godot-rpg-game-textures/SKILL.md`](../.agents/skills/godot-rpg-game-textures/SKILL.md) | Updated | Updated texture skill discovery to route unwrap and packing to the UV specialist. |
+| 2026-12-03 00:10:23+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-uv/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-uv/SKILL.md) | Added | Captured anatomy-aware seams, Boneworn lessons, UVPackmaster packing, and exact export verification. |
+| 2026-12-03 00:10:23+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-uv/references/unwrap-methods-and-automation.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-uv/references/unwrap-methods-and-automation.md) | Added | Documented primary unwrap papers, upstream implementations, and comparable metrics for automatic candidates. |
+| 2026-12-03 00:10:23+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md) | Updated | Routed primary UV layout to the specialist and kept texture transfer and baking with the texture workflow. |
+| 2026-12-03 00:10:23+01:00 | [`codex/plugins/godot-rpg-game/skills/godot-rpg-game-rigging/SKILL.md`](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-rigging/SKILL.md) | Updated | Directed new humanoids to the shared Blender library and added reuse rules for future rig families. |
+| 2026-12-03 00:10:23+01:00 | [`docs/art/humanoid-rigging.md`](art/humanoid-rigging.md) | Updated | Documented append-first rig reuse, bind compatibility, and adapting the template to different proportions. |
+| 2026-12-03 00:10:23+01:00 | [`docs/art/model-catalogue.md`](art/model-catalogue.md) | Updated | Indexed the shared humanoid template alongside the original weighted Boneworn source. |
+| 2026-12-03 00:10:23+01:00 | [`docs/art/uv-and-texture-authoring.md`](art/uv-and-texture-authoring.md) | Updated | Linked the UV skill, specialist profile, and research notes. |
+| 2026-12-03 00:10:23+01:00 | [`docs/project/engineering-and-verification.md`](project/engineering-and-verification.md) | Updated | Added the release tag and archive verification to publishing checks. |
+| 2026-12-03 00:10:23+01:00 | [`docs/project/project-audit.md`](project/project-audit.md) | Updated | Recorded the available UV authoring and automation-evaluation workflow. |
+| 2026-12-03 00:10:23+01:00 | [`docs/project/releases.md`](project/releases.md) | Added | Documented eligible code commits, sequential version tags, hydrated release ZIPs, verification and recovery. |
+| 2026-12-03 00:10:23+01:00 | [`source_assets/README.md`](../source_assets/README.md) | Updated | Routed creature rigging to the shared library and identified the original Boneworn authoring source. |
+| 2026-12-03 00:10:23+01:00 | [`source_assets/rig_library/README.md`](../source_assets/rig_library/README.md) | Added | Indexed rig families and documented append, bind fitting, and verification for standard humanoids. |
 | 2026-12-02 23:53:58+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Updated the clone instructions for the default main branch. |
 | 2026-12-02 23:53:58+01:00 | [`docs/project/project-audit.md`](project/project-audit.md) | Updated | Recorded the workspace snapshot promotion to main by fast-forward. |
 | 2026-12-02 23:52:02+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Recorded the published branch and the GitHub clone command. |

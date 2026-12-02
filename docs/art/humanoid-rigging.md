@@ -2,6 +2,12 @@
 
 Use this guide to build a Blender rig bone by bone, adapt it to a new body, or check a change to an existing rig. Start with the [asset owner's source](../../source_assets/) open in the visible Blender session. Record the current body dimensions, mesh and armature transforms, bind pose, deform names and parents, and any animation or attachments already published. Use the same source scene for edits and pose review. The [Boneworn base rig](../../source_assets/creatures/races/boneworn/base_race/boneworm_2.0.blend) is the worked example. Its **N → Rig Controls** panel is described in the [asset guide](world-and-assets.md#boneworn-base-skeleton-rig).
 
+## Start from a shared rig
+
+For a standard humanoid, start with the [humanoid template in the rig library](../../source_assets/rig_library/README.md). Append its collection into the target source file, align the mesh, and check joint positions, rest axes and the runtime contract before binding. Keep a compatible bind when possible. For different proportions, fit the rig to the target and test retargeting. The Boneworn mesh is the anatomy reference and its rigid weights are specific to its bone islands.
+
+For other body plans, use the matching family template once the rig library has one. Derive the new rig from the actual anatomy and support contacts when adding a family.
+
 ## Fit the deform skeleton
 
 1. Establish units, floor, forward and anatomical sides before placing joints. Apply mesh and armature transforms before binding when building a new rig. On an existing skinned rig, measure bind and animation transforms before applying anything. Use the project height default or the height specified for that character.

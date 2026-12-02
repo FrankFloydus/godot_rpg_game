@@ -21,6 +21,10 @@
 - Use a [versioned execution plan](docs/plans/README.md#keep-a-versioned-plan-when-work-spans-milestones) for migrations, risky changes across owners, or work that spans sessions. Update its milestones and evidence as the work progresses.
 - Record durable architecture choices in the [decision register](docs/decisions/README.md) and link them from their owner guides. Link an earlier decision to its replacement when the contract changes.
 
+## Publish releases for code commits
+
+For each code commit published on `main`, wait for the [release workflow](docs/project/releases.md) to publish its Git tag and hydrated project ZIP. Verify the commit and attached asset as part of handoff. Keep the first two version components and increment the rightmost component unless the project owner calls for a version change.
+
 ## Required documentation maintenance
 
 **Every project change must update its affected documentation in the same change set. Do this automatically, without waiting for a request. Apply this across the workspace, including delegated work.**
@@ -44,7 +48,7 @@ For authoring on a new machine, run the applicable steps in [Blender and Tripo s
 | Game layout, project conventions, and editor entry points | [Game guide](docs/project/game-guide.md), [engineering and verification](docs/project/engineering-and-verification.md) |
 | Launch, import, port to another computer, or run checks | [Laptop setup and Git LFS](docs/project/portable-setup.md), [test fixtures](docs/project/test-fixtures.md) |
 | Runtime services, reusable components, and published assets | [Runtime scripts](docs/project/runtime-scripts.md), [shared assets](docs/project/shared-assets.md) |
-| Creature rigs, UVs and texturing, and model publishing | [Humanoid rigging](docs/art/humanoid-rigging.md), [UV and texture authoring](docs/art/uv-and-texture-authoring.md), [world and assets](docs/art/world-and-assets.md), [model catalogue](docs/art/model-catalogue.md) |
+| Creature rigs, UVs and texturing, and model publishing | [Rig library](source_assets/rig_library/README.md), [humanoid rigging](docs/art/humanoid-rigging.md), [UV and texture authoring](docs/art/uv-and-texture-authoring.md), [world and assets](docs/art/world-and-assets.md), [model catalogue](docs/art/model-catalogue.md) |
 | Register a creature, tune its AI, or rebuild the native addon | [Enemy authoring](docs/ai/enemy-authoring.md), [godot_rpg_game enemy AI](docs/ai/rpg-enemy-ai.md), [native addon guide](docs/ai/native-addon-guide.md) |
 | Player controls, combat, weapons, and animation | [Combat and player](docs/combat/combat-and-player.md), [player scenes](docs/combat/player-scenes.md), [shared combat](docs/combat/shared-combat.md), [weapon motion](docs/combat/weapon-motion-reference.md) |
 | Workbench, abilities, effects, and loot | [Workbench and data](docs/workbench/workbench-and-data.md), [Workbench addon](docs/workbench/addon-guide.md), [resource schemas](docs/workbench/resource-schemas.md) |
@@ -57,7 +61,8 @@ For authoring on a new machine, run the applicable steps in [Blender and Tripo s
 
 | Request | Skill |
 | --- | --- |
-| UVs, textures, bakes, or material maps | [`$godot-rpg-game-textures`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md) |
+| UV seams, unwrap, atlas packing, or UV quality and automation | [`$godot-rpg-game-uv`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-uv/SKILL.md) |
+| Textures, reprojection, bakes, or material maps | [`$godot-rpg-game-textures`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md) |
 | Creature or humanoid rigs, weight painting, IK/FK, or deform export | [`$godot-rpg-game-rigging`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-rigging/SKILL.md) |
 | Blender Actions, poses, locomotion, casts, reactions, or animation publishing | [`$godot-rpg-game-blender-animation`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-blender-animation/SKILL.md) |
 | In-world VFX, GPU particles, beams, smoke, and impact presentation | [`$godot-rpg-game-vfx`](codex/plugins/godot-rpg-game/skills/godot-rpg-game-vfx/SKILL.md) |

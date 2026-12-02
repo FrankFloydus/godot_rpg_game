@@ -2,6 +2,8 @@
 
 Use this guide to repair a mesh, unwrap or repack a textured asset, or publish a new set of maps. Keep the rig and editable art with the owner in [`source_assets`](../../source_assets/README.md). Use the actual source open in the user's visible Blender window for edits and pose checks. Record the approved appearance, problem angles, output format, atlas resolution, maps, material slots, scale, and whether the task preserves the geometry or changes it. Follow the [world and assets guide](world-and-assets.md#publish-creature-and-equipment-glbs) for the Godot publish step.
 
+Use the [dedicated UV skill](../../codex/plugins/godot-rpg-game/skills/godot-rpg-game-uv/SKILL.md) and [agent](../../codex/agents/custom/rpg_uv.toml) for seam placement, unwrapping, packing, or UV audit. Route texture synthesis, reprojection and material maps through the texture skill. The [unwrap research notes](../../codex/plugins/godot-rpg-game/skills/godot-rpg-game-uv/references/unwrap-methods-and-automation.md) describe candidate automation and measurable comparisons against approved manual layouts.
+
 ## Repair the surface before unwrapping
 
 1. Inspect the reported area with a neutral solid material, face orientation, the UV checker, and the final textures. Compare these views from the front and at a grazing angle. An apparent hole can come from missing faces, an alpha or culling setting, collapsed UVs, or shading normals. Determine the cause before filling anything.
