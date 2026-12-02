@@ -2,10 +2,10 @@
 
 ## First launch on another Windows computer
 
-The portable workspace is published on [`codex/workspace-root`](https://github.com/FrankFloydus/godot_rpg_game/tree/codex/workspace-root). GitHub opens `main` by default, so select the workspace branch when browsing these files.
+The portable workspace is published on [`main`](https://github.com/FrankFloydus/godot_rpg_game/tree/main), the repository's default branch.
 
 1. Install Git with Git LFS and **Godot 4.7 for Windows x86-64, standard single precision**. Use the console executable in a terminal. If it is outside `PATH`, bind its actual path to a session variable such as `$GodotConsole` and invoke it with `& $GodotConsole`.
-2. Clone with `git clone --branch codex/workspace-root https://github.com/FrankFloydus/godot_rpg_game.git` and open that checkout. Run `git lfs install --local`, `git lfs pull`, and `git lfs fsck` there. Confirm that Git shows the expected branch and that `game/`, `docs/`, `source_assets/`, and `codex/` are present.
+2. Clone with `git clone https://github.com/FrankFloydus/godot_rpg_game.git` and open that checkout. Run `git lfs install --local`, `git lfs pull`, and `git lfs fsck` there. Confirm that Git shows `main` and that `game/`, `docs/`, `source_assets/`, and `codex/` are present.
 3. Import [game/project.godot](../../game/project.godot) in the editor or run the commands below from the workspace. Keep the two Godot projects' user data separate. [Verification guide](engineering-and-verification.md) · [Archived project](../../game_enemy_roster_reference/project.godot)
 
 ```powershell

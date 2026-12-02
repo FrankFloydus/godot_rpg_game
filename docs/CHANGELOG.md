@@ -4,6 +4,8 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-02 23:53:58+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Updated the clone instructions for the default main branch. |
+| 2026-12-02 23:53:58+01:00 | [`docs/project/project-audit.md`](project/project-audit.md) | Updated | Recorded the workspace snapshot promotion to main by fast-forward. |
 | 2026-12-02 23:52:02+01:00 | [`docs/project/portable-setup.md`](project/portable-setup.md) | Updated | Recorded the published branch and the GitHub clone command. |
 | 2026-12-02 23:52:02+01:00 | [`docs/project/project-audit.md`](project/project-audit.md) | Updated | Recorded remote branch, document, and LFS sample verification. |
 | 2026-12-02 23:47:08+01:00 | [`AGENTS.md`](../AGENTS.md) | Updated | Required a brief with observable acceptance and routed milestone plans and durable decisions to their registers. |

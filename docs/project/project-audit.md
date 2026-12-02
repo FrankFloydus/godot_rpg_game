@@ -2,7 +2,7 @@
 
 ## Verified workspace
 
-The Git root is `godot_rpg_game/`. The structural commit `383edd7` wraps the old committed tree under `game/` with the previous `main` commit as its parent. The existing remote and history are retained. The workspace snapshot and its LFS objects are published on [`codex/workspace-root`](https://github.com/FrankFloydus/godot_rpg_game/tree/codex/workspace-root).
+The Git root is `godot_rpg_game/`. The structural commit `383edd7` wraps the old committed tree under `game/` with the previous `main` commit as its parent. The workspace snapshot and its LFS objects are available on [`main`](https://github.com/FrankFloydus/godot_rpg_game/tree/main). The fast-forward retained the earlier commits.
 
 The active runtime and the reference project have distinct project and data directory names. The launcher icon is [the blue shield and steel sword](../../game/project_icon.png). The [portable setup](portable-setup.md) records where to transfer checkpoints. The [Blender setup](../../dependencies/blender/README.md) records pinned addon sources and the licensed components installed separately.
 
