@@ -6,6 +6,8 @@ The [approved Boneworn glove](../source_assets/creatures/races/boneworn/equipmen
 
 Use the [approved plate finish studies](../source_assets/equipment/shared/references/plate_finish/README.md) to calibrate a new metal finish on the same cuirass. The base plate controls construction and camera. Each metal uses its own material sources.
 
+The `exec-*.png` files in this directory are retained comparison images. For an approved asset master and its input history, use the reference folder linked from the owning asset.
+
 The optional [categorized Skyrim PNG library](../docs/art/skyrim-reference-library.md) covers item materials, creature silhouettes and diffuse maps, environmental surfaces, and native mesh shape studies. The category folders contain PNG media. The manifests stay in `docs/art/references/`. The agent uses the [reference selector](../tools/art/select_image_references.py) for routine work and restores missing PNGs from the owner's installed copy when needed. Use original artwork in the game.
 
 For equipment, [`skyrim/png/equipment_mesh_views/`](skyrim/png/equipment_mesh_views/) holds **95 orthographic PNGs in 24 item categories**. Pair the appropriate shape study with the matching diffuse under [`skyrim/png/materials/`](skyrim/png/materials/). The [equipment shape catalog](../docs/art/skyrim-reference-library.md#equipment-shapes) explains the crossbow, metal and leather shoulder, and pants coverage and how to restore the local Git-ignored images.

@@ -18,4 +18,6 @@ After a code push to `main`, wait for **Publish project releases** to complete. 
 
 If publication is interrupted, rerun the workflow from `main` in Actions or with `gh workflow run publish-release.yml --ref main`. It resumes the latest incomplete version and processes later eligible commits in order. Review the failing log when size, LFS, Git tags, or permissions require attention. Keep existing published tags and assets intact.
 
+The first pending Cinderhold commit, `93ddc58`, produced a hydrated ZIP of 2,439,372,923 bytes. The release workflow stopped before creating its tag. This commit holds later releases in the queue until the packaging can satisfy the per-asset size limit. [Failed release run](https://github.com/FrankFloydus/godot_rpg_game/actions/runs/47203565172)
+
 Run `python -B -m unittest discover -s tools/tests -v` before editing the publisher. [Release tool fixtures](../../tools/tests/test_publish_release.py)

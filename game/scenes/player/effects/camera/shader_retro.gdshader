@@ -9,6 +9,7 @@ uniform bool posterization = true;
 uniform int color_depth : hint_range(1, 12) = 5;
 uniform bool preserve_posterization_detail = true;
 uniform bool soften_posterization_transitions = false;
+uniform float posterization_transition_width : hint_range(0.0, 1.0, 0.01) = 0.97;
 
 group_uniforms ColorMerge;
 uniform bool merge_similar_colors = false;
@@ -33,6 +34,7 @@ uniform float contrast_threshold : hint_range(0.0, 1.0) = 0.5;
 group_uniforms Dithering;
 uniform bool dithering = true;
 uniform float dither_strength : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform float gradient_grain_strength = 0.0;
 
 // Soft tonal shaping and the live controls shared with the 3D contour shader.
 group_uniforms Cartoon;
@@ -132,13 +134,13 @@ vec4 sample_scene(vec2 uv, vec2 footprint, float cell_span) {
     );
 }
 
-vec4 local_color_adjustments(vec3 source, vec2 cell, vec2 grid, vec2 footprint,
-        float cell_span, float band_width, bool keep_detail, bool merge_colors,
+float local_posterization_detail(vec3 source, vec2 cell, vec2 grid, vec2 footprint,
+        float cell_span, float band_width, bool keep_detail,
         bool measure_variation, out float local_variation) {
     local_variation = 0.0;
     float center_luma = dot(source, LUMINANCE_WEIGHTS);
     if (center_luma <= 0.00001 || max(source.r, max(source.g, source.b)) >= 1.0) {
-        return vec4(0.0);
+        return 0.0;
     }
 
     vec2 texel = 1.0 / grid;
@@ -149,18 +151,12 @@ vec4 local_color_adjustments(vec3 source, vec2 cell, vec2 grid, vec2 footprint,
     float edge_range = clamp(2.0 * band_width, 0.025, 0.085);
     // Approximate small linear differences using the slope of sRGB at this brightness.
     float display_scale = center_luma <= 0.0031308 ? 12.92 : (display_luma + 0.055) / (2.4 * center_luma);
-    vec3 center_chroma = source - vec3(center_luma);
-    float center_chroma_length = length(center_chroma);
     float detail_sum = 0.0;
     float detail_weight = 1.0;
-    vec3 chroma_sum = vec3(0.0);
-    float chroma_weight = 0.55;
 
-    // Merge at a broader scale that stays visible with pixelization on or off.
-    float merge_radius = max(4.0, round(grid.y * 0.024));
-    int tap_count = merge_colors ? 12 : (keep_detail ? 8 : 4);
+    int tap_count = keep_detail ? 8 : 4;
     for (int i = 0; i < tap_count; i++) {
-        float radius = i < 4 ? 1.0 : (i < 8 ? 2.0 : merge_radius);
+        float radius = i < 4 ? 1.0 : 2.0;
         float proximity = i < 4 ? 1.0 : 0.55;
         vec2 tap = clamp(uv + NEIGHBOR_DIRECTIONS[i % 4] * texel * radius, first, last);
         vec3 neighbor = sample_scene(tap, footprint, cell_span).rgb;
@@ -171,48 +167,50 @@ vec4 local_color_adjustments(vec3 source, vec2 cell, vec2 grid, vec2 footprint,
             float channel_delta = max(max(delta.r, delta.g), delta.b);
             local_variation = max(local_variation, channel_delta * display_scale);
         }
-        if (keep_detail && i < 8) {
+        if (keep_detail) {
             float delta = linear_to_display(neighbor_luma) - display_luma;
             float weight = proximity * (1.0 - smoothstep(edge_range * 0.4, edge_range, abs(delta)));
             detail_sum -= delta * weight;
             detail_weight += weight;
-        }
-        if (merge_colors) {
-            float luma_delta = neighbor_luma - center_luma;
-            vec3 neighbor_chroma = neighbor - vec3(neighbor_luma);
-            vec3 chroma_delta = neighbor_chroma - center_chroma;
-            float neighbor_chroma_length = length(neighbor_chroma);
-            float tone_match = 1.0 - smoothstep(0.025, 0.115, abs(luma_delta) * display_scale);
-            float color_match = 1.0 - smoothstep(0.045, 0.220, length(chroma_delta) * display_scale);
-            float hue_alignment = dot(center_chroma, neighbor_chroma) /
-                max(center_chroma_length * neighbor_chroma_length, 0.000001);
-            float chromatic = smoothstep(0.015, 0.055,
-                max(center_chroma_length, neighbor_chroma_length) * display_scale);
-            float hue_match = mix(1.0, smoothstep(0.38, 0.82, hue_alignment), chromatic);
-            float weight = (i < 8 ? proximity : 1.25) * tone_match * color_match * hue_match;
-            chroma_sum += chroma_delta * weight;
-            chroma_weight += weight;
         }
     }
 
     float detail = detail_sum / detail_weight;
     float visible_detail = smoothstep(0.0025, 0.006, abs(detail));
     float limit = band_width * 0.58;
-    return vec4(chroma_sum / chroma_weight, visible_detail * clamp(1.3 * detail, -limit, limit));
+    return visible_detail * clamp(1.3 * detail, -limit, limit);
 }
 
-vec3 apply_color_merge(vec3 color, vec3 chroma_delta) {
+vec3 apply_color_merge(vec3 color) {
     float luma = dot(color, LUMINANCE_WEIGHTS);
-    if (luma <= 0.00001) {
+    float peak = max(color.r, max(color.g, color.b));
+    if (luma <= 0.00001 || peak >= 1.0) {
         return color;
     }
-    vec3 merged = max(color + color_merge_strength * chroma_delta, vec3(0.0));
-    // Restore the original luminance if the color correction hit the RGB floor.
-    return merged * (luma / max(dot(merged, LUMINANCE_WEIGHTS), 0.00001));
+    // Consolidate nearby tints into color families. Keep a smooth crossover as
+    // colors move from one family to the next under animated lighting.
+    vec3 hsv = rgb_to_hsv(color);
+    vec2 intervals = vec2(12.0, 3.0);
+    vec2 position = hsv.xy * intervals;
+    hsv.xy = (floor(position) + smoothstep(vec2(0.34), vec2(0.66), fract(position))) / intervals;
+    hsv.x = fract(hsv.x);
+    vec3 merged = hsv_to_rgb(hsv);
+    merged *= luma / max(dot(merged, LUMINANCE_WEIGHTS), 0.00001);
+    float strength = color_merge_strength * (1.0 - smoothstep(0.82, 1.0, peak));
+    return mix(color, merged, strength);
 }
 
-vec3 quantize_luminance(vec3 color, vec2 cell, float intervals, float detail,
-        bool use_dither, float transition_half_width) {
+float blue_noise(vec2 cell) {
+    ivec2 tile_size = textureSize(retro_rank, 0);
+    if (tile_size.x <= 1) {
+        return 0.0;
+    }
+    float rank = texelFetch(retro_rank, ivec2(cell) % tile_size, 0).r;
+    return (rank * 255.0 + 0.5) / 256.0 - 0.5;
+}
+
+vec3 quantize_luminance(vec3 color, float intervals, float detail, float noise,
+        float transition_width, float transition_strength) {
     float original = dot(color, LUMINANCE_WEIGHTS);
     float peak = max(color.r, max(color.g, color.b));
     if (original <= 0.00001 || peak >= 1.0) {
@@ -220,31 +218,34 @@ vec3 quantize_luminance(vec3 color, vec2 cell, float intervals, float detail,
     }
 
     float display_luma = linear_to_display(original);
-    float threshold = 0.5;
-    if (use_dither) {
-        ivec2 tile_size = textureSize(retro_rank, 0);
-        if (tile_size.x > 1) {
-            ivec2 texel = ivec2(cell) % tile_size;
-            float rank = (texelFetch(retro_rank, texel, 0).r * 255.0 + 0.5) / 256.0;
-            threshold = mix(0.5, rank, dither_strength);
-        }
-    }
     float band = display_luma * intervals;
     float position = fract(band);
-    float next_level = step(threshold, position);
-    if (transition_half_width > 0.0) {
-        // High dither strengths can move the threshold close to a band endpoint.
-        // Reach both original levels before the fractional band position wraps.
-        float half_width = min(transition_half_width, min(threshold, 1.0 - threshold));
-        if (half_width > 0.0) {
-            next_level = smoothstep(threshold - half_width, threshold + half_width, position);
-        }
+    float next_level = step(0.5 + noise, position);
+    if (transition_strength > 0.0) {
+        // A full-width transition reconstructs the gradient on smooth surfaces.
+        // Narrower transitions ease into the two flat tones around the midpoint.
+        float progress = clamp((position - 0.5) / transition_width + 0.5, 0.0, 1.0);
+        float ramp = mix(smoothstep(0.0, 1.0, progress), progress, smoothstep(0.70, 1.0, transition_width));
+        float dither_envelope = 4.0 * ramp * (1.0 - ramp);
+        float grain = -noise * 0.45 * dither_envelope;
+        next_level = mix(next_level, ramp + grain, transition_strength);
     }
     float stepped = clamp((floor(band) + next_level) / intervals + detail, 0.0, 1.0);
     // Retain the darkest lighting detail and roll into the original emissive highlights.
     float weight = smoothstep(0.0, 0.035, display_luma) * (1.0 - smoothstep(0.82, 1.0, peak));
     float luma = mix(original, display_to_linear(stepped), weight);
     return color * (luma / original);
+}
+
+vec3 offset_display_luminance(vec3 color, float offset) {
+    float original = dot(color, LUMINANCE_WEIGHTS);
+    float peak = max(color.r, max(color.g, color.b));
+    if (original <= 0.00001 || peak >= 1.0) {
+        return color;
+    }
+    float display_luma = linear_to_display(original);
+    float dithered = clamp(display_luma + offset, 0.0, 1.0);
+    return color * (display_to_linear(dithered) / original);
 }
 
 vec3 apply_hue_shift(vec3 color) {
@@ -343,31 +344,33 @@ void fragment() {
 
     bool band_luminance = posterization && !use_custom_palette;
     bool use_dither = dithering && dither_strength > 0.0;
+    bool use_gradient_grain = dithering && gradient_grain_strength > 0.0 && !(posterization && use_custom_palette);
     bool keep_detail = band_luminance && preserve_posterization_detail;
-    bool soften_transitions = band_luminance && soften_posterization_transitions;
+    float transition_width = clamp(posterization_transition_width, 0.0, 1.0);
+    bool soften_transitions = band_luminance && soften_posterization_transitions && transition_width > 0.0;
     bool merge_colors = merge_similar_colors && color_merge_strength > 0.0;
-    // Seven bits gives standalone dithering a fine, roughly two-code step on an 8-bit display.
-    float intervals = band_luminance ? exp2(float(color_depth)) - 1.0 : 127.0;
+    float intervals = exp2(float(color_depth)) - 1.0;
     float detail = 0.0;
     float local_variation = 0.0;
-    if (keep_detail || merge_colors || soften_transitions) {
-        vec4 adjustment = local_color_adjustments(source.rgb, cell, grid, footprint, cell_span,
-            1.0 / intervals, keep_detail, merge_colors, soften_transitions, local_variation);
-        detail = adjustment.a;
-        if (merge_colors) {
-            color.rgb = apply_color_merge(color.rgb, adjustment.rgb);
-        }
+    bool measure_variation = soften_transitions || use_gradient_grain;
+    if (keep_detail || measure_variation) {
+        detail = local_posterization_detail(source.rgb, cell, grid, footprint, cell_span,
+            1.0 / intervals, keep_detail, measure_variation, local_variation);
+    }
+    if (merge_colors) {
+        color.rgb = apply_color_merge(color.rgb);
     }
     if (cartoonization && cartoon_strength > 0.0) {
         color.rgb = grade_cartoon(color.rgb);
     }
-    if (band_luminance || use_dither) {
-        float transition_half_width = 0.0;
-        if (soften_transitions) {
-            transition_half_width = 0.25 * (1.0 - smoothstep(0.006, 0.030, local_variation));
-        }
-        color.rgb = quantize_luminance(color.rgb, cell, intervals, detail, use_dither,
-            transition_half_width);
+    float rank = use_dither || use_gradient_grain ? blue_noise(cell) : 0.0;
+    float noise = use_dither ? rank * dither_strength : 0.0;
+    float flatness = measure_variation ? 1.0 - smoothstep(0.006, 0.030, local_variation) : 0.0;
+    if (band_luminance) {
+        color.rgb = quantize_luminance(color.rgb, intervals, detail, noise,
+            transition_width, soften_transitions ? flatness : 0.0);
+    } else if (use_dither) {
+        color.rgb = offset_display_luminance(color.rgb, -noise * (2.0 / 255.0));
     }
     if (posterization && use_custom_palette) {
         color.rgb = apply_custom_palette(color.rgb);
@@ -375,6 +378,12 @@ void fragment() {
 
     if (hue_shift_range > 0.0) {
         color.rgb = apply_hue_shift(color.rgb);
+    }
+
+    if (use_gradient_grain && flatness > 0.0) {
+        // Keep texture on the same virtual pixels across the whole gradient,
+        // including the flat parts of a posterized band.
+        color.rgb = offset_display_luminance(color.rgb, rank * gradient_grain_strength * (flatness / 255.0));
     }
 
     // Apply vignette last

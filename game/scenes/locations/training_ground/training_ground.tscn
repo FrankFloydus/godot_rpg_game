@@ -19,12 +19,13 @@
 [ext_resource type="PackedScene" uid="uid://du3bhkrenalwp" path="res://shared/world/props/lighting/sconce/crypt_forged_sconce.glb" id="95_mount"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_i56e8"]
-sky_top_color = Color(0.16862746, 0.07450981, 0.14117648, 1)
-sky_horizon_color = Color(0.2590567, 0.16754916, 0.18392882, 1)
-ground_bottom_color = Color(0.07058824, 0.07450981, 0.1254902, 1)
-ground_horizon_color = Color(0.1882353, 0.19215687, 0.24313726, 1)
+sky_top_color = Color(0.089422666, 0.008933339, 0.008051183, 1)
+sky_horizon_color = Color(0.23231047, 0.04794146, 0.015410336, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.23137255, 0.047058824, 0.015686275, 1)
 sun_angle_max = 0.0
-energy_multiplier = 4.0
+use_debanding = false
+energy_multiplier = 11.73
 
 [sub_resource type="Sky" id="Sky_7aqh4"]
 sky_material = SubResource("ProceduralSkyMaterial_i56e8")
@@ -161,18 +162,6 @@ size = Vector3(0.17, 0.48, 18)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5124y"]
 size = Vector3(28, 0.48, 0.17)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_op465"]
-resource_name = "Portal Inlay"
-albedo_color = Color(0.31, 0.28, 0.29, 1)
-albedo_texture = ExtResource("90_art")
-metallic_specular = 0.0
-uv1_scale = Vector3(0.484, 0.484, 1)
-uv1_offset = Vector3(0.508, 0.008, 0)
-texture_repeat = false
-
-[sub_resource type="BoxMesh" id="BoxMesh_g8mbh"]
-size = Vector3(4.65, 2.1, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l8kjj"]
 resource_name = "Pillar Ashlar"
@@ -490,6 +479,7 @@ omni_attenuation = 1.1
 [node name="Courtyard" type="Node3D" parent="." unique_id=395997650 groups=["training_navigation_geometry"]]
 
 [node name="WeatheredWallCoping" parent="Courtyard" unique_id=540980342 instance=ExtResource("94_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0038161278, 2.3841858e-07, -0.0047712326)
 
 [node name="StaticBody3D1" type="StaticBody3D" parent="Courtyard" unique_id=830669399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
@@ -573,6 +563,19 @@ mesh = SubResource("BoxMesh_whpn6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -8.96)
 material_override = SubResource("StandardMaterial3D_b6w4y")
 mesh = SubResource("BoxMesh_gbi22")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Courtyard" unique_id=2044424772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.102072954, 2.3374753, -8.535837)
+light_color = Color(6.7383053e-06, 0.8510201, 0.85464954, 1)
+light_energy = 2.037
+omni_range = 6.204385
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Courtyard" unique_id=1198879310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.102, 1.354, -8.518)
+light_color = Color(6.7383053e-06, 0.8510201, 0.85464954, 1)
+light_energy = 6.089
+light_specular = 0.113
+omni_range = 6.204385
 
 [node name="WallFitting1" parent="Courtyard" unique_id=697120542 instance=ExtResource("95_mount")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -5.4, -1.03, -8.53)
@@ -723,11 +726,6 @@ light_color = Color(1, 0.7647059, 0.5411765, 1)
 light_energy = 1.59
 omni_range = 8.5
 omni_attenuation = 1.04
-
-[node name="PortalInlayBoxMesh1" type="MeshInstance3D" parent="Courtyard" unique_id=215031655]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -8.88)
-material_override = SubResource("StandardMaterial3D_op465")
-mesh = SubResource("BoxMesh_g8mbh")
 
 [node name="PillarAshlarBoxMesh1" type="MeshInstance3D" parent="Courtyard" unique_id=266852248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.08, -8.89)

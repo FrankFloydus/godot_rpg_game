@@ -4,6 +4,11 @@ Start with the newest rows. Each row records a document or skill change and the 
 
 | Timestamp | Document | Change | Summary |
 | --- | --- | --- | --- |
+| 2026-12-03 23:02:04+01:00 | [World and assets](art/world-and-assets.md) | Updated | Recorded the red courtyard sky and cyan fill lights and kept the camera tuning guide in sync with the editable preset. |
+| 2026-12-03 23:02:04+01:00 | [Project releases](project/releases.md) | Updated | Recorded the first oversized hydrated archive and its effect on the release queue. |
+| 2026-12-03 23:02:04+01:00 | [Image reference library](../texture_style_references/README.md) | Updated | Identified the retained ImageGen comparison images in the reference directory. |
+| 2026-12-03 22:41:15+01:00 | [World and assets](art/world-and-assets.md) | Updated | Documented color-family grouping at fixed luminance and camera-grid gradient grain for the Training Ground sky. |
+| 2026-12-03 22:20:43+01:00 | [World and assets](art/world-and-assets.md) | Updated | Documented live transition width, the independent sky and camera dithering stages, and directional edge protection in Color Merge. |
 | 2026-12-03 22:02:07+01:00 | [World and assets](art/world-and-assets.md) | Updated | Documented the camera material toggle for softer luminance transitions and the Training Ground sky and masonry comparison. |
 | 2026-12-03 21:54:54+01:00 | [Material parity laptop handoff](plans/active/2026-12-03-material-parity-handoff.md) | Updated | Added portable preparation for the bone, terracotta and terrain cases with verified native restoration. |
 | 2026-12-03 21:54:54+01:00 | [Material parity plan](plans/active/2026-12-03-material-parity.md) | Updated | Recorded independent preflight of the 26 relocated cases and exact verification of their 45 PNG inputs. |
