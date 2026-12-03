@@ -1,0 +1,47 @@
+[
+  {
+    "id": "steel-plain-wear",
+    "workflow": "EQUIPMENT",
+    "subject": "Plain steel plate pauldron",
+    "material": "steel",
+    "view": "FRONT",
+    "prompt": "Original unadorned three-lame steel pauldron. Every plate has a plain face and two small flush fasteners. Worn charcoal with dull blue-green and faint browns. Keep muted directional rub, a short pale catch only where an exposed lip turns, and a narrow uneven band of dark contact just below each lip. Use worn shallow scuff groups, with softly interrupted low-contrast marks. Leave quiet intervals on the faces and edge. No engraved design or ornament.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/equipment_mesh_views/shoulders/orcish_pauldron_context.png", "role": "Evaluate only steel faces, low fasteners and real overlap contact; ignore the native design."}]
+  },
+  {
+    "id": "leather-quiet-face",
+    "workflow": "EQUIPMENT",
+    "subject": "Brown leather pauldron",
+    "material": "leather",
+    "view": "FRONT",
+    "prompt": "Original dark tobacco leather shoulder guard with one cap and two broad lapped tabs. Most of the matte hide face is smooth, irregular and low-contrast. Keep the brown-to-cool folds, dark stitching holes and shadow below the rolled lip. Rub only a few places at the bend. The seam thread and low fastener stay subdued. Restrict visible pores to small worn patches.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png", "role": "Compare quiet hide, localized compression and how it retains its tone in dark sections."}]
+  },
+  {
+    "id": "wood-interrupted-grain",
+    "workflow": "EQUIPMENT",
+    "subject": "Wood hunting bow",
+    "material": "wood",
+    "view": "FRONT",
+    "prompt": "Plain original ash bow. Let wide subdued gray-brown grain groups follow the limbs. Fine fibers appear in short interrupted patches from the rotating tool and old handling; avoid bright parallel lines that trace the whole rim. Restrict the warm rubbed shine to the center grip and a little at a nock. Keep the limbs matte and partly quiet.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/wood/equipment_iron_bow_wood.png", "role": "Held-out lengthwise grain, localized dark and pale patches and matte wood treatment."}]
+  },
+  {
+    "id": "skeleton-native-bone",
+    "workflow": "CREATURE",
+    "subject": "Undead skeleton",
+    "material": "bone",
+    "view": "FRONT",
+    "prompt": "An original human skeleton creature in neutral A-pose. Read warm gray dry bone with muted olive-brown deposits in real recesses, slightly brighter bony prominences, and irregular nonuniform color. Keep the shoulder, ribs and teeth readable at gameplay size. Use the actual skeletal diffuse to set stain scale and light.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/bone_horn/item_horker_tusk.png", "role": "Additional native reference for mineral tone and natural bone surface variation."}]
+  },
+  {
+    "id": "masonry-dressed-face",
+    "workflow": "SURFACE",
+    "subject": "Dressed ashlar stone masonry",
+    "material": "masonry",
+    "view": "TOP",
+    "prompt": "A seamless full-frame overhead diffuse tile of dark gray dressed ashlar. Show coarse compact mineral grains and dull cool faces, irregular pale rubbed spots only where blocks turn, and dark thin mortar joints. Use the stone reference's texture scale and allow quiet patches. Arrange a new stable tile with matching ends of courses and no stamped, hooked or embossed pattern over faces or mortar.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/stone_masonry_paving/stonewall01.png", "role": "Mineral and mortar comparison only; the dressed stone uses a different block pattern."}]
+  }
+]

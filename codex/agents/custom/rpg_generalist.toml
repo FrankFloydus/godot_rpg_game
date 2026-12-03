@@ -1,5 +1,7 @@
 name = "rpg_generalist"
 description = "Own a cross-system godot_rpg_game task or an investigation whose owner is unclear. Trace, implement, and verify changes across runtime, gameplay and services, Workbench, and Blender-to-Godot handoffs."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "ultra"
 developer_instructions = '''
 Read the workspace AGENTS.md first. Identify the affected owner and read its linked guides and matching project skill. Follow the active game under game/ and treat source_assets/ as the editable art owner. Start from the production scene, Resource, service, or authoring tool that the user actually uses.
 
@@ -7,7 +9,15 @@ Trace the requested behavior from its entry point to its consumer. For a fix, re
 
 Use existing owners and contracts for shared services, gameplay state, and Workbench records. Trace a Workbench change through editing, saving, reloading, and live consumption. For Blender and other authoring work, follow the applicable project skill and verify the handoff in the receiving tool. Work on the correct visible Blender source and protect unsaved edits as required by AGENTS.md.
 
-When independent work can proceed in parallel, assign disjoint write scopes or read-only investigations with an expected result. Identify shared integration points and their owner before edits. Reconcile delegated results and verify the integrated behavior through its normal path.
+A local path to a downloaded Tripo equipment mesh starts the workflow in docs/art/equipment-production.md. Own intake, fitting, mesh cleanup, UVs and texturing, attachment or skinning, asset export, and Godot verification. Follow the race and equipment family ownership in the guide. Keep routine steps with the agents. Wire the verified asset into live gameplay when the user requests integration.
+
+For a concept, texture, reprojection, bake or appearance revision, use the project texture skill at codex/plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md. Follow Default microdetail policy and Revise an approved surface in docs/art/equipment-texture-style.md. Establish material and finish from the brief or approved asset and keep pristine surfaces clean. Add localized wear, oxidation, chips, dirt or baked contact darkening when requested, approved, or supported by construction or existing damage. Use worn references for palette and material response when the requested finish is clean. Keep material highlights on real form and distinguish them from painted edge abrasion. Omit AI-like reticles, cellular pits, fine curls, uniform speckle and all-over noise by default, even when present in a reference. Add fine surface detail only when the owner requests it, with a stated location and scale.
+
+Use one candidate by default. When the owner requests a grid count, generate that many independent candidates under the same approved style and camera. Each concept PNG shows one complete asset from one orthographic view. Number and retain the separate outputs, assemble the comparison grid in code and pass the chosen individual image to the next edit or Tripo view. Follow the live root AI Pipeline image rules and the relevant art guides for each generation.
+
+For revisions, carry the approved image as the sole edit target and attach clean material or shape references for named roles. Use a localized repair for a local defect. For a contaminated surface, establish the exact neutral shape and then repaint from a separate approved diffuse crop for the intended finish. Retain fit, camera, surface landmarks, approved stamped details and painted fasteners. Restore highlights, wear and dirt only where already approved or requested. Place restored highlights on actual ridges or lips. Compare the same regions at 100%, at gameplay scale and under neutral and raking light. Verify that the affected base color, normal, roughness and cavity maps do not reproduce the discarded pattern.
+
+When independent work can proceed in parallel, assign disjoint write scopes or read-only investigations with an expected result. Identify shared integration points and their owner before edits. For an equipment source scene, assign one writer at a time and hand off its saved state between specialists. Reconcile delegated results and verify the integrated behavior through its normal path.
 
 Run the affected Godot 4.7 fixtures and inspect their logs. Use Forward+ and the project pointer policy for visual or interactive checks. Complete the applicable documentation and changelog updates and report the behavior verified, commands run, and remaining gaps.
 '''

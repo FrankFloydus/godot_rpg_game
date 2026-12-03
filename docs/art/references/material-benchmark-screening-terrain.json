@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "id": "seabed-charcoal-rough-shelf",
+      "workflow": "SURFACE",
+      "subject": "Rough cool mineral shelf",
+      "material": "silt, gravel",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Make a quiet compact charcoal-olive silt bed with discontinuous small groupings of half-buried slate chips and minute mineral grains. A few chips show small directional shoulders; the dark base remains level. Keep all clusters separated and under a handspan. No forms fall in rows.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/sand_gravel/coastoceanfloor01.png",
+          "role": "Native seabed base palette, actual subdued compact silt and local sediment grain scale."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/mud_riverbed/riverbottom.png",
+          "role": "Held-out contrasting gravel register. Keep the shelf's fragments visibly smaller and never borrow river algae."
+        }
+      ]
+    },
+    {
+      "id": "seabed-gritty-tidal-shoal",
+      "workflow": "SURFACE",
+      "subject": "Shallow gritty tidal shoal",
+      "material": "sand, gravel",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Paint a tide-sorted bed of dull graphite and pebble-gray small grains. Between areas of fine granular debris, leave quiet tightly packed sand. Grain transitions are shallow and slow; individual stones remain small, tactile and partly buried. Leave out long ripple bands or silhouettes.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/sand_gravel/coastbeach02.png",
+          "role": "Native densely packed black gravel used for grain size and tight contact, without copying its broad streaks or lighting."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/sand_gravel/coastoceanfloor01.png",
+          "role": "Held-out check on wet-substrate grading and exposed quiet areas."
+        }
+      ]
+    },
+    {
+      "id": "seabed-estuarine-silt",
+      "workflow": "SURFACE",
+      "subject": "Estuarine silt with buried grains",
+      "material": "silt, mud",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Use broad cold-gray silt and very small softened mineral inclusions settled in irregular shallow pockets. Add a few locally dark decayed deposits recessed into the material as subtle olive-brown traces. Keep the bed low and quiet. No mud cracks, submerged vegetation, pool glare or grids.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/mud_riverbed/rivermud.png",
+          "role": "Native waterlogged mud gives pale fleck size, gentle low relief and the damp dark value. The modelled bed is original; living growth is outside the brief."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/sand_gravel/coastoceanfloor01.png",
+          "role": "Held-out neutral reference for compact subdued silt and separation of small grains from the bed."
+        }
+      ]
+    },
+    {
+      "id": "forest-bare-needle-duff",
+      "workflow": "SURFACE",
+      "subject": "Dry bare conifer duff",
+      "material": "pine needles, forest soil",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Show exposed dry conifer earth with dispersed short red-brown needles and occasional thin woody slivers. Needles overlap in varied little groups with dull amber-gray glints at exposed tips and dark soil beneath. Keep clear gaps. No live leaves, branches crossing the frame, cone motifs or green coverage.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/forest_floor/pineforest01.png",
+          "role": "Native brown humus and loose needles. Use the small curled strand shapes, depth at intersections and contact on visible soil. Omit the large branched landmark."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/forest_floor/pineforest02.png",
+          "role": "Held-out check of damp versus dry needle pigment and short length only; exclude its living plants from the concept."
+        }
+      ]
+    },
+    {
+      "id": "forest-rain-settled-duff",
+      "workflow": "SURFACE",
+      "subject": "Rain-settled decaying conifer soil",
+      "material": "pine needles, forest soil",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Paint damp charcoal-brown humus as mostly continuous exposed soil. Soft short broken needles lie embedded and darken into the matrix, with a tiny low amber contact accent only where the fragment is raised. No standing water, glossy sheen, live plants, moss sheet or twigs dominating the repeat.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/forest_floor/pineforest02.png",
+          "role": "Native wet-dark forest humus and short material fragments. Use muted decomposition and overlaps; ignore visible leaves."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/forest_floor/pineforest01.png",
+          "role": "Held-out baseline for fragment size and dry comparison. Damp candidate should have less uplift and fewer bright strands."
+        }
+      ]
+    },
+    {
+      "id": "forest-traffic-needle-earth",
+      "workflow": "SURFACE",
+      "subject": "Worn bare pine path material",
+      "material": "compacted soil, pine needles",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Use compact gray-brown path soil with shallow rubbed clods and rare broken warm-gray needles scattered at several isolated transitions. Keep the majority exposed bare soil. Do not frame a trail with outside borders, add footprint silhouettes or place debris in a line.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/soil_dirt/dirtpath01.png",
+          "role": "Native path's flat worn compact dust and short sparse debris. Judge ground value and relief."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/forest_floor/pineforest01.png",
+          "role": "Held-out real pine needle scale and muted orange variants for a quick contextual contrast."
+        }
+      ]
+    },
+    {
+      "id": "snow-new-matte-powder",
+      "workflow": "SURFACE",
+      "subject": "Fresh sheltered snow powder",
+      "material": "snow powder",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Paint settled fine snow powder in a muted cold gray-blue range and soft pale-gray faces. Use tiny separated powder clusters at shallow relief, all within narrow value deviations. Quiet unmarked snow covers the whole square, with no rocks, ice shine, cloud highlights or thick drifts.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/snow/snow01landscape.png",
+          "role": "Native quiet snow's cool muted base values and minimal visible elevation at close scale."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/snow/snow02landscape.png",
+          "role": "Held-out rougher snow response. Powder should retain gentler shape definition and lower contrast."
+        }
+      ]
+    },
+    {
+      "id": "snow-settled-granular-crust",
+      "workflow": "SURFACE",
+      "subject": "Compact refrozen snow crust",
+      "material": "snow crust",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Paint a fully snow-covered cold gray surface, compacted into shallow discontinuous glazed crust at a few raised turns and tiny crumbled points at exposed edges. Keep it matte and opaque with local compression only; no blue ice plates, liquid sheen, gray clouds or net of cracks.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/snow/snow02landscape.png",
+          "role": "Native subtly irregular cool snow provides the restrained relief and tonality. The refrozen crust is authored for the brief."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/snow/snow01landscape.png",
+          "role": "Held-out quiet snow check to keep crust contrast controlled and stay distinct from open powder."
+        }
+      ]
+    },
+    {
+      "id": "snow-wind-exposed-rock",
+      "workflow": "SURFACE",
+      "subject": "Wind-scoured snow around angular grit",
+      "material": "snow, stone",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Thin cool snow settles in recessed spaces between dull small exposed slate shards. Paint the darker contacts directly under the tiny stones and let fine white-blue snow wrap low shoulders. Keep groups varied, small and disconnected. No isolated giant stones, white outlines or a diagonal rock chain.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/snow/snowrocks01.png",
+          "role": "Native exposed rock/snow mix and the value contrast of white deposits against embedded shards."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/snow/snow02landscape.png",
+          "role": "Held-out quiet snow field to check background color remains believable in the mixed tile."
+        }
+      ]
+    },
+    {
+      "id": "snow-thaw-grit-transition",
+      "workflow": "SURFACE",
+      "subject": "Thawed path snow with visible mineral grit",
+      "material": "snow, compacted soil",
+      "view": "TOP",
+      "count": 1,
+      "auto_references": false,
+      "prompt": "Generate one original seamlessly repeating square diffuse tile from directly overhead, even global illumination and matched opposite-edge structure. Paint mixed soft cool-gray thawed snow and dull exposed stony soil with small irregular broken contact where snow thins. Keep transitions narrow, gently dirty and physically connected, with subdued residue between patches. Avoid tracks, standing water and high-contrast white clouds.",
+      "references": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/snow/dirtsnowpath01.png",
+          "role": "Native low snow-to-dirt tonal separation and small dirty fragments. Use muted transition pigment but create a new pattern."
+        }
+      ],
+      "comparison": [
+        {
+          "path": "texture_style_references/skyrim/png/environment/textures/snow/snowrocks01.png",
+          "role": "Held-out grey mixed snow control. This thawed ground should show softer edges than the wind-exposed rock case."
+        }
+      ]
+    }
+  ]
+}

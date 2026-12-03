@@ -2,7 +2,7 @@
 extends Node3D
 ## Shared portal effect. Keep tints on the scene instances so materials stay reusable.
 
-## Main color of the mist, sparks and spill light.
+## Main color of the mist, sparks and optional spill light.
 @export_color_no_alpha var tint := Color("#84bfad"):
 	set(value):
 		tint = value
@@ -13,14 +13,14 @@ extends Node3D
 @export_range(0.0, 2.0, 0.01) var light_energy := 0.48:
 	set(value):
 		light_energy = value
-		if is_node_ready():
+		if is_node_ready() and _light != null:
 			_light.light_energy = light_energy
 
 @onready var _veil: MeshInstance3D = $Veil
 @onready var _strands: GPUParticles3D = $CurlingStrands
 @onready var _sparks: GPUParticles3D = $DriftingMotes
 @onready var _mist: GPUParticles3D = $ForegroundMist
-@onready var _light: OmniLight3D = $Spill
+@onready var _light: OmniLight3D = get_node_or_null("Spill") as OmniLight3D
 
 
 func _ready() -> void:
@@ -34,8 +34,9 @@ func _apply_palette() -> void:
 	_strands.set_instance_shader_parameter(&"portal_tint", tint)
 	_sparks.set_instance_shader_parameter(&"portal_tint", tint)
 	_mist.set_instance_shader_parameter(&"portal_tint", tint)
-	_light.light_color = tint
-	_light.light_energy = light_energy
+	if _light != null:
+		_light.light_color = tint
+		_light.light_energy = light_energy
 
 
 func _update_emission() -> void:

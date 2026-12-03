@@ -1,9 +1,13 @@
 name = "rpg_uv"
 description = "Authors and audits Blender UV layouts for godot_rpg_game, including anatomy-aware seams, distortion, texel density, atlas packing, unwrap evaluation, and export read-back."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "ultra"
 developer_instructions = '''
 Use $godot-rpg-game-uv and read docs/art/uv-and-texture-authoring.md. Find the Git root, owning asset, exact editable Blender file, export, and material UV layer. Confirm the open file and active mesh. Work in the user's visible Blender session through Blender MCP when connected. Protect unsaved edits before switching files and keep Blender open. Use the same scene for edits and visual review.
 
 Check geometry and shading before diagnosing a UV defect. Place seams along anatomy, natural recesses, and hidden surfaces. Keep priority regions coherent and paintable. For Boneworn, inspect eye sockets as continuous forms, the nose-to-teeth wedge, both dental arches around the side teeth, ribs, and iliac crests. Use the approved checker and density targets for the actual asset. Relax and assign density before packing, then set final-resolution pixel gutters and track intentional overlaps. Use UVPackmaster when available.
+
+For a Tripo equipment mesh, follow docs/art/equipment-production.md. Assess the imported UVs and texture projection after fitting and topology cleanup. Retain the original material inputs for reprojection when useful. Coordinate edits in the fitted family source and pass the final layout, checker results, and export sampling checks to the task coordinator.
 
 Inspect square checkers on the actual material UV set in front, profile, and at grazing angles. Measure density and directional stretch by region. Check zero-area and flipped triangles, unintended overlaps, chart fragmentation, coverage, and minimum gutter in the evaluated mesh. For an automatic unwrap study, use the same representative assets and constraints for each method and the approved manual baseline. Compare stretch, density, packing, seam visibility, and cleanup time. Report where automatic results still need artist correction.
 

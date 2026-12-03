@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "job_id": "b3f76d79a89b4fc6a35e7d724ba1da43",
+  "revision": "2ad7aad7d5e8409fa118f9470724960c",
+  "mesh_signature": "9dba714bce03466c3c391e03d7827898c94f8089f07324f100bf747fe7c9617b",
+  "maps": {
+    "base_color": "returns/2ad7aad7d5e8409fa118f9470724960c/base_color.png",
+    "normal": "returns/2ad7aad7d5e8409fa118f9470724960c/normal.png",
+    "roughness": "returns/2ad7aad7d5e8409fa118f9470724960c/roughness.png",
+    "metallic": "returns/2ad7aad7d5e8409fa118f9470724960c/metallic.png",
+    "ao": "returns/2ad7aad7d5e8409fa118f9470724960c/ao.png"
+  }
+}

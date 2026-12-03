@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/slate_flagstone/diffuse/slate_flagstone_diffuse.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/slate_flagstone/ao/slate_flagstone_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/slate_flagstone/normal/slate_flagstone_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/slate_flagstone/roughness/slate_flagstone_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Slate Flagstone"
+albedo_texture = ExtResource("albedo")
+roughness = 0.79
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_scale = 0.67
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+uv1_scale = Vector3(0.43, 0.43, 0.43)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

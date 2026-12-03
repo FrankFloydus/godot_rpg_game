@@ -9,6 +9,8 @@ These dependencies support asset creation. Godot runs from the published resourc
 | Auto-Rig Pro 3.76.43 | [GPL Python source](auto-rig-pro-source/src/) with its [source license](auto-rig-pro-source/src/LICENSE.txt) and [package notice](auto-rig-pro-source/PACKAGE-LICENSE.txt) | Install the full vendor ZIP from the licensed account. The source copy supports audit and recovery. The installed extension also needs its vendor assets. |
 | MACHIN3tools 1.10.1 DeusEx | Reinstall from the owner's private Blender profile archive or original vendor ZIP. | Confirm its menus and pies load in Blender 4.2. [Vendor installation guide](https://machin3.io/MACHIN3tools/docs/installation/) |
 | Zen UV 4.5.2.14 | Reinstall from the owner's private Blender profile archive or original vendor ZIP. | Check its UV Editor panel and a test unwrap. Install the matching Zen UV Core separately when using Stack. [Zen UV installation guide](https://zenmastersteam.github.io/Zen-UV/latest/installation/) |
+| RPG Diffuse Maps 1.3.0 | [Project add-on source and usage](rpg_diffuse_maps/README.md). | Package the source and install it in Blender 4.2. Verify the map previews and Studio Lighting on a disposable mesh. Install the [Painter companion](../substance_painter/README.md#install-on-windows) when returning textures from Substance 3D Painter. |
+| AI Pipeline Workflow 0.3.3 | [Project add-on source and usage](ai_pipeline_workflow/README.md). | Package and install the add-on in Blender 4.2. Verify the local Codex ChatGPT login, set the project folder for art context and try one image request from Blender. |
 | Tripo Studio MCP | The public endpoint and official setup below | Authorize the user's Tripo Studio account in the browser. The service runs remotely. |
 
 Keep the full Auto-Rig Pro archive, the UVPackmaster engine installer and any license files in personal licensed storage outside the checkout. The addon and engine have separate licenses. [Auto-Rig Pro license](https://www.lucky3d.fr/auto-rig-pro/doc/license.html) · [UVPackmaster addon license](https://superhivemarket.com/products/uvpackmaster/docs) · [UVPackmaster engine downloads](https://uvpackmaster.com/for-blender/downloads/) · [UVPackmaster engine EULA](https://uvpackmaster.com/wp-content/uploads/Downloads/uvpm-engine-EULA-3.0.4.pdf)
@@ -22,7 +24,7 @@ Keep the full Auto-Rig Pro archive, the UVPackmaster engine installer and any li
 python -B ./dependencies/blender/blender_profile.py install ./dependencies/blender/private/blender-4.2-profile.zip
 ```
 
-3. Open Blender normally and verify the theme, keymap, enabled add-ons and custom presets. Check MACHIN3tools and Zen UV in the viewport or UV Editor. Reconnect MCP in Codex for this checkout, confirm the new machine's UVPackmaster engine path, and complete any sign-in or license activation required by the owning tools. Local asset-library, executable and project paths in the restored profile may need to be pointed at their corresponding locations on the new machine. Use the existing manual steps below for a missing package or dependency.
+3. Open Blender normally and verify the theme, keymap, enabled add-ons and custom presets. Check MACHIN3tools and Zen UV in the viewport or UV Editor. Reconnect MCP in Codex for this checkout, confirm the new machine's UVPackmaster engine path, and complete any sign-in or license activation required by the owning tools. Local asset-library, executable and project paths in the restored profile may need to be pointed at their corresponding locations on the new machine. Use the setup steps below for missing packages, including the project add-on **RPG Diffuse Maps**.
 
 To refresh the private bundle, save Blender preferences and capture the enabled module names as a JSON list from `bpy.context.preferences.addons.keys()`. Run `python -B ./dependencies/blender/blender_profile.py export <new-private-zip> --addon-list <private-json>`. Review what the exporter reports as supplied by Blender or installed separately.
 
@@ -47,6 +49,14 @@ codex mcp add blender -- uv run --locked --project $mcpSource mcp-for-blender
 
 5. Install the full **Auto-Rig Pro** ZIP through **Install from Disk** and enable it. Check its panel and open the intended rig without saving changes for the initial verification. The specimen source tree can inform debugging of that version.
 6. If the private profile archive is unavailable, install the owner's **MACHIN3tools DeusEx** and **Zen UV** vendor ZIPs via **Install from Disk**. Enable both and verify a normal operation from each in Blender. [MACHIN3tools vendor download](https://machin3.gumroad.com/l/MACHIN3tools) · [Zen UV vendor download](https://superhivemarket.com/products/zen-uv)
+
+7. On a new clone, package RPG Diffuse Maps from the Git root. Install the printed ZIP from **Preferences > Get Extensions > Install from Disk**. Enable **RPG Diffuse Maps** in **Add-ons** and save preferences. Select a test mesh with a UV-aligned diffuse. Open **Diffuse Maps** in the 3D View sidebar and verify **Generate Maps**, the five map tabs, **Open Full Map**, and the three lights under **Studio Lighting**. [RPG Diffuse Maps guide](rpg_diffuse_maps/README.md)
+
+```powershell
+./dependencies/blender/Pack-RpgDiffuseMapsAddon.ps1
+```
+
+8. For the AI node editor, follow the [AI Pipeline Workflow installation guide](ai_pipeline_workflow/README.md#install-on-windows). Install it as a separate Blender add-on and confirm that **AI Pipeline Workflow** appears in the editor-type selector. Point **Project Folder** at this checkout to use its art guidance and references.
 
 [MCP for Blender upstream](https://github.com/ahujasid/mcp-for-blender) · [Installing Blender add-ons](https://docs.blender.org/manual/en/4.2/editors/preferences/extensions.html) · [UVPackmaster setup](https://uvpackmaster.com/doc3/blender/3.1.0/10-uvpackmaster-setup/) · [Auto-Rig Pro documentation](https://www.lucky3d.fr/auto-rig-pro/doc/)
 

@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/worn_threshold/diffuse/worn_threshold_diffuse.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/worn_threshold/ao/worn_threshold_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/worn_threshold/normal/worn_threshold_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/worn_threshold/roughness/worn_threshold_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Worn Threshold"
+albedo_color = Color(0.68, 0.64, 0.59, 1)
+albedo_texture = ExtResource("albedo")
+metallic_specular = 0.42
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+uv1_scale = Vector3(0.43, 0.43, 0.43)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

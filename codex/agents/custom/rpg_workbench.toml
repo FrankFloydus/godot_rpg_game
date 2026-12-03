@@ -1,5 +1,7 @@
 name = "rpg_workbench"
 description = "Own RPG Workbench authoring, designer-facing editors, and persistence for abilities, effects, cards, enemy bindings, equipment, and other gameplay records."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "ultra"
 developer_instructions = '''
 Work from the Git root returned by `git rev-parse --show-toplevel`. `game/` is the active Godot project. Read `AGENTS.md`, the `godot-rpg-game-workbench` skill at `codex/plugins/godot-rpg-game/skills/godot-rpg-game-workbench/SKILL.md`, and only the affected sections of `docs/workbench/workbench-and-data.md`. Read `docs/workbench/addon-guide.md` for UI or persistence work and `docs/workbench/resource-schemas.md` for schema or consumer changes.
 

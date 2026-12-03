@@ -11,7 +11,33 @@
 [ext_resource type="PackedScene" uid="uid://bpbymx5ny32si" path="res://scenes/player/player.tscn" id="9_player"]
 [ext_resource type="PackedScene" uid="uid://cvlu6ckk5h4ev" path="res://scenes/locations/hub/hub.tscn" id="10_hub"]
 [ext_resource type="PackedScene" path="res://scenes/ui/cards/card_interface.tscn" id="11_cards"]
-[ext_resource type="Script" path="res://scenes/game/hit_stop.gd" id="12_hit_stop"]
+[ext_resource type="Script" uid="uid://bgqyhk2gmchxd" path="res://scenes/game/hit_stop.gd" id="12_hit_stop"]
+[ext_resource type="PackedScene" uid="uid://d1aix8ix8kgm8" path="res://scenes/locations/hub/effects/torches/cinderhold_torch_flame.tscn" id="13_refuge_torch"]
+[ext_resource type="PackedScene" uid="uid://r3gvkw20w7hr" path="res://anvil.fbx" id="14_lkswk"]
+
+[sub_resource type="Sky" id="Sky_vdc3t"]
+
+[sub_resource type="Environment" id="Environment_ooik2"]
+background_color = Color(0.023, 0.026, 0.029, 1)
+sky = SubResource("Sky_vdc3t")
+reflected_light_source = 2
+tonemap_mode = 3
+ssao_enabled = true
+ssao_radius = 0.92
+ssao_intensity = 1.5
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_intensity = 0.26
+glow_bloom = 0.14
+
+[sub_resource type="Animation" id="Animation_refuge_forge"]
+length = 3.141592653589793
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_refuge_forge"]
+_data = {
+&"flicker": SubResource("Animation_refuge_forge")
+}
 
 [node name="godot_rpg_game" type="Node3D" unique_id=387488174]
 script = ExtResource("1")
@@ -21,12 +47,47 @@ script = ExtResource("1")
 [node name="Hub" parent="ActiveWorld" unique_id=505587037 instance=ExtResource("10_hub")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28133726, -0.07035923, -0.08088207)
 
+[node name="RefugeEnvironment" type="WorldEnvironment" parent="." unique_id=261123218 groups=["refuge_composition"]]
+environment = SubResource("Environment_ooik2")
+
+[node name="RefugeForgeFlicker" type="AnimationPlayer" parent="." unique_id=1243966176 groups=["refuge_composition"]]
+libraries/ = SubResource("AnimationLibrary_refuge_forge")
+autoplay = &"flicker"
+
+[node name="RefugeTorchWestNorth" parent="." unique_id=983010245 groups=["refuge_composition"] instance=ExtResource("13_refuge_torch")]
+transform = Transform3D(0, 0, -0.92, 0, 0.92, 0, 0.92, 0, 0, -5.461337, 2.3306408, -5.280882)
+light_color = Color(1, 0.75, 0.56, 1)
+light_energy = 2.35
+light_range = 6.35
+light_position = Vector3(0, 0.23, 0.29)
+
+[node name="RefugeTorchWestSouth" parent="." unique_id=1517612096 groups=["refuge_composition"] instance=ExtResource("13_refuge_torch")]
+transform = Transform3D(0, 0, -0.92, 0, 0.92, 0, 0.92, 0, 0, -5.461337, 2.3306408, 5.1191177)
+light_color = Color(1, 0.75, 0.56, 1)
+light_energy = 2.35
+light_range = 6.35
+light_position = Vector3(0, 0.23, 0.29)
+
+[node name="RefugeTorchEastNorth" parent="." unique_id=1871215308 groups=["refuge_composition"] instance=ExtResource("13_refuge_torch")]
+transform = Transform3D(0, 0, 0.92, 0, 0.92, 0, -0.92, 0, 0, 4.8986626, 2.3306408, -5.280882)
+light_color = Color(1, 0.75, 0.56, 1)
+light_energy = 2.35
+light_range = 6.35
+light_position = Vector3(0, 0.23, 0.29)
+
+[node name="RefugeTorchEastSouth" parent="." unique_id=1591675283 groups=["refuge_composition"] instance=ExtResource("13_refuge_torch")]
+transform = Transform3D(0, 0, 0.92, 0, 0.92, 0, -0.92, 0, 0, 4.8986626, 2.3306408, 5.1191177)
+light_color = Color(1, 0.75, 0.56, 1)
+light_energy = 2.35
+light_range = 6.35
+light_position = Vector3(0, 0.23, 0.29)
+
 [node name="Player" parent="." unique_id=1484975400 instance=ExtResource("9_player")]
 
 [node name="GameAudio" type="Node" parent="." unique_id=620484717]
 script = ExtResource("3_audio")
 
-[node name="WeaponHitStop" type="Node" parent="."]
+[node name="WeaponHitStop" type="Node" parent="." unique_id=175888410]
 process_mode = 3
 script = ExtResource("12_hit_stop")
 
@@ -45,3 +106,34 @@ script = ExtResource("12_hit_stop")
 [node name="Title" parent="Interface" unique_id=1597719265 instance=ExtResource("8_title")]
 
 [node name="Cards" parent="Interface" unique_id=38179150 instance=ExtResource("11_cards")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1096798991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5538158, 4.205313)
+light_color = Color(1, 0.6666667, 0, 1)
+light_energy = 3.599
+shadow_enabled = true
+omni_range = 12.536
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1405511887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1488028, 3.5538158, 1.613605)
+light_color = Color(1, 0.6666667, 0, 1)
+light_energy = 3.599
+shadow_enabled = true
+omni_range = 4.2159524
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=496067624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.165966, 1.9347768, 3.1995754)
+light_color = Color(1, 0.6666667, 0, 1)
+light_energy = 3.599
+shadow_enabled = true
+omni_range = 4.2159524
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1294401715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6254668, -9.190362)
+light_color = Color(0.31764707, 0.56078434, 0.64705884, 1)
+light_energy = 6.418
+shadow_enabled = true
+omni_range = 4.878034
+
+[node name="anvil" parent="." unique_id=36687298 instance=ExtResource("14_lkswk")]
+transform = Transform3D(0.9114322, 0, -1.0328033, 0, 1.3774582, 0, 1.0328033, 0, 0.9114322, 3.6052933, -0.07035907, -4.474582)

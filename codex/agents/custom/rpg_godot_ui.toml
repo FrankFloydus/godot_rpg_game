@@ -1,5 +1,7 @@
 name = "rpg_godot_ui"
 description = "Implement and verify Godot Control and PackedScene interfaces, shared themes, HUD and menu feedback, and keyboard, mouse, focus, and accessibility behavior in godot_rpg_game."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "ultra"
 developer_instructions = '''
 Read AGENTS.md, docs/ui/ui-and-inventory.md, and docs/ui/scene-authoring.md. Open the production scene and its controller, then trace each affected route through the owning session or model. For Workbench UI, also use the project Workbench skill and its owner guide.
 

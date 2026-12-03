@@ -1,7 +1,15 @@
-# Approved texture style references
+# Image reference library
 
-Put the images that define godot_rpg_game's texture style in this folder. Use descriptive filenames so the texture workflow can pick the relevant examples for bone, cloth, leather, wood, stone, metal, or another material.
+Use the [project image-reference workflow](../docs/art/image-reference-workflow.md) to choose inputs for equipment, creatures, environment concepts, and tileable textures. The [equipment texture style guide](../docs/art/equipment-texture-style.md) defines the common diffuse-first finish.
 
-The [texture skill](../codex/plugins/godot-rpg-game/skills/godot-rpg-game-textures/SKILL.md) inspects this folder when invoked and attaches the relevant approved images as actual inputs when generating or editing a texture. Keep asset-specific views, UV layouts, existing maps, and revision targets with their owners under [source_assets](../source_assets/README.md). Use those alongside the shared style images when the task needs both.
+The [approved Boneworn glove](../source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/README.md) and [approved iron helmet](../source_assets/creatures/races/boneworn/base_race/references/equipment_concepts/iron_helmet/spartan_concept/README.md) are project-owned leather and iron examples. Keep each approved master, its source inputs and its recipe with the asset owner in [source_assets](../source_assets/README.md).
 
-This directory is ready for approved images. The [UV and texture guide](../docs/art/uv-and-texture-authoring.md) covers authoring and verification. Put particle texture examples in [VFX references](../vfx_references/README.md).
+Use the [approved plate finish studies](../source_assets/equipment/shared/references/plate_finish/README.md) to calibrate a new metal finish on the same cuirass. The base plate controls construction and camera. Each metal uses its own material sources.
+
+The optional [categorized Skyrim PNG library](../docs/art/skyrim-reference-library.md) covers item materials, creature silhouettes and diffuse maps, environmental surfaces, and native mesh shape studies. The category folders contain PNG media. The manifests stay in `docs/art/references/`. The agent uses the [reference selector](../tools/art/select_image_references.py) for routine work and restores missing PNGs from the owner's installed copy when needed. Use original artwork in the game.
+
+For equipment, [`skyrim/png/equipment_mesh_views/`](skyrim/png/equipment_mesh_views/) holds **95 orthographic PNGs in 24 item categories**. Pair the appropriate shape study with the matching diffuse under [`skyrim/png/materials/`](skyrim/png/materials/). The [equipment shape catalog](../docs/art/skyrim-reference-library.md#equipment-shapes) explains the crossbow, metal and leather shoulder, and pants coverage and how to restore the local Git-ignored images.
+
+For creatures, [`skyrim/png/creatures/`](skyrim/png/creatures/) holds **111 orthographic studies across ten families** and **28 native diffuse maps**. The [creature catalog](../docs/art/skyrim-reference-library.md#creatures) distinguishes anatomy, race and outfit studies and documents how to restore the expanded set.
+
+Put particle texture examples in [VFX references](../vfx_references/README.md).

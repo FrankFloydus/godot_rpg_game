@@ -1,0 +1,242 @@
+[
+  {
+    "id": "leather-riding-boot",
+    "workflow": "EQUIPMENT",
+    "subject": "Riding boot",
+    "material": "leather",
+    "view": "SIDE",
+    "prompt": "Create this original asset. tall single boot in brown leather, visible instep and folded ankle. Painted contact on seams and in the creases, warmer rubbed instep, heel and rounded toe. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  },
+  {
+    "id": "leather-short-glove",
+    "workflow": "EQUIPMENT",
+    "subject": "Short surveyor glove",
+    "material": "leather",
+    "view": "TOP",
+    "prompt": "Create this original asset. one short glove seen from the dorsal top with an extended hand. Matte hide, darker compression across the knuckles, a few pale flecks where the skin is rubbed, and a darker small thumb seam. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  },
+  {
+    "id": "leather-collared-vest",
+    "workflow": "EQUIPMENT",
+    "subject": "Brown leather vest",
+    "material": "leather",
+    "view": "FRONT",
+    "prompt": "Create this original asset. a sleeveless close-fitting leather vest with a plain square hem and a low folded collar. Use different dye density per panel, dark contact in the armholes and pressed folds, local wear where the sides flex. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  },
+  {
+    "id": "leather-soft-cap",
+    "workflow": "EQUIPMENT",
+    "subject": "Folded leather cap",
+    "material": "leather",
+    "view": "SIDE",
+    "prompt": "Create this original asset. a cap made from two softly joined leather panels with a folded narrow rim. Darker under the turn, lightly rubbed at a few raised creases, matte chocolate brown. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  },
+  {
+    "id": "leather-tool-wrap",
+    "workflow": "PROP",
+    "subject": "Folded leather tool wrap",
+    "material": "leather",
+    "view": "TOP",
+    "prompt": "Create this original asset. one folded leather tool roll with a tie crossing it. Plain thick leather and exposed cut edge. Darken where the tie presses; keep the remainder of the field even with some irregular warm marks. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  },
+  {
+    "id": "leather-map-tube",
+    "workflow": "PROP",
+    "subject": "Leather map tube",
+    "material": "leather",
+    "view": "SIDE",
+    "prompt": "Create this original asset. plain stitched leather sleeve around a simple map tube. Barely visible seam holes, muted wear at the lip and contact beneath the short cover. Let the subdued brown color carry the finish. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  },
+  {
+    "id": "leather-field-satchel",
+    "workflow": "PROP",
+    "subject": "Field satchel",
+    "material": "leather",
+    "view": "FRONT",
+    "prompt": "Create this original asset. one unfussy small leather satchel with a tucked broad flap and rounded bottom. Emphasize compression beneath the flap and warmer dye at the folded corner, without decorative hardware. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  },
+  {
+    "id": "leather-canteen-sling",
+    "workflow": "PROP",
+    "subject": "Leather canteen sling",
+    "material": "leather",
+    "view": "FRONT",
+    "prompt": "Create this original asset. small flask in a full fitted leather sleeve with a short loop. Quiet matte brown, slight tonal changes around the curve and a short low-contrast lace seam around the base. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  },
+  {
+    "id": "leather-stool-seat",
+    "workflow": "ENVIRONMENT",
+    "subject": "Leather workshop stool",
+    "material": "leather",
+    "view": "TOP",
+    "prompt": "Create this original asset. small wooden workshop stool whose leather top fills most of the view. Quiet stretched brown leather with darker compressed stitch contact and a few irregular shifts near the used center. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  },
+  {
+    "id": "leather-bench-cushion",
+    "workflow": "ENVIRONMENT",
+    "subject": "Leather bench cushion",
+    "material": "leather",
+    "view": "FRONT",
+    "prompt": "Create this original asset. one low dark umber leather cushion with a simple welt seam and fine tonal variation where weighted. Use broad compressed forms and darker contacts under the welt. Match the matte leather finish in the visual study, with quiet hide between occasional grain and real seams. The leather is the dominant surface, with painted contact and a few soft rub marks. Use its finish only. Leave out decorative plates, stamped motifs and all-over grain. Make one complete subject.",
+    "references": [
+      {
+        "path": "texture_style_references/skyrim/png/studies/equipment/boneworn_glove_leather_detail.png",
+        "role": "Unadorned native hide detail. Use the quiet values, small irregular grain and tight dark contact near the fold. Use no other construction from this detail."
+      },
+      {
+        "path": "source_assets/creatures/races/boneworn/equipment/hands/long_leather_glove/references/orthographic_concept/front.png",
+        "role": "Approved game leather finish only. Match broad matte values, localized pigment and compressed or rubbed transitions on the requested original form."
+      }
+    ],
+    "comparison": [
+      {
+        "path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png",
+        "role": "Held-out matte hide for restrained localized detail and painted contact."
+      }
+    ]
+  }
+]

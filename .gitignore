@@ -30,6 +30,8 @@ export_credentials.cfg
 *.blend[0-9][0-9]
 /source_assets/**/backups/
 /dependencies/blender/private/
+# Optional, locally extracted reference images from the user's Skyrim installation.
+/texture_style_references/skyrim/png/
 *.save
 !/game/tests/fixtures/**/*.save
 !/game_enemy_roster_reference/tests/fixtures/**/*.save

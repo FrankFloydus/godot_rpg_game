@@ -1,0 +1,16 @@
+{
+  "job_id": "b3f76d79a89b4fc6a35e7d724ba1da43",
+  "resolution": 2048,
+  "mesh_signature": "9dba714bce03466c3c391e03d7827898c94f8089f07324f100bf747fe7c9617b",
+  "mesh": "inputs/b3f76d79a89b4fc6a35e7d724ba1da43/mesh.fbx",
+  "project": "spartan_iron_helmet.spp",
+  "material": "RPGMaterial",
+  "maps": {
+    "roughness": "inputs/b3f76d79a89b4fc6a35e7d724ba1da43/base_roughness.png",
+    "ao": "inputs/b3f76d79a89b4fc6a35e7d724ba1da43/base_ao.png",
+    "normal": "inputs/b3f76d79a89b4fc6a35e7d724ba1da43/base_normal.png",
+    "metallic": "inputs/b3f76d79a89b4fc6a35e7d724ba1da43/base_metallic.png",
+    "base_color": "inputs/b3f76d79a89b4fc6a35e7d724ba1da43/base_color.png"
+  },
+  "version": 1
+}

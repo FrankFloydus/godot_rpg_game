@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/orun_hands/diffuse/orun_hands_diffuse.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/orun_hands/ao/orun_hands_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/orun_hands/normal/orun_hands_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/orun_hands/roughness/orun_hands_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Orun Hands"
+albedo_texture = ExtResource("albedo")
+roughness = 1.0
+roughness_texture = ExtResource("roughness")
+metallic = 0.0
+metallic_specular = 0.3
+normal_enabled = true
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+texture_filter = 5
+texture_repeat = false
+uv1_scale = Vector3(1.0, 1.0, 1.0)

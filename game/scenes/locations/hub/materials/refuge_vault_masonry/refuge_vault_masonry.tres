@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bqr57dxuhji8l"]
+
+[ext_resource type="Texture2D" uid="uid://bv3agccvjpwgn" path="res://scenes/locations/hub/materials/refuge_vault_masonry/ao/refuge_vault_masonry_ao.png" id="ao"]
+[ext_resource type="Texture2D" uid="uid://b1gkyf5te3b4j" path="res://scenes/locations/hub/materials/refuge_vault_masonry/diffuse/refuge_vault_masonry_diffuse.png" id="diffuse"]
+[ext_resource type="Texture2D" uid="uid://cwe6alyq3culj" path="res://scenes/locations/hub/materials/refuge_vault_masonry/normal/refuge_vault_masonry_normal.png" id="normal"]
+[ext_resource type="Texture2D" uid="uid://cnkad1tc5xm5d" path="res://scenes/locations/hub/materials/refuge_vault_masonry/roughness/refuge_vault_masonry_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Refuge Vault Masonry"
+albedo_texture = ExtResource("diffuse")
+metallic_specular = 0.13
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+texture_filter = 5

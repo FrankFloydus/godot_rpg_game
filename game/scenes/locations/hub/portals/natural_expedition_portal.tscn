@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/locations/hub/architecture/fittings/training_gateway.glb" id="1_gateway"]
-[ext_resource type="PackedScene" path="res://shared/world/portals/portal_vortex.tscn" id="2_vortex"]
+[ext_resource type="PackedScene" path="res://shared/world/portals/portal_vortex_visual.tscn" id="2_vortex"]
 
 [sub_resource type="BoxShape3D" id="PillarShape"]
 size = Vector3(0.52, 2.0, 0.64)
@@ -25,7 +25,6 @@ shape = SubResource("PillarShape")
 position = Vector3(0, 1.055, 0)
 scale = Vector3(0.928, 0.956, 1)
 tint = Color(0.46, 0.72, 0.82, 1)
-light_energy = 0.72
 
 [node name="Nameplate" type="Label3D" parent="."]
 position = Vector3(0, 2.52, 0.18)

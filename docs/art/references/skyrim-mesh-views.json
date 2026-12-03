@@ -1,0 +1,3704 @@
+[
+  {
+    "output": "texture_style_references/skyrim/png/creatures/arthropod/silhouette/chaurus.png",
+    "usage": "creature_shape",
+    "category": "arthropod",
+    "path": "arthropod/silhouette/chaurus.png",
+    "kind": "model_orthographic_study",
+    "family": "arthropod",
+    "subject": "chaurus",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/chaurus/character assets/chauurusskin.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/chaurus/chaurus.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/chaurus/chaurus_g.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/chaurus/chaurus_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/chaurus/chaurus.png"
+    ],
+    "foreground_bounds_px": [
+      42,
+      130,
+      678,
+      589
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "2c84967a4d411db12246a851e6eadc9895ab7844f3380dc3717f939976a6ab68"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/arthropod/silhouette/frostbite_spider.png",
+    "usage": "creature_shape",
+    "category": "arthropod",
+    "path": "arthropod/silhouette/frostbite_spider.png",
+    "kind": "model_orthographic_study",
+    "family": "arthropod",
+    "subject": "frostbite_spider",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/frostbitespider/character assets/frostbitespider.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/frostbitespider/frostspider.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/frostbitespider/spider_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/frostbitespider/spiderdesat.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured Eevee",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/frostbitespider/spiderdesat.png"
+    ],
+    "foreground_bounds_px": [
+      42,
+      122,
+      676,
+      596
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "d1808b54442d29a41a77ee7a40469366ecbe5a2728021cc4f97cb781836c5c38"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/arthropod/silhouette/mudcrab.png",
+    "usage": "creature_shape",
+    "category": "arthropod",
+    "path": "arthropod/silhouette/mudcrab.png",
+    "kind": "model_orthographic_study",
+    "family": "arthropod",
+    "subject": "mudcrab",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/mudcrab/character assets/mcrab2.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/mudcrab/mudcrab.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/mudcrab/mudcrab_m.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/mudcrab/mudcrab_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/ore_obsidian_e.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/mudcrab/mudcrab.png"
+    ],
+    "foreground_bounds_px": [
+      41,
+      143,
+      673,
+      576
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "c587345db3ed806b5b10fb992c019dd6347f728f03f9b26a927292cac77ddb4b"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/construct/silhouette/dwarven_sphere.png",
+    "usage": "creature_shape",
+    "category": "construct",
+    "path": "construct/silhouette/dwarven_sphere.png",
+    "kind": "model_orthographic_study",
+    "family": "construct",
+    "subject": "dwarven_sphere",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/dwarvenspherecenturion/character assets/spherecenturion.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvenspherecenturion/dwarvenspherecenturion.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvenspherecenturion/dwarvenspherecenturion_m.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvenspherecenturion/dwarvenspherecenturion_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/bronze_e.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 42,
+    "resolved_color_maps": [
+      "textures/actors/dwarvenspherecenturion/dwarvenspherecenturion.png"
+    ],
+    "foreground_bounds_px": [
+      111,
+      41,
+      610,
+      679
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "4f0a4ede5df75eac3a0e398676465d1080cfca206e1a175f861c06a7db6a126d"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/construct/silhouette/dwarven_spider.png",
+    "usage": "creature_shape",
+    "category": "construct",
+    "path": "construct/silhouette/dwarven_spider.png",
+    "kind": "model_orthographic_study",
+    "family": "construct",
+    "subject": "dwarven_spider",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/dwarvenspider/character assets/dwarvenspidercenturion.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvenspidercenturion/dwarvenspidercenturion.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvenspidercenturion/dwarvenspidercenturion_g.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvenspidercenturion/dwarvenspidercenturion_m.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvenspidercenturion/dwarvenspidercenturion_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/bronze_e.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 14,
+    "resolved_color_maps": [
+      "textures/actors/dwarvenspidercenturion/dwarvenspidercenturion.png"
+    ],
+    "foreground_bounds_px": [
+      41,
+      170,
+      678,
+      550
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "46afd1539d4618a6d28ea2c23e783274c1e74049f4356711877652fd1af24e55"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/construct/silhouette/steam_centurion.png",
+    "usage": "creature_shape",
+    "category": "construct",
+    "path": "construct/silhouette/steam_centurion.png",
+    "kind": "model_orthographic_study",
+    "family": "construct",
+    "subject": "steam_centurion",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/dwarvensteamcenturion/character assets/steamcenturion.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvensteamcenturion/steamcenturion.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvensteamcenturion/steamcenturion_m.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dwarvensteamcenturion/steamcenturion_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/bronze_e.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 15,
+    "resolved_color_maps": [
+      "textures/actors/dwarvensteamcenturion/steamcenturion.png"
+    ],
+    "foreground_bounds_px": [
+      150,
+      41,
+      569,
+      678
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "1af1aa0dd7d274ba961ed0e921c62ed95822dc1e2d65097bbf0de07699a6af27"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/dragon/silhouette/alduin.png",
+    "usage": "creature_shape",
+    "category": "dragon",
+    "path": "dragon/silhouette/alduin.png",
+    "kind": "model_orthographic_study",
+    "family": "dragon",
+    "subject": "alduin",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/alduin/alduin.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/alduin/alduin.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/alduin/alduin_m.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/alduin/alduin_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/alduin/alduineyes.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/alduin/alduineyes_g.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "clay silhouette",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/alduin/alduin.png",
+      "textures/actors/alduin/alduineyes.png"
+    ],
+    "foreground_bounds_px": [
+      42,
+      175,
+      677,
+      545
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "d594a5685f89fbb18a47b29e6d098f98f9748509775ae9a51f2893e28235f6a9"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/elemental/silhouette/frost_atronach.png",
+    "usage": "creature_shape",
+    "category": "elemental",
+    "path": "elemental/silhouette/frost_atronach.png",
+    "kind": "model_orthographic_study",
+    "family": "elemental",
+    "subject": "frost_atronach",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/atronachfrost/character assets/atronachfrost.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/frostatronach/frostatronach.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/frostatronach/frostatronach2_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/frostatronach/frostatronachinner.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/frostatronach/frostatronachouter.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/shinydull_e.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/caves/icecavesubsurfacetint02.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/frostatronach/frostatronachouter.png"
+    ],
+    "foreground_bounds_px": [
+      125,
+      41,
+      594,
+      678
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "75997342d15a50898774b46b2b97b3355bef7d1457abda979e66d51de5cb90c4"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/elemental/silhouette/ice_wraith.png",
+    "usage": "creature_shape",
+    "category": "elemental",
+    "path": "elemental/silhouette/ice_wraith.png",
+    "kind": "model_orthographic_study",
+    "family": "elemental",
+    "subject": "ice_wraith",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/icewraith/character assets/icewraith.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/icewraith/icewraith.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/icewraith/icewraith_b.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/icewraith/icewraith_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/icewraith/icewraithbody.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/quickskydark_e.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/white.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "clay silhouette",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/icewraith/icewraith.png"
+    ],
+    "foreground_bounds_px": [
+      41,
+      71,
+      677,
+      649
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "52bd28ff33fe0781c098c88f4032ec00a6862856b6a4c884c6e19d52f8c4dead"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/elemental/silhouette/spriggan.png",
+    "usage": "creature_shape",
+    "category": "elemental",
+    "path": "elemental/silhouette/spriggan.png",
+    "kind": "model_orthographic_study",
+    "family": "elemental",
+    "subject": "spriggan",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/spriggan/character assets/spriggan.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/spriggan/spriggan.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/spriggan/spriggan_g.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/spriggan/spriggan_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/effects/fxleafbug.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/effects/fxleafbugtile.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/effects/gradients/gradspriggangreen.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 4,
+    "resolved_color_maps": [
+      "textures/actors/spriggan/spriggan.png",
+      "textures/effects/gradients/gradspriggangreen.png"
+    ],
+    "foreground_bounds_px": [
+      192,
+      43,
+      530,
+      679
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "94a42ede308c741eb07e32c34f3ad5492f428c7562ce67982718539180f99827"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/elemental/silhouette/storm_atronach.png",
+    "usage": "creature_shape",
+    "category": "elemental",
+    "path": "elemental/silhouette/storm_atronach.png",
+    "kind": "model_orthographic_study",
+    "family": "elemental",
+    "subject": "storm_atronach",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/atronachstorm/character assets/atronachstorm.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/stormatronach/stormatronach.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/stormatronach/stormatronach_g.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/stormatronach/stormatronach_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "clay silhouette",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/stormatronach/stormatronach.png"
+    ],
+    "foreground_bounds_px": [
+      149,
+      41,
+      571,
+      678
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "bdb9e8f2e68f45b9bea2601dd4c9553a4d3659e3ce8896e4cff2311bef7bafd4"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/humanoid/silhouette/falmer.png",
+    "usage": "creature_shape",
+    "category": "humanoid",
+    "path": "humanoid/silhouette/falmer.png",
+    "kind": "model_orthographic_study",
+    "family": "humanoid",
+    "subject": "falmer",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/falmer/character assets/falmer_male.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/falmer/falmerm.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/falmer/falmerm_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/falmer/falmerm.png"
+    ],
+    "foreground_bounds_px": [
+      96,
+      41,
+      623,
+      678
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "bd83b5faaa78477a44e33809412aecd70a249540d684b2792296346fcc1939e7"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/humanoid/silhouette/giant.png",
+    "usage": "creature_shape",
+    "category": "humanoid",
+    "path": "humanoid/silhouette/giant.png",
+    "kind": "model_orthographic_study",
+    "family": "humanoid",
+    "subject": "giant",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/giant/character assets/giant.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/giant/giant.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/giant/giant_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured Eevee",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/giant/giant.png"
+    ],
+    "foreground_bounds_px": [
+      213,
+      42,
+      507,
+      678
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "8ae7a889c7842f7bf7faddd3e9f831596ec68d69e4135fd6a7da555b28b1d78a"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/humanoid/silhouette/hagraven.png",
+    "usage": "creature_shape",
+    "category": "humanoid",
+    "path": "humanoid/silhouette/hagraven.png",
+    "kind": "model_orthographic_study",
+    "family": "humanoid",
+    "subject": "hagraven",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/hagraven/character assets/hagraven.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/hagraven/hagraven_b.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/hagraven/hagraven_d.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/hagraven/hagraven_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/hagraven/hagraven_d.png"
+    ],
+    "foreground_bounds_px": [
+      45,
+      41,
+      675,
+      679
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "7586464afe843e29c530884510ae4d0b536eef86d2ad731dfca1b0f3bc493a7e"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/humanoid/silhouette/troll.png",
+    "usage": "creature_shape",
+    "category": "humanoid",
+    "path": "humanoid/silhouette/troll.png",
+    "kind": "model_orthographic_study",
+    "family": "humanoid",
+    "subject": "troll",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/troll/character assets/troll.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/troll/troll.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/troll/troll_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/troll/troll_sk_orange.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/troll/troll.png"
+    ],
+    "foreground_bounds_px": [
+      85,
+      142,
+      662,
+      585
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "e8c259b90b248aedf07499788990487ac9296004697fd071b8b4487fa15966dc"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/undead/silhouette/dragon_priest.png",
+    "usage": "creature_shape",
+    "category": "undead",
+    "path": "undead/silhouette/dragon_priest.png",
+    "kind": "model_orthographic_study",
+    "family": "undead",
+    "subject": "dragon_priest",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/dragonpriest/character assets/dragon_priest.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dragon priest/dragonpriest.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/dragon priest/dragonpriest_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/dragon priest/dragonpriest.png"
+    ],
+    "foreground_bounds_px": [
+      152,
+      41,
+      561,
+      669
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "266edad74874ed02986e93133a86be840e913379e8be4f738aa848c4537e55f4"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/undead/silhouette/draugr.png",
+    "usage": "creature_shape",
+    "category": "undead",
+    "path": "undead/silhouette/draugr.png",
+    "kind": "model_orthographic_study",
+    "family": "undead",
+    "subject": "draugr",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/draugr/character assets/draugrmale.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/draugr/armor.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/draugr/armor_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/draugr/draugr.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/draugr/draugr_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/draugr/draugreyes.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/draugr/draugreyes_g.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/draugr/draugreyes_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/draugr/armor.png",
+      "textures/actors/draugr/draugr.png"
+    ],
+    "foreground_bounds_px": [
+      199,
+      44,
+      521,
+      678
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "1298425afec1fbb0411afd40e75733d743f5edef12c33032c27af1a3e2c5fca4"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/undead/silhouette/skeleton.png",
+    "usage": "creature_shape",
+    "category": "undead",
+    "path": "undead/silhouette/skeleton.png",
+    "kind": "model_orthographic_study",
+    "family": "undead",
+    "subject": "skeleton",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/skeleton/testskeleton.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/skeleton/skeleton.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/skeleton/skeleton_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/skeleton/skeleton.png"
+    ],
+    "foreground_bounds_px": [
+      199,
+      41,
+      521,
+      678
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "a5ce7958113826e25fab7824861fef6ef443217d64f8ba1fc6da8fb47d33ec5b"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/undead/silhouette/vampire_lord.png",
+    "usage": "creature_shape",
+    "category": "undead",
+    "path": "undead/silhouette/vampire_lord.png",
+    "kind": "model_orthographic_study",
+    "family": "undead",
+    "subject": "vampire_lord",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/vampirelord/character assets/vampirelord.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/character/eyes/eyebrown_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/character/eyes/eyebrown_sk.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/character/eyes/eyedemon.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/character/eyes/eyeenvironmentmask_m.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/vampirelord/vampirelord.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/vampirelord/vampirelord_m.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/vampirelord/vampirelord_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/vampirelord/vampirelord_sk.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/eyecubemap.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/shinydullds_e.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/character/eyes/eyedemon.png",
+      "textures/actors/vampirelord/vampirelord.png"
+    ],
+    "foreground_bounds_px": [
+      46,
+      41,
+      674,
+      678
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "2be9803bd78a853a7c78db6ca1b620063db24ab4170268fbf22b823e23842cc6"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/wildlife/silhouette/brown_bear.png",
+    "usage": "creature_shape",
+    "category": "wildlife",
+    "path": "wildlife/silhouette/brown_bear.png",
+    "kind": "model_orthographic_study",
+    "family": "wildlife",
+    "subject": "brown_bear",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/bear/character assets/bear.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/bear/bear.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/bear/bear_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures0.bsa",
+        "member": "textures/actors/bear/bear_sk.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/bear/bear.png"
+    ],
+    "foreground_bounds_px": [
+      98,
+      42,
+      622,
+      678
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "e27a5bdfdfcf701e9504fa4d9f3a2aac09884782d1be474b3d04a8ada586007f"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/wildlife/silhouette/elk.png",
+    "usage": "creature_shape",
+    "category": "wildlife",
+    "path": "wildlife/silhouette/elk.png",
+    "kind": "model_orthographic_study",
+    "family": "wildlife",
+    "subject": "elk",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/deer/character assets/elk_maleskin.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/elk/elkbody.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/elk/elkbody_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/elk/elkbody_sk.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/elk/elkeye_m.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/eyecubemap.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 4,
+    "resolved_color_maps": [
+      "textures/actors/elk/elkbody.png"
+    ],
+    "foreground_bounds_px": [
+      80,
+      42,
+      639,
+      679
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "9fbd217b91a28375c7f35f8766b66f322e57c9f1ed92f0e8292c1cf24b020ebd"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/wildlife/silhouette/hare.png",
+    "usage": "creature_shape",
+    "category": "wildlife",
+    "path": "wildlife/silhouette/hare.png",
+    "kind": "model_orthographic_study",
+    "family": "wildlife",
+    "subject": "hare",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/ambient/hare/character assets/rabbit.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/rabbit/rabbit.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/rabbit/rabbit_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/cubemaps/eyecubemap.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/rabbit/rabbit.png"
+    ],
+    "foreground_bounds_px": [
+      41,
+      47,
+      678,
+      672
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "4ffa471c35c9c8a939998e46c8502d9c5d412448ac9198f394dc5888c3a50df4"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/wildlife/silhouette/horker.png",
+    "usage": "creature_shape",
+    "category": "wildlife",
+    "path": "wildlife/silhouette/horker.png",
+    "kind": "model_orthographic_study",
+    "family": "wildlife",
+    "subject": "horker",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/horker/character assets/horker.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/horker/horker.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/horker/horker_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/horker/horkerwhiskers.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/horker/horkerwhiskers_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/horker/horkerwhiskerstranslucent.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/horker/horker.png",
+      "textures/actors/horker/horkerwhiskers.png"
+    ],
+    "foreground_bounds_px": [
+      42,
+      249,
+      678,
+      470
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "43c4211359f1415313dea455ec045e021a3b2ff85f09ade47b81c46726fa7db3"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/wildlife/silhouette/mammoth.png",
+    "usage": "creature_shape",
+    "category": "wildlife",
+    "path": "wildlife/silhouette/mammoth.png",
+    "kind": "model_orthographic_study",
+    "family": "wildlife",
+    "subject": "mammoth",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/mammoth/character assets/mammothwild.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/mammoth/mammoth.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/mammoth/mammoth_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/mammoth/mammoth_sk.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/mammoth/mammoth.png"
+    ],
+    "foreground_bounds_px": [
+      94,
+      162,
+      630,
+      570
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "c9820302c0b3bd73b8e894184de895c34ac0b4b4dd02ec07468209ced088ff90"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/wildlife/silhouette/red_fox.png",
+    "usage": "creature_shape",
+    "category": "wildlife",
+    "path": "wildlife/silhouette/red_fox.png",
+    "kind": "model_orthographic_study",
+    "family": "wildlife",
+    "subject": "red_fox",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/wolf/fox.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/fox/fox.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/fox/fox_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/fox/fox.png"
+    ],
+    "foreground_bounds_px": [
+      41,
+      166,
+      678,
+      554
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "8667f5db6fafce26d12d307fd95bf3113a7ef6dcf4cbc66737dce71ff40d1c13"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/wildlife/silhouette/sabre_cat.png",
+    "usage": "creature_shape",
+    "category": "wildlife",
+    "path": "wildlife/silhouette/sabre_cat.png",
+    "kind": "model_orthographic_study",
+    "family": "wildlife",
+    "subject": "sabre_cat",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/sabrecat/character assets/sabrecat.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/sabrecat/sabrecat.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/sabrecat/sabrecat_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/sabrecat/sabrecat_sk.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 4,
+    "resolved_color_maps": [
+      "textures/actors/sabrecat/sabrecat.png"
+    ],
+    "foreground_bounds_px": [
+      41,
+      146,
+      679,
+      573
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "3e4d5beddc22bf6d546ea1bf14539c3b01970493f29db81eaab82b6c6502e402"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/wildlife/silhouette/skeever.png",
+    "usage": "creature_shape",
+    "category": "wildlife",
+    "path": "wildlife/silhouette/skeever.png",
+    "kind": "model_orthographic_study",
+    "family": "wildlife",
+    "subject": "skeever",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/skeever/character assets/skeever.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/skeever/skeever.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/skeever/skeever_n.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/skeever/skeever_sk.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 2,
+    "resolved_color_maps": [
+      "textures/actors/skeever/skeever.png"
+    ],
+    "foreground_bounds_px": [
+      42,
+      193,
+      678,
+      526
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "8a81476e517131723830bb5d582b7875e0e7f486f2a4c360b314981bdb3d9224"
+  },
+  {
+    "output": "texture_style_references/skyrim/png/creatures/wildlife/silhouette/timber_wolf.png",
+    "usage": "creature_shape",
+    "category": "wildlife",
+    "path": "wildlife/silhouette/timber_wolf.png",
+    "kind": "model_orthographic_study",
+    "family": "wildlife",
+    "subject": "timber_wolf",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/actors/wolf/wolftest.nif",
+    "texture_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/wolf/wolf.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/wolf/wolf_b.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/actors/wolf/wolf_n.dds"
+      }
+    ],
+    "width": 720,
+    "height": 720,
+    "camera": "orthographic oblique study",
+    "texture_mode": "textured workbench",
+    "mesh_parts": 1,
+    "resolved_color_maps": [
+      "textures/actors/wolf/wolf.png"
+    ],
+    "foreground_bounds_px": [
+      41,
+      149,
+      678,
+      578
+    ],
+    "stage": "model import of original geometry; bind or model rest pose where applicable",
+    "sha256": "66d7d7c61def67eab6878a5f9045e54a5cc46865c74437c172f5ef9e10c444ea"
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "dungeon vaulted arch",
+    "category": "arches",
+    "title": "dungeon vaulted arch",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/whiterun/wrinteriors/wrdungeon/wrdunintarch768.nif",
+    "source_sha256": "2e43340a1ffb171dab07175694b937753f93c76e3b446cb77102743c0c728820",
+    "output": "texture_style_references/skyrim/png/environment/shapes/arches/dungeon_vaulted_arch__wrdunintarch768.png",
+    "faces": 702,
+    "diffuse_images": [
+      "wrcitywall01.dds",
+      "wrplasterdecals.dds",
+      "wrslatefloor01.dds",
+      "wrtrims01.dds",
+      "wrwoodfloorint01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 5,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "e69654e8c403b0e7a3eb6fc4f7e11c2c3117f6e092bf7d92408023f5f5760090",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrcitywall01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrplasterdecals.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrslatefloor01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrtrims01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodfloorint01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1942,
+    "subject_bounds_px": [
+      52,
+      243,
+      748,
+      557
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "dwemer wall arch",
+    "category": "arches",
+    "title": "dwemer wall arch",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/dungeons/dwemer/walls/dwewallarch01.nif",
+    "source_sha256": "22f7f61447a74b3cd563ffc8cbe5dc9858099e07a315a4667c8d3ad4fb63ca74",
+    "output": "texture_style_references/skyrim/png/environment/shapes/arches/dwemer_wall_arch__dwewallarch01.png",
+    "faces": 580,
+    "diffuse_images": [
+      "dwestoneborders03.dds",
+      "dwestonefloor02.dds",
+      "dwestonefloor04.dds",
+      "dwestonewall01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 4,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "65b3f43c2280ec63f9a2b2ae2f46a81f015004719b8f6ab9ef0571793cb902c5",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/dwemerruins/dwestoneborders03.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/dwemerruins/dwestonefloor02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/dwemerruins/dwestonefloor04.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/dwemerruins/dwestonewall01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2695,
+    "subject_bounds_px": [
+      65,
+      154,
+      735,
+      652
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "freestanding dungeon arch",
+    "category": "arches",
+    "title": "freestanding dungeon arch",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/whiterun/wrinteriors/wrdungeon/wrdunintwallfreearch01.nif",
+    "source_sha256": "0747ede354c08aa7477aa79c8edd8bfe10f467e95e2647b45385b3c545a4020d",
+    "output": "texture_style_references/skyrim/png/environment/shapes/arches/freestanding_dungeon_arch__wrdunintwallfreearch01.png",
+    "faces": 189,
+    "diffuse_images": [
+      "wrcitywall01.dds",
+      "wrplasterdecals.dds",
+      "wrslate02.dds",
+      "wrwoodfloorint01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 4,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "4822ffe4d0a1f4f9c09b9b0cb37c66e5fa21309c0cd60f6833a76fdfe254bccc",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrcitywall01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrplasterdecals.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrslate02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodfloorint01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.283,
+    "subject_bounds_px": [
+      172,
+      53,
+      628,
+      747
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "imperial stone hall arch",
+    "category": "arches",
+    "title": "imperial stone hall arch",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/dungeons/imperial/clutterkits/imphallarch01.nif",
+    "source_sha256": "7368a403f317af9667ce4a57c5a17438fdf29eded5143bf44a994c218c3ec796",
+    "output": "texture_style_references/skyrim/png/environment/shapes/arches/imperial_stone_hall_arch__imphallarch01.png",
+    "faces": 684,
+    "diffuse_images": [
+      "impdirt01.dds",
+      "impwall01.dds",
+      "impwood01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "63f349c181217d08ec16de4294191cf29b184be69613c6d0bdfd30293e5bffdc",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/imperial/impdirt01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/dungeons/imperial/impwall01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/dungeons/imperial/impwood01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2002,
+    "subject_bounds_px": [
+      133,
+      53,
+      668,
+      741
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "markarth masonry arch",
+    "category": "arches",
+    "title": "markarth masonry arch",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/markarth/mrkarch01.nif",
+    "source_sha256": "2c4abf609b98b1a2007bd7432361c49837f96d223760dfeeab81bd4b9bcbdc8a",
+    "output": "texture_style_references/skyrim/png/environment/shapes/arches/markarth_masonry_arch__mrkarch01.png",
+    "faces": 888,
+    "diffuse_images": [
+      "crackrock4b.dds",
+      "mrkcolm01.dds",
+      "mrkkingrock01.dds",
+      "mrkrockdesigns01.dds",
+      "mrkstoneborders03.dds",
+      "mrkstonehorz01.dds",
+      "mrkthirds01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 7,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "bbf4c2468fcb19e69c1f391f587c18ce5170c46c833a9c02d3c2ff094a8aa61d",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/crackrock4b.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkcolm01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkkingrock01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkrockdesigns01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkstoneborders03.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkstonehorz01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkthirds01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2922,
+    "subject_bounds_px": [
+      86,
+      58,
+      714,
+      746
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "nordic hall arch",
+    "category": "arches",
+    "title": "nordic hall arch",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/dungeons/nordic/chambers/norhallofstoriesarch01.nif",
+    "source_sha256": "052edb672072799b53fb47c33ab45ffaf8c4b10865383bf5945829c1c06e7866",
+    "output": "texture_style_references/skyrim/png/environment/shapes/arches/nordic_hall_arch__norhallofstoriesarch01.png",
+    "faces": 1244,
+    "diffuse_images": [
+      "ridgedstone08.dds",
+      "ridgedstonewall01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "cf0f6438ed0054298475050726928f097e3ce36cb4116c530b1e04ebd8df2724",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/ridgedstone08.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/ridgedstonewall01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2392,
+    "subject_bounds_px": [
+      52,
+      210,
+      743,
+      616
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "timber garden arch",
+    "category": "arches",
+    "title": "timber garden arch",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/whiterun/wrbuildings/wrtrellisarch01.nif",
+    "source_sha256": "d063d34865781782c4b9d4adb62d5bb4a446cf7d6137e85509d2e8e15a4f674f",
+    "output": "texture_style_references/skyrim/png/environment/shapes/arches/timber_garden_arch__wrtrellisarch01.png",
+    "faces": 428,
+    "diffuse_images": [
+      "naildecal.dds",
+      "wrtrellisvines01.dds",
+      "wrtrims01.dds",
+      "wrwoodbeam01.dds",
+      "wrwoodlattice01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 5,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "0048291753e9937ee98edd02bf8c540010075131c1d99d115699256484a98198",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/naildecal.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrtrellisvines01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrtrims01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodbeam01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodlattice01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0651,
+    "subject_bounds_px": [
+      58,
+      251,
+      694,
+      570
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "imperial stone bridge",
+    "category": "bridges",
+    "title": "imperial stone bridge",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/dungeons/imperial/exterior/impextbridge01.nif",
+    "source_sha256": "ca09d6b8f91773214c84a96c72eeeda99762d81cbf0d276ec218435697076419",
+    "output": "texture_style_references/skyrim/png/environment/shapes/bridges/imperial_stone_bridge__impextbridge01.png",
+    "faces": 400,
+    "diffuse_images": [
+      "impextwall01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "63f5fd6e613f315e2edf2a3405d0a7871090dfe7391dde24ed0e8f382aaca9f9",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/imperial/impextwall01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1265,
+    "subject_bounds_px": [
+      65,
+      251,
+      738,
+      613
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "landscape bridge",
+    "category": "bridges",
+    "title": "landscape bridge",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/bridges/bridge01.nif",
+    "source_sha256": "8f2950a7c6bfa698088c4df5f41ee07e7027e186612e849f8917d9f15c27303a",
+    "output": "texture_style_references/skyrim/png/environment/shapes/bridges/landscape_bridge__bridge01.png",
+    "faces": 4750,
+    "diffuse_images": [
+      "bridge01.dds",
+      "dirt02.dds",
+      "road01.dds",
+      "roaddetails01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 5,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "5842cfb0471b98b4eca61c408ed611144bb63db40032cf0d9888dc9a7773c032",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/dirt02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/roads/bridge01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/roads/road01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/roads/roaddetails01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.3039,
+    "subject_bounds_px": [
+      63,
+      137,
+      737,
+      689
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "nordic raised bridge",
+    "category": "bridges",
+    "title": "nordic raised bridge",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/lod/nordicexterior/nortmpextplattowerbridgefree01.nif",
+    "source_sha256": "dfaf791fa4df89f4eacecfde6790ac082e138fb6879605f576c11b8ab982dfe9",
+    "output": "texture_style_references/skyrim/png/environment/shapes/bridges/nordic_raised_bridge__nortmpextplattowerbridgefree01.png",
+    "faces": 52,
+    "diffuse_images": [
+      "nordictempleext_lod.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "fca46dbb442d6f498e7a8f0a99eb8df121476ab0e1c6b3f1ac554551dbc8d4c2",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/lod/nordictempleext_lod.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2713,
+    "subject_bounds_px": [
+      127,
+      91,
+      713,
+      600
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "scaffold wood bridge",
+    "category": "bridges",
+    "title": "scaffold wood bridge",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/whiterun/wrscaffold/wrwoodbridge01.nif",
+    "source_sha256": "bfe2dd12de8fc75d5cce1267b3b7cec0aa8ea212d33b13fd272805439e1f36cb",
+    "output": "texture_style_references/skyrim/png/environment/shapes/bridges/scaffold_wood_bridge__wrwoodbridge01.png",
+    "faces": 516,
+    "diffuse_images": [
+      "wrcitywall01.dds",
+      "wrtrims01.dds",
+      "wrwoodplanks01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "86dda245b82d58c56fcf659782caf085e0a5ac38a39093b8ac9d93769ee44852",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrcitywall01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrtrims01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodplanks01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1734,
+    "subject_bounds_px": [
+      59,
+      250,
+      738,
+      590
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "thatched farmhouse",
+    "category": "buildings",
+    "title": "thatched farmhouse",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/farmhouse/farmhouse01.nif",
+    "source_sha256": "e43d9a80bc60b05289c3fb3da6dcb3c6d2f6892d5b91dfacf457145158b5b836",
+    "output": "texture_style_references/skyrim/png/environment/shapes/buildings/thatched_farmhouse__farmhouse01.png",
+    "faces": 2376,
+    "diffuse_images": [
+      "farmhouse01.dds",
+      "farmwindowinterior01.dds",
+      "stonewall01.dds",
+      "thatch02.dds",
+      "thatch03.dds",
+      "woodpost02.dds",
+      "woodwalkway01.dds",
+      "woodwall01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 8,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "d727dbc6674696402aed8e88e3b7e3f59e8dbc955b65d6bfc05aaeb2a951240c",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/farmhouse01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/farmwindowinterior01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/stonewall01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/thatch02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/thatch03.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/woodpost02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/woodwalkway01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/woodwall01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2012,
+    "subject_bounds_px": [
+      85,
+      188,
+      715,
+      643
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "timber shack",
+    "category": "buildings",
+    "title": "timber shack",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/whiterun/wrbuildings/wrhouseshack01.nif",
+    "source_sha256": "2b7a3fa182146f534d52e65d29e1ad9f59e0b014711dfab7c0cc2b6b939d0620",
+    "output": "texture_style_references/skyrim/png/environment/shapes/buildings/timber_shack__wrhouseshack01.png",
+    "faces": 4539,
+    "diffuse_images": [
+      "wrtrims01.dds",
+      "wrwindows01.dds",
+      "wrwoodbeam01.dds",
+      "wrwoodlattice01.dds",
+      "wrwoodplanks01.dds",
+      "wrwoodplanks03.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 6,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "5790022625ed48c5234c1e3d6c6701920d1b61f9f62401781065d13737b7420b",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrtrims01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwindows01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodbeam01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodlattice01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodplanks01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodplanks03.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.252,
+    "subject_bounds_px": [
+      103,
+      174,
+      745,
+      678
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "timber watchtower",
+    "category": "buildings",
+    "title": "timber watchtower",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/clutter/stockade/stockadetower01.nif",
+    "source_sha256": "85bb12ad971108749660547705ad525a8acecea1620b8f18662cf7f48c0112cf",
+    "output": "texture_style_references/skyrim/png/environment/shapes/buildings/timber_watchtower__stockadetower01.png",
+    "faces": 5982,
+    "diffuse_images": [
+      "stockadeextra01.dds",
+      "stockadeplanks01.dds",
+      "stockadewood01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "8767191dd212570a28273541c3d197dde06bc6826387b287a3318f5c730f905a",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadeextra01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadeplanks01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadewood01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2255,
+    "subject_bounds_px": [
+      169,
+      159,
+      735,
+      705
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "castle stone column",
+    "category": "columns",
+    "title": "castle stone column",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/whiterun/wrinteriors/wrcastle/wrintcastlestonecolumn01.nif",
+    "source_sha256": "259cc3e81b2d9e4a54d9aae9214463bd6752e466017220f6be0d159f7c9c7668",
+    "output": "texture_style_references/skyrim/png/environment/shapes/columns/castle_stone_column__wrintcastlestonecolumn01.png",
+    "faces": 134,
+    "diffuse_images": [
+      "wrcitywalltrims01.dds",
+      "wrwoodbeamint01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "f671d734e9002225373ed09e43cfba0bde226416db16e899ca52fbeaf80406c7",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrcitywalltrims01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodbeamint01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0544,
+    "subject_bounds_px": [
+      343,
+      55,
+      457,
+      748
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "high hrothgar column",
+    "category": "columns",
+    "title": "high hrothgar column",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/highhrothgar/hhcolumn01.nif",
+    "source_sha256": "2b10f3d66e9402456eea794bfa19110151ddada812e104a16084824677139d8b",
+    "output": "texture_style_references/skyrim/png/environment/shapes/columns/high_hrothgar_column__hhcolumn01.png",
+    "faces": 106,
+    "diffuse_images": [
+      "hhcol01.dds",
+      "hhwin01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "2a98fa5283f1160818c52ad2b4751113b03df37aa08ec192a07729987bc313f5",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/highhrothgar/hhcol01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/highhrothgar/hhwin01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1782,
+    "subject_bounds_px": [
+      302,
+      62,
+      500,
+      744
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "temple freestanding pillar",
+    "category": "columns",
+    "title": "temple freestanding pillar",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/skyhaventemple/clutter/skyhavenfreepillar01.nif",
+    "source_sha256": "c857b7b430e0852725f130b6ca7f9d8e6bae249e99705cec9a6aadc660ed4ea3",
+    "output": "texture_style_references/skyrim/png/environment/shapes/columns/temple_freestanding_pillar__skyhavenfreepillar01.png",
+    "faces": 790,
+    "diffuse_images": [
+      "skyhavendetails01.dds",
+      "skyhavenstonedetails.dds",
+      "skyhavenstones01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "d0c4d638e5f936aafb27f2e9f928d2bdb09bcab9e01f5d79f2ce1323ec12b8df",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/skyhaventemple/skyhavendetails01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/skyhaventemple/skyhavenstonedetails.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/skyhaventemple/skyhavenstones01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1147,
+    "subject_bounds_px": [
+      323,
+      66,
+      476,
+      747
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "timber support column",
+    "category": "columns",
+    "title": "timber support column",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/whiterun/wrinteriors/wrshackinterior/wrshintfreecolumn01.nif",
+    "source_sha256": "787aa893af892d231260f436ceff1651c7100b5a29c2ee1b6e666a16148bcdd3",
+    "output": "texture_style_references/skyrim/png/environment/shapes/columns/timber_support_column__wrshintfreecolumn01.png",
+    "faces": 36,
+    "diffuse_images": [
+      "wrwoodbeamint01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "a31510e0d02b5246faa7b21c497bb0ff1b1f0b4c2bb4c7757efffbd0be8d2483",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodbeamint01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0569,
+    "subject_bounds_px": [
+      362,
+      55,
+      440,
+      737
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "windhelm thick hall pillar",
+    "category": "columns",
+    "title": "windhelm thick hall pillar",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/windhelm/interiorkits/castle/whintcastlehallpillar01.nif",
+    "source_sha256": "2e519f1a01d38a6e4508ce9c2b8ea20ac360ac3487d1b976f3c43387437245b2",
+    "output": "texture_style_references/skyrim/png/environment/shapes/columns/windhelm_thick_hall_pillar__whintcastlehallpillar01.png",
+    "faces": 304,
+    "diffuse_images": [
+      "whbird01.dds",
+      "whblocktrimcaps.dds",
+      "whtalosbrick.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "efb4ad0ee31612c989410011ec90c80a9ec30a72b791d6eeb468971a4ecea5f6",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/windhelm/whbird01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures2.bsa",
+        "member": "textures/architecture/windhelm/whblocktrimcaps.dds"
+      },
+      {
+        "archive": "Skyrim - Textures2.bsa",
+        "member": "textures/architecture/windhelm/whtalosbrick.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1217,
+    "subject_bounds_px": [
+      285,
+      52,
+      493,
+      723
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "fortified gate door",
+    "category": "doors",
+    "title": "fortified gate door",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/solitude/sgatedoor.nif",
+    "source_sha256": "f80842ccca1bd1427732b03d9aec01f28420c66e434578362821cf844d09890d",
+    "output": "texture_style_references/skyrim/png/environment/shapes/doors/fortified_gate_door__sgatedoor.png",
+    "faces": 1031,
+    "diffuse_images": [
+      "sdoorgate01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "83f7d91ea43c241ad12365bbb390e9c365af453a09e51e2e16e3844cc13b8e21",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/solitude/sdoorgate01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.3235,
+    "subject_bounds_px": [
+      197,
+      64,
+      601,
+      748
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "high hrothgar door",
+    "category": "doors",
+    "title": "high hrothgar door",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/highhrothgar/hhdoor01.nif",
+    "source_sha256": "1548bd29477663c0bba1402d39c6260a82423fb0fb40608d43f3d2bea6946390",
+    "output": "texture_style_references/skyrim/png/environment/shapes/doors/high_hrothgar_door__hhdoor01.png",
+    "faces": 6600,
+    "diffuse_images": [
+      "hhdoor01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "1c2bc942f3b1062487376c59ddb0d2c9d645d3df86e2cde910318dac8e26a04d",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/highhrothgar/hhdoor01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.3245,
+    "subject_bounds_px": [
+      233,
+      58,
+      570,
+      746
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "markarth stone door",
+    "category": "doors",
+    "title": "markarth stone door",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/markarth/mrkdoor01.nif",
+    "source_sha256": "b032bc392b0fb3340b4b2fdea1f6d1e695af7d02558907decda646372c603912",
+    "output": "texture_style_references/skyrim/png/environment/shapes/doors/markarth_stone_door__mrkdoor01.png",
+    "faces": 410,
+    "diffuse_images": [
+      "irondoor2.dds",
+      "wrwoodbeam01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "7020027c2ed2de3d3b4b202b9e9a88a791c660050a0a3ff925b3e24e8eab0f66",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/irondoor2.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodbeam01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.5537,
+    "subject_bounds_px": [
+      123,
+      53,
+      666,
+      742
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "orc longhouse door",
+    "category": "doors",
+    "title": "orc longhouse door",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/orclonghouse/orcdoor01.nif",
+    "source_sha256": "eb2501782a4c7f262668c5c482d487e6958f0945ad52a077ccb924b584684d7a",
+    "output": "texture_style_references/skyrim/png/environment/shapes/doors/orc_longhouse_door__orcdoor01.png",
+    "faces": 1940,
+    "diffuse_images": [
+      "platedroof.dds",
+      "woodwalkway01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "5cfa6e1ca74e342645b071007fe0b4b842d57cc63ee2e9d5da4c965704b02507",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/woodwalkway01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/platedroof.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.4049,
+    "subject_bounds_px": [
+      191,
+      52,
+      609,
+      748
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "prison barred door",
+    "category": "doors",
+    "title": "prison barred door",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/solitude/doors/sdoorjail01.nif",
+    "source_sha256": "fd779178aa5b57743ed4132d1b301988d67ec0ab9c7e6a8df5d483ebd9dc5b06",
+    "output": "texture_style_references/skyrim/png/environment/shapes/doors/prison_barred_door__sdoorjail01.png",
+    "faces": 1436,
+    "diffuse_images": [
+      "smetaldoorl01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 13,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "9417c23d0787b7cbefe706b35b8913cf9aafe38619fd16d52842b4ad80529f32",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/solitude/smetaldoorl01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.3269,
+    "subject_bounds_px": [
+      143,
+      67,
+      657,
+      748
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "riften keep door",
+    "category": "doors",
+    "title": "riften keep door",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/riften/riftenkeepdoor01.nif",
+    "source_sha256": "00ce0731ca9aecbce042ecebe1b2e9587461c01d051882068de38336057aea33",
+    "output": "texture_style_references/skyrim/png/environment/shapes/doors/riften_keep_door__riftenkeepdoor01.png",
+    "faces": 1168,
+    "diffuse_images": [
+      "riftenkeepdoor01.dds",
+      "riftenlogdetails01.dds",
+      "riftensiding01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 12,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "6a22f890694a5e512c16b3a8938f993ef3d9776ae9c1f95cbecbb9ef1d37cf3b",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/riften/riftenkeepdoor01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/riften/riftenlogdetails01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/riften/riftensiding01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.3306,
+    "subject_bounds_px": [
+      221,
+      69,
+      578,
+      748
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "solitude house door",
+    "category": "doors",
+    "title": "solitude house door",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/solitude/shousedoor01.nif",
+    "source_sha256": "a5ad02168f627863035152938acc2148002592ae828c6d9c4df23cf3f8e78928",
+    "output": "texture_style_references/skyrim/png/environment/shapes/doors/solitude_house_door__shousedoor01.png",
+    "faces": 1588,
+    "diffuse_images": [
+      "sdoor01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 4,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "b74079790f897a173ccea510a124131dce680a0f31182f2a31c63a7e70dce10a",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/solitude/sdoor01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.3381,
+    "subject_bounds_px": [
+      219,
+      66,
+      589,
+      746
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "timber farmhouse door",
+    "category": "doors",
+    "title": "timber farmhouse door",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/farmhouse/farmhousedoor01.nif",
+    "source_sha256": "ec4f0271245b90e5c3ceed6b47f61e66d5b07f6ce232e4a176d424cc0df7de61",
+    "output": "texture_style_references/skyrim/png/environment/shapes/doors/timber_farmhouse_door__farmhousedoor01.png",
+    "faces": 204,
+    "diffuse_images": [
+      "farmhouse01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "1ccfc66739429de06e0cb8e68837794a5667bc8df50bd5f2046bcb791de48bdc",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/farmhouse01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2471,
+    "subject_bounds_px": [
+      219,
+      55,
+      574,
+      748
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "coopered mead barrel",
+    "category": "props",
+    "title": "coopered mead barrel",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/clutter/meadery/meadbarrel01.nif",
+    "source_sha256": "bd8967d4ae9fde702eee5c8118be7568b0547e15f3192bc64d33e5d25c5bc09f",
+    "output": "texture_style_references/skyrim/png/environment/shapes/props/coopered_mead_barrel__meadbarrel01.png",
+    "faces": 508,
+    "diffuse_images": [
+      "meadbarrel01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 4,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "09ae6bf4ad7fc7e435a66d5bbcd71ac9e38261b57b29cf6f0a09724cb3e18280",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/meadery/meadbarrel01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.4137,
+    "subject_bounds_px": [
+      106,
+      140,
+      694,
+      747
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "imperial brazier",
+    "category": "props",
+    "title": "imperial brazier",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/clutter/imperial/impbrazier01.nif",
+    "source_sha256": "f49d6a5469223ec6a6b91f0e817f6212d4f10729047f15cc3fa0d24766607795",
+    "output": "texture_style_references/skyrim/png/environment/shapes/props/imperial_brazier__impbrazier01.png",
+    "faces": 2228,
+    "diffuse_images": [
+      "imperialwallsconce01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "62592f620980e670ffc4687088c5f9f111466f339385db19e8f67439c73c1280",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/imperial/imperialwallsconce01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1654,
+    "subject_bounds_px": [
+      151,
+      225,
+      648,
+      557
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "large rain barrel",
+    "category": "props",
+    "title": "large rain barrel",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/clutter/largerainbarrel01.nif",
+    "source_sha256": "943eac31bc0472c16e65db0d99d41224cb820dec7350e9665738952930eb66d5",
+    "output": "texture_style_references/skyrim/png/environment/shapes/props/large_rain_barrel__largerainbarrel01.png",
+    "faces": 3218,
+    "diffuse_images": [
+      "woodmetalstrip02.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "e886db52c8c5213ab1cdc71db6cddb6aa94307d0e8c046e5f7b616e7b30239b1",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/woodmetalstrip02.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.3077,
+    "subject_bounds_px": [
+      214,
+      85,
+      606,
+      696
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "timber and stone well",
+    "category": "props",
+    "title": "timber and stone well",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/farmhouse/farmwell01.nif",
+    "source_sha256": "43ae2d293f935411713ba8b54ad966b0c96dc04887489990b8ac76cb862751a8",
+    "output": "texture_style_references/skyrim/png/environment/shapes/props/timber_and_stone_well__farmwell01.png",
+    "faces": 2434,
+    "diffuse_images": [
+      "farmhouse01.dds",
+      "rope01.dds",
+      "stonefloor01.dds",
+      "stonewall01.dds",
+      "stonewall02.dds",
+      "woodpost02.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 6,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "d56c7d0312faf33e20a845ec2bac61431bb88d7668d7fb5697ae7ed4621931d9",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/farmhouse01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/rope01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/stonefloor01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/stonewall01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/stonewall02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/woodpost02.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.167,
+    "subject_bounds_px": [
+      150,
+      173,
+      650,
+      604
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "fractured boulder cluster",
+    "category": "rocks",
+    "title": "fractured boulder cluster",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/rocks/rockpilel01.nif",
+    "source_sha256": "92bda149235e43bd1fa8f52c11f28cc79058305f14ea914387012dd2e5ba7885",
+    "output": "texture_style_references/skyrim/png/environment/shapes/rocks/fractured_boulder_cluster__rockpilel01.png",
+    "faces": 1786,
+    "diffuse_images": [
+      "mountainslab02.dds",
+      "rocks01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "e4aac950d2d63d1edf2b6576f8fa5509cfc5f73621962419fb0cbf548ebe3d40",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/mountains/mountainslab02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/rocks01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0983,
+    "subject_bounds_px": [
+      143,
+      281,
+      698,
+      604
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "irregular small rock cluster",
+    "category": "rocks",
+    "title": "irregular small rock cluster",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/rocks/rockpiles02.nif",
+    "source_sha256": "a3113139e2aad2473119508b0742e6b52fddcb50b4cd0f2fba0f5955e2e831c7",
+    "output": "texture_style_references/skyrim/png/environment/shapes/rocks/irregular_small_rock_cluster__rockpiles02.png",
+    "faces": 240,
+    "diffuse_images": [
+      "dirt02.dds",
+      "mountainslab02.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "a3ee86509549129051fce0f760394c7c0aa35b43d8d09436c02d6c57021a1180",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/dirt02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/mountains/mountainslab02.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1374,
+    "subject_bounds_px": [
+      142,
+      287,
+      629,
+      562
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "rock mine entrance",
+    "category": "rocks",
+    "title": "rock mine entrance",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/rocks/rockcliffmineentrance.nif",
+    "source_sha256": "04295fb7b6577ff210c72f98d6b750e4271df12a2e77a50b5f68be29d5ee29eb",
+    "output": "texture_style_references/skyrim/png/environment/shapes/rocks/rock_mine_entrance__rockcliffmineentrance.png",
+    "faces": 2149,
+    "diffuse_images": [
+      "dirt02.dds",
+      "mountainslab02.dds",
+      "rocks01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "e3ac8ff66a42b271179512ba898af77f68f334e4be3330a78f373f1976bf0588",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/dirt02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/mountains/mountainslab02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/rocks01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.218,
+    "subject_bounds_px": [
+      161,
+      90,
+      689,
+      597
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "rounded boulder cluster",
+    "category": "rocks",
+    "title": "rounded boulder cluster",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/rocks/rockpilem02.nif",
+    "source_sha256": "b7054eee42b4d7ed28d0f5c643cd3cabec35aa2cd3f18042adbbd639cb610681",
+    "output": "texture_style_references/skyrim/png/environment/shapes/rocks/rounded_boulder_cluster__rockpilem02.png",
+    "faces": 938,
+    "diffuse_images": [
+      "dirt02.dds",
+      "mountainslab02.dds",
+      "rocks01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 4,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "0d1985c2d03dd64b7051f06d14157ba272d027542d0fe62b8b86bd40f3b98ef2",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/dirt02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/mountains/mountainslab02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/rocks01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1474,
+    "subject_bounds_px": [
+      126,
+      298,
+      722,
+      542
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "tall cliff section",
+    "category": "rocks",
+    "title": "tall cliff section",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/rocks/rockcliff01.nif",
+    "source_sha256": "25ca7d9bb999f4440d6960da173d755ebf026f33f7e4235ec5c4d6ff670b7163",
+    "output": "texture_style_references/skyrim/png/environment/shapes/rocks/tall_cliff_section__rockcliff01.png",
+    "faces": 1728,
+    "diffuse_images": [
+      "dirt02.dds",
+      "mountainslab01.dds",
+      "mountainslab02.dds",
+      "rocks01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 4,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "bf4c805ff6a17f616351993fdd3ab28b870fd7fbad9b27c3d946e1371d5a7cf9",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/dirt02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/mountains/mountainslab01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/mountains/mountainslab02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/rocks01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2112,
+    "subject_bounds_px": [
+      118,
+      141,
+      701,
+      672
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "nordic exterior wall opening",
+    "category": "ruins",
+    "title": "nordic exterior wall opening",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/dungeons/nordic/exterior/walls/norextwallbg1wayarch01.nif",
+    "source_sha256": "66b32a3ddbb3c74a486e873e6dcd2c48751472363641b6c322332740f86c91c4",
+    "output": "texture_style_references/skyrim/png/environment/shapes/ruins/nordic_exterior_wall_opening__norextwallbg1wayarch01.png",
+    "faces": 1614,
+    "diffuse_images": [
+      "mossdirtpile01.dds",
+      "ridgedstone02a.dds",
+      "ridgedstone06.dds",
+      "rubblepile02.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 4,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "d50f18eabb13a836ed3f398fa29d8165328cc7384422736ab56007de58e52b8f",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/mossdirtpile01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/ridgedstone02a.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/ridgedstone06.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/rubblepile02.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.438,
+    "subject_bounds_px": [
+      104,
+      88,
+      696,
+      737
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "nordic ruined tower",
+    "category": "ruins",
+    "title": "nordic ruined tower",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/dungeons/nordic/exterior/towers/nortowerruins01.nif",
+    "source_sha256": "f203070568fedf86b9c3ca9f2b64109def92f2b40eebb6173fe6ad7e28be3ed0",
+    "output": "texture_style_references/skyrim/png/environment/shapes/ruins/nordic_ruined_tower__nortowerruins01.png",
+    "faces": 5356,
+    "diffuse_images": [
+      "ridgedstone02a.dds",
+      "ridgedstone05.dds",
+      "ridgedstone06.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "50b89ba9c1fa174dc718d0b9d6ef988d5060d4a0e0a9d8b55a741179f334492b",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/ridgedstone02a.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/ridgedstone05.dds"
+      },
+      {
+        "archive": "Skyrim - Textures4.bsa",
+        "member": "textures/dungeons/ridgedstone06.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2264,
+    "subject_bounds_px": [
+      262,
+      78,
+      537,
+      709
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "ruined timber shack",
+    "category": "ruins",
+    "title": "ruined timber shack",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/whiterun/wrbuildings/wrhouseshack01destroyed.nif",
+    "source_sha256": "9828ecfb08f9ca1598bf8c7e1ae8a4263f2ff09518219246b9d7b27605319d9d",
+    "output": "texture_style_references/skyrim/png/environment/shapes/ruins/ruined_timber_shack__wrhouseshack01destroyed.png",
+    "faces": 4936,
+    "diffuse_images": [
+      "wrdoor02.dds",
+      "wrdragontile01.dds",
+      "wrroofintdecal.dds",
+      "wrtrims01.dds",
+      "wrwindows01.dds",
+      "wrwoodbeam01.dds",
+      "wrwoodlattice01.dds",
+      "wrwoodplanks01.dds",
+      "wrwoodplanks03.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 9,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "a52f98a140d801474c4df8b401fa428eccc971cf5de1bb2fc71ffe9b61879d89",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrdoor02.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrdragontile01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrroofintdecal.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrtrims01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwindows01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodbeam01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodlattice01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodplanks01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodplanks03.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1932,
+    "subject_bounds_px": [
+      100,
+      179,
+      696,
+      647
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "curved stone steps",
+    "category": "stairs",
+    "title": "curved stone steps",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/highhrothgar/hhsteps13curvel.nif",
+    "source_sha256": "a5e8b2193f4d9cdacb95e4ee34fc9f4449c4884468562539243092ba0744b34e",
+    "output": "texture_style_references/skyrim/png/environment/shapes/stairs/curved_stone_steps__hhsteps13curvel.png",
+    "faces": 1160,
+    "diffuse_images": [
+      "hhsteps02.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "f9716718077683cea13d5e1d08320d673ad842d5f1a3b221d8ab803b7c1443e9",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/highhrothgar/hhsteps02.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1064,
+    "subject_bounds_px": [
+      130,
+      241,
+      715,
+      511
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "high hrothgar double stairs",
+    "category": "stairs",
+    "title": "high hrothgar double stairs",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/highhrothgar/hhlgbaydoublestairs01.nif",
+    "source_sha256": "fda533dfc677d606dfccd8b031d240fdc837dbb2f0693cccb1a09faf33f85420",
+    "output": "texture_style_references/skyrim/png/environment/shapes/stairs/high_hrothgar_double_stairs__hhlgbaydoublestairs01.png",
+    "faces": 1124,
+    "diffuse_images": [
+      "hhcol01.dds",
+      "hhintsteps01.dds",
+      "hhwall01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "4cfacf8b3f7a581cdaa705ba8759e55329c0260549075decbf20d7072c71379f",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/highhrothgar/hhcol01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/highhrothgar/hhintsteps01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/highhrothgar/hhwall01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1392,
+    "subject_bounds_px": [
+      53,
+      275,
+      748,
+      657
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "markarth keep stairs",
+    "category": "stairs",
+    "title": "markarth keep stairs",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/markarth/mrkkeepsteps01.nif",
+    "source_sha256": "55b7388e35d69401bd4c4297fdfb4ae235a80c6efe4f27933f589ebf04fdae5c",
+    "output": "texture_style_references/skyrim/png/environment/shapes/stairs/markarth_keep_stairs__mrkkeepsteps01.png",
+    "faces": 338,
+    "diffuse_images": [
+      "mrkstairschunky01.dds",
+      "mrkstoneblocks03.dds",
+      "mrkstonehorz01.dds",
+      "mrkthirds01.dds",
+      "mrktileslates01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 5,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "8c0eec4a414a684a2abd98bc008496f314112fb574d3a39625e7bfba226899c5",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkstairschunky01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkstoneblocks03.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkstonehorz01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrkthirds01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/markarth/mrktileslates01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1698,
+    "subject_bounds_px": [
+      230,
+      266,
+      694,
+      666
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "stockade scaffold stair",
+    "category": "stairs",
+    "title": "stockade scaffold stair",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/clutter/stockade/stockadescaffoldstairs01.nif",
+    "source_sha256": "6c0480205f6cd0220165b89ad81ae58faa728c2d92a86178f936d724779fc2cb",
+    "output": "texture_style_references/skyrim/png/environment/shapes/stairs/stockade_scaffold_stair__stockadescaffoldstairs01.png",
+    "faces": 1084,
+    "diffuse_images": [
+      "stockadeextra01.dds",
+      "stockadeplanks01.dds",
+      "stockadewood01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "d207a85cd507433c8def141289f424d5a8807287d081efa46da9e04586055389",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadeextra01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadeplanks01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadewood01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.2358,
+    "subject_bounds_px": [
+      112,
+      69,
+      706,
+      744
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "temple freestanding stair",
+    "category": "stairs",
+    "title": "temple freestanding stair",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/skyhaventemple/clutter/skyhaventmpextstairsfree01.nif",
+    "source_sha256": "50a1c586fb8f000fa557be59be181a85631fab1b7ec1c275e02e1109552aaefb",
+    "output": "texture_style_references/skyrim/png/environment/shapes/stairs/temple_freestanding_stair__skyhaventmpextstairsfree01.png",
+    "faces": 400,
+    "diffuse_images": [
+      "skyhavenstones01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "3a88a9518f9ece82bb6989564fd7cbf374b1cba78a0999cf14db88a89dfd215d",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/skyhaventemple/skyhavenstones01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1199,
+    "subject_bounds_px": [
+      88,
+      243,
+      742,
+      538
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "timber dock stairs",
+    "category": "stairs",
+    "title": "timber dock stairs",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/docks/dockstepsdown01.nif",
+    "source_sha256": "c3085ad60097400e514c90dfff16d1cf309e5d3dc86d2353b134a2aed2612065",
+    "output": "texture_style_references/skyrim/png/environment/shapes/stairs/timber_dock_stairs__dockstepsdown01.png",
+    "faces": 1624,
+    "diffuse_images": [
+      "riftencanalplanks01.dds",
+      "riftencanalwood01.dds",
+      "sgrate.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "07d3fbd26ff1843cc8dcec46c8a67fabd45dbcf9d59e7fa00c41c70e78297a40",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/riften/riftencanalplanks01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/riften/riftencanalwood01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/solitude/sgrate.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1498,
+    "subject_bounds_px": [
+      173,
+      159,
+      613,
+      730
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "splayed timber barricade",
+    "category": "timber",
+    "title": "splayed timber barricade",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/clutter/stockade/stockadebarricade/stockadebarricade01.nif",
+    "source_sha256": "85bb91922f0af6d11592e949693eab669ece907a1cf160973f084a1ccef4e6a7",
+    "output": "texture_style_references/skyrim/png/environment/shapes/timber/splayed_timber_barricade__stockadebarricade01.png",
+    "faces": 3910,
+    "diffuse_images": [
+      "stockadeextra01.dds",
+      "stockadewood01.dds",
+      "woodedgetrim01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 12,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "ff04f160768d66108f4b944ac6ba68c1b476fb49e4f5b2337b6b6caeabc1e3d8",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/edgetrim/woodedgetrim01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadeextra01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadewood01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0546,
+    "subject_bounds_px": [
+      83,
+      304,
+      723,
+      509
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "timber beam support",
+    "category": "timber",
+    "title": "timber beam support",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/whiterun/wrinteriors/wrshackinterior/wrshintbeamsupport01.nif",
+    "source_sha256": "783ffe6a4e53e92129aa5b59755619d24acfb63f0e63abf1bbae6092b2bd4c03",
+    "output": "texture_style_references/skyrim/png/environment/shapes/timber/timber_beam_support__wrshintbeamsupport01.png",
+    "faces": 172,
+    "diffuse_images": [
+      "wrwoodfloorint01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 1,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "59bde6de61ec841072d24cffd2159e073cdce609643ec2173f9c600d3c8a132d",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/whiterun/wrwoodfloorint01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0841,
+    "subject_bounds_px": [
+      56,
+      198,
+      744,
+      621
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "timber palisade walkway",
+    "category": "timber",
+    "title": "timber palisade walkway",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/clutter/stockade/stockadewallstraight01.nif",
+    "source_sha256": "68e133f8709f29328a8f7802d4aec586ff20cf91714aaf2f7393c24e82d0a5d7",
+    "output": "texture_style_references/skyrim/png/environment/shapes/timber/timber_palisade_walkway__stockadewallstraight01.png",
+    "faces": 667,
+    "diffuse_images": [
+      "stockadeextra01.dds",
+      "stockadewood01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "addda475ea7cdbf2f24582551e990f67fc28cf69b2620eb85b00d3e6b2fb0e9b",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadeextra01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadewood01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.3698,
+    "subject_bounds_px": [
+      89,
+      161,
+      738,
+      657
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "wood panel window",
+    "category": "timber",
+    "title": "wood panel window",
+    "archive": "Skyrim - Meshes0.bsa",
+    "member": "meshes/architecture/shackkit/shackwallwindow01.nif",
+    "source_sha256": "dd7f70466277d63dc0382c541e1a31a35afdd09bb8ddb07c681bac564c9af241",
+    "output": "texture_style_references/skyrim/png/environment/shapes/timber/wood_panel_window__shackwallwindow01.png",
+    "faces": 304,
+    "diffuse_images": [
+      "shipwoodside01.dds",
+      "stockadeextra01.dds",
+      "stockadewood01.dds"
+    ],
+    "engine": "BLENDER_WORKBENCH",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 3,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "bde4f15887410a7ebd16ef7b43edf8472736dd459d1bdf47e350eee14153957d",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadeextra01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures3.bsa",
+        "member": "textures/clutter/stockade/stockadewood01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/dungeons/ships/shipwoodside01.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.4428,
+    "subject_bounds_px": [
+      52,
+      108,
+      748,
+      690
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "fallen aspen log",
+    "category": "vegetation",
+    "title": "fallen aspen log",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/trees/treeaspenlog01.nif",
+    "source_sha256": "03e56321fd07cdd098ff1171e7b4f58544742047250e892902b493445a6737f4",
+    "output": "texture_style_references/skyrim/png/environment/shapes/vegetation/fallen_aspen_log__treeaspenlog01.png",
+    "faces": 879,
+    "diffuse_images": [
+      "treeaspenaddon01.dds",
+      "treeaspenbarkcomp.dds",
+      "treeaspenbranchcomp.dds"
+    ],
+    "engine": "BLENDER_EEVEE_NEXT",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 6,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "1021f21ce65735c7c73d038b1b5b6459837c44705b84b9f149407cefcf85fa99",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treeaspenaddon01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treeaspenbarkcomp.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treeaspenbranchcomp.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0566,
+    "subject_bounds_px": [
+      53,
+      222,
+      748,
+      578
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "mature aspen",
+    "category": "vegetation",
+    "title": "mature aspen",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/trees/treeaspen01.nif",
+    "source_sha256": "f4f8eff129d72bfb1570f5e4423aa0af7a8cb69e4a5bffbec21dabf3d9ff0aaa",
+    "output": "texture_style_references/skyrim/png/environment/shapes/vegetation/mature_aspen__treeaspen01.png",
+    "faces": 921,
+    "diffuse_images": [
+      "treeaspenbarkcomp.dds",
+      "treeaspenbranchcomp.dds"
+    ],
+    "engine": "BLENDER_EEVEE_NEXT",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "ec2e61b4c03eab862a487f7b01a4dddd2835754cd4b92f97d63bf9e7b72854ad",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treeaspenbarkcomp.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treeaspenbranchcomp.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0343,
+    "subject_bounds_px": [
+      279,
+      55,
+      521,
+      748
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "mature pine",
+    "category": "vegetation",
+    "title": "mature pine",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/trees/treepineforest01.nif",
+    "source_sha256": "a6eb4d889bf29ca663868bec9f815e4b7543e1ebc71b2f07d8172bd06bd20035",
+    "output": "texture_style_references/skyrim/png/environment/shapes/vegetation/mature_pine__treepineforest01.png",
+    "faces": 2141,
+    "diffuse_images": [
+      "treepineforestbarkcomp.dds",
+      "treepineforestbranchcomp.dds"
+    ],
+    "engine": "BLENDER_EEVEE_NEXT",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "55342aaf5c9e8301151f9920f736a17ca6da42495749aaea28d6d1390a7120dc",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treepineforestbarkcomp.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treepineforestbranchcomp.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0722,
+    "subject_bounds_px": [
+      292,
+      80,
+      491,
+      733
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "pine stump",
+    "category": "vegetation",
+    "title": "pine stump",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/trees/treepineforeststump01.nif",
+    "source_sha256": "b1263146a62e012aa28b9ce3d94d745cf08ec8b391a5d1200b74a8b989c7eed6",
+    "output": "texture_style_references/skyrim/png/environment/shapes/vegetation/pine_stump__treepineforeststump01.png",
+    "faces": 2922,
+    "diffuse_images": [
+      "ivy01.dds",
+      "pineforest01.dds",
+      "treepineforestaddon01.dds",
+      "treepineforestbarkcomp.dds",
+      "treepineforestbranchcomp.dds"
+    ],
+    "engine": "BLENDER_EEVEE_NEXT",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 5,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "5a4f69e23d7251f785abbc32627b60494e08d797af95dccdada8f01b6866edd3",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures1.bsa",
+        "member": "textures/architecture/farmhouse/ivy01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/pineforest01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treepineforestaddon01.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treepineforestbarkcomp.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treepineforestbranchcomp.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.1483,
+    "subject_bounds_px": [
+      83,
+      147,
+      748,
+      654
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "slender aspen",
+    "category": "vegetation",
+    "title": "slender aspen",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/trees/treeaspen05.nif",
+    "source_sha256": "eecb728ebe4651bfa257917ef4862ec8fd9bdfd3690cd616e3570c22ae1c3e78",
+    "output": "texture_style_references/skyrim/png/environment/shapes/vegetation/slender_aspen__treeaspen05.png",
+    "faces": 318,
+    "diffuse_images": [
+      "treeaspenbarkcomp.dds",
+      "treeaspenbranchcomp.dds"
+    ],
+    "engine": "BLENDER_EEVEE_NEXT",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "14304d886b5c75e32b9bb93c4fd78626450d921d2a43c94f4015b472967cebfc",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treeaspenbarkcomp.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treeaspenbranchcomp.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0486,
+    "subject_bounds_px": [
+      216,
+      82,
+      542,
+      720
+    ]
+  },
+  {
+    "usage": "environment_shape",
+    "subject": "slender pine",
+    "category": "vegetation",
+    "title": "slender pine",
+    "archive": "Skyrim - Meshes1.bsa",
+    "member": "meshes/landscape/trees/treepineforest05.nif",
+    "source_sha256": "6350f36e456cb5c9c42703f22cf2b06e27f3f62e3802c12915f828c9a3b253ba",
+    "output": "texture_style_references/skyrim/png/environment/shapes/vegetation/slender_pine__treepineforest05.png",
+    "faces": 291,
+    "diffuse_images": [
+      "treepineforestbarkcomp.dds",
+      "treepineforestbranchcomp.dds"
+    ],
+    "engine": "BLENDER_EEVEE_NEXT",
+    "projection": "isolated orthographic three-quarter shape study",
+    "mesh_objects": 2,
+    "size": [
+      800,
+      800
+    ],
+    "sha256": "81cda1f7bb46fbf53d2a2ecd077bba08fcdc6cb30a8a496d93e40222297d8d8a",
+    "diffuse_sources": [
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treepineforestbarkcomp.dds"
+      },
+      {
+        "archive": "Skyrim - Textures5.bsa",
+        "member": "textures/landscape/trees/treepineforestbranchcomp.dds"
+      }
+    ],
+    "subject_pixel_occupancy": 0.0546,
+    "subject_bounds_px": [
+      317,
+      104,
+      515,
+      735
+    ]
+  }
+]

@@ -35,11 +35,59 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path="res://script/import/matte_model_import.gd"
+import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Ash and heat scaled iron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/forged_iron/forged_iron.tres",
+"use_external/path": "res://scenes/locations/hub/materials/forged_iron/forged_iron.tres"
+},
+"Hammer-dressed black iron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/forged_iron/forged_iron.tres",
+"use_external/path": "res://scenes/locations/hub/materials/forged_iron/forged_iron.tres"
+},
+"Old burlap sacking": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/worn_linen/worn_linen.tres",
+"use_external/path": "res://scenes/locations/hub/materials/worn_linen/worn_linen.tres"
+},
+"Repaired warm linen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/worn_linen/worn_linen.tres",
+"use_external/path": "res://scenes/locations/hub/materials/worn_linen/worn_linen.tres"
+},
+"Seasoned oak with muted grain": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/old_oak/old_oak.tres",
+"use_external/path": "res://scenes/locations/hub/materials/old_oak/old_oak.tres"
+},
+"Soot-darkened hearth masonry": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/charcoal_ashlar/charcoal_ashlar.tres",
+"use_external/path": "res://scenes/locations/hub/materials/charcoal_ashlar/charcoal_ashlar.tres"
+},
+"Tooled and worn hide": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/waxed_leather/waxed_leather.tres",
+"use_external/path": "res://scenes/locations/hub/materials/waxed_leather/waxed_leather.tres"
+},
+"Weathered exterior hearth limestone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/refuge_dressed_stone/refuge_dressed_stone.tres",
+"use_external/path": "res://scenes/locations/hub/materials/refuge_dressed_stone/refuge_dressed_stone.tres"
+},
+"Worn and burnished steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/burnished_steel/burnished_steel.tres",
+"use_external/path": "res://scenes/locations/hub/materials/burnished_steel/burnished_steel.tres"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

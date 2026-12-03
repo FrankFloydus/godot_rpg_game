@@ -6,7 +6,7 @@ The portable workspace is published on [`main`](https://github.com/FrankFloydus/
 
 1. Install Git with Git LFS and **Godot 4.7 for Windows x86-64, standard single precision**. Use the console executable in a terminal. If it is outside `PATH`, bind its actual path to a session variable such as `$GodotConsole` and invoke it with `& $GodotConsole`.
 2. Clone with `git clone https://github.com/FrankFloydus/godot_rpg_game.git` and open that checkout. Run `git lfs install --local`, `git lfs pull`, and `git lfs fsck` there. Confirm that Git shows `main` and that `game/`, `docs/`, `source_assets/`, and `codex/` are present.
-3. Import [game/project.godot](../../game/project.godot) in the editor or run the commands below from the workspace. Keep the two Godot projects' user data separate. [Verification guide](engineering-and-verification.md) · [Archived project](../../game_enemy_roster_reference/project.godot)
+3. Install Blender before opening [game/project.godot](../../game/project.godot). If Godot needs the path, set **Editor Settings → Filesystem → Import → Blender → Blender Path** to the Blender executable. This supports the direct Cinderhold architecture import. Import in the editor or run the commands below from the workspace. Keep the two Godot projects' user data separate. [Verification guide](engineering-and-verification.md) · [Archived project](../../game_enemy_roster_reference/project.godot)
 
 ```powershell
 godot --headless --path game --import
@@ -21,6 +21,8 @@ If the first Windows scan fails to register the native extension classes, open t
 Open the Git root in a current Codex client and review and trust the checkout. The repository provides skill discovery entries and a local plugin configured for the trusted project. [Codex setup and plugin fallback](../../codex/README.md)
 
 Follow [Blender and Tripo setup](../../dependencies/blender/README.md) for a new authoring workstation. When the owner's private Blender 4.2 profile archive is present, restore and verify it after cloning. The current project name selects `%APPDATA%/Godot/app_userdata/godot_rpg_game` on Windows. The roster reference uses the separate `%APPDATA%/godot_rpg_game_enemy_roster_reference` folder. Transfer any needed game checkpoints separately from Git.
+
+To continue the current material benchmark on another computer, open the [laptop handoff](../plans/active/2026-12-03-material-parity-handoff.md) with the matching checkout and its evidence package. It records steps to restore private Skyrim PNGs and resume real Blender node tests.
 
 ## Repository assets
 

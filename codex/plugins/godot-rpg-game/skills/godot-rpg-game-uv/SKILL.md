@@ -13,6 +13,8 @@ Record the material's actual UV input, the intended atlas size and mips, whether
 
 Inspect the source topology and evaluated triangles. Use solid shading, face orientation, grazing views, and edge and vertex incidence to distinguish a hole, flipped face, overlapping geometry, UV collapse, and missing texture coverage. Keep intentional cavities and articulation gaps. When the task allows a local repair, preserve the surrounding silhouette, rim normals, skin weights, material assignments, and shape keys where present. Check the repaired outline and faces before unwrapping.
 
+For a downloaded Tripo equipment mesh, follow the [equipment production workflow](../../../../../docs/art/equipment-production.md). Assess UVs after fitting and topology cleanup. Save usable maps and their original face-corner UVs before changing the layout. For an untextured mesh, check the final fitted mesh before handing its UVs to material authoring.
+
 ## Plan seams by anatomy
 
 Start with understandable, paintable charts. Route cuts behind prominent forms, under creases, or in recessed surfaces. An eye socket can form a continuous depression in the face chart. A through-opening or handle may need a relief cut to make the chart unfoldable. Locate each proposed cut on the skinned mesh and check how it reads in representative poses.

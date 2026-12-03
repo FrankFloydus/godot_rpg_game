@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/burnished_steel/diffuse/burnished_steel_diffuse.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/burnished_steel/ao/burnished_steel_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/burnished_steel/normal/burnished_steel_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/burnished_steel/roughness/burnished_steel_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Burnished Steel"
+albedo_texture = ExtResource("albedo")
+roughness = 1.0
+roughness_texture = ExtResource("roughness")
+metallic = 1.0
+metallic_specular = 0.42
+normal_enabled = true
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+texture_filter = 5
+texture_repeat = true
+uv1_scale = Vector3(1.0, 1.0, 1.0)

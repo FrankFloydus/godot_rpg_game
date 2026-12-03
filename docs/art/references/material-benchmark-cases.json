@@ -1,0 +1,73 @@
+[
+  {
+    "id": "steel-plate",
+    "workflow": "EQUIPMENT",
+    "subject": "Steel plate pauldron",
+    "material": "steel",
+    "view": "FRONT",
+    "count": 2,
+    "prompt": "Original compact three-lame steel pauldron. Lightly worn. Use charcoal to cool blue-green steel with restrained directional rubbing. The raised lip takes an intermittent narrow light above a tight shadow. Keep fasteners low and small, with irregular contacts. Shallow scuff groups have a low-contrast dark core and a partial pale lip.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/equipment_mesh_views/shoulders/orcish_pauldron_context.png", "role": "Held-out native comparison for tight overlaps and uneven metal wear."}]
+  },
+  {
+    "id": "leather-shoulder",
+    "workflow": "EQUIPMENT",
+    "subject": "Leather pauldron",
+    "material": "leather",
+    "view": "FRONT",
+    "prompt": "An original dark russet leather shoulder guard with one rolled stitched cap and two unequal lapped tabs. Show matte faces, broad compressed bends, irregular rubbed color and tight dark seam contact. A few thread marks follow the seam.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/leather/equipment_plain_leather_gloves.png", "role": "Held-out leather color and compression study."}]
+  },
+  {
+    "id": "woven-cloth",
+    "workflow": "EQUIPMENT",
+    "subject": "Cloth mage robe",
+    "material": "cloth",
+    "view": "FRONT",
+    "prompt": "An original slate-blue woven linen robe with a ribbed closure, a loose folded hem and a broad muted dyed panel at the waist. Present the robe alone. Contact darks follow the stacked folds and seam. Slight irregular dye and quiet texture remain subordinate to form.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/cloth/equipment_mage_apprentice_robe.png", "role": "Held-out cloth for matte dye, relative fold tones and the scale of woven detail."}]
+  },
+  {
+    "id": "bow-wood",
+    "workflow": "EQUIPMENT",
+    "subject": "Wood hunting bow",
+    "material": "wood",
+    "view": "FRONT",
+    "prompt": "Original plain ash hunting bow with a worn central grip. Show dry long wood grain that follows the limbs, with modest warm color shifts and localized rub by the grip. Keep the form clear and the grain unpolished.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/wood/equipment_iron_bow_wood.png", "role": "Held-out aged wood diffuse with lengthwise grain."}]
+  },
+  {
+    "id": "bone-creature",
+    "workflow": "CREATURE",
+    "subject": "Undead skeleton",
+    "view": "FRONT",
+    "prompt": "Original thin human skeleton creature in neutral A-pose, full front. Pale warm-gray bone, narrow dusty ochre pores and sheltered creases, subtle cool staining, and abrasion on actual joint prominences. The bone should look old and dry.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/bone_horn/item_horker_tusk.png", "role": "Held-out dull worn surface and restrained variation. Compare finish only."}]
+  },
+  {
+    "id": "chitin-creature",
+    "workflow": "CREATURE",
+    "subject": "Chaurus arthropod",
+    "view": "SIDE",
+    "prompt": "An original low cave arthropod with six legs and four interlocking dark brown chitin shields along its back, resting in side view. Hard faces read through muted blue-black and brown tones, narrower contacts between segments, and dull short accents at turns. Give the underside different value and texture.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/creatures/arthropod/diffuse/chaurus.png", "role": "Native chitin surface comparison."}]
+  },
+  {
+    "id": "dirt-path",
+    "workflow": "SURFACE",
+    "subject": "Damp compact dirt trail",
+    "material": "soil",
+    "view": "TOP",
+    "prompt": "A seamless square diffuse for compact forest-trail dirt, one meter across, with irregular cool soil, small patches of brown silt, worn clods and a couple of faint embedded bark fragments. Start from the reference's photo-derived feature scale. Keep illumination even and edge features continuous.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/soil_dirt/dirtpath01.png", "role": "Measure packed earth, subdued color and small debris at native scale and in repeat."}]
+  },
+  {
+    "id": "stone-masonry",
+    "workflow": "SURFACE",
+    "subject": "Dark ruin stone masonry",
+    "material": "masonry",
+    "view": "TOP",
+    "prompt": "A seamless square overhead diffuse of dark old stone masonry. Irregular roughly cut gray blocks, broken seams with shallow dark contact, quiet exposed faces and restrained mineral stains. Tile both axes and keep the photographic scale of the reference.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/stone_masonry_paving/mrkstoneblocks03.png", "role": "Native seam scale, exposed stone texture and tonal groups."}]
+  }
+]

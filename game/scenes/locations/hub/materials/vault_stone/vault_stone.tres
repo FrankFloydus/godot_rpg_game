@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/vault_stone/diffuse/vault_stone_diffuse.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/vault_stone/ao/vault_stone_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/vault_stone/normal/vault_stone_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/vault_stone/roughness/vault_stone_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Vault Stone"
+cull_mode = 2
+albedo_color = Color(0.83, 0.84, 0.88, 1)
+albedo_texture = ExtResource("albedo")
+metallic_specular = 0.42
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+uv1_scale = Vector3(0.43, 0.43, 0.43)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

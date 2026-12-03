@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/stone_effigy/diffuse/stone_effigy_diffuse.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/stone_effigy/ao/stone_effigy_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/stone_effigy/normal/stone_effigy_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/stone_effigy/roughness/stone_effigy_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Stone Effigy"
+albedo_color = Color(0.61, 0.67, 0.61, 1)
+albedo_texture = ExtResource("albedo")
+metallic_specular = 0.42
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+uv1_scale = Vector3(0.43, 0.43, 0.43)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

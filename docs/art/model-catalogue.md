@@ -96,7 +96,8 @@ The [weapon gallery](../../source_assets/equipment/shared/weapon_bases.blend), [
 - [x] [floor votive cluster](../../game/shared/world/props/floor_votives/floor_votive_cluster.tscn)
 - [x] [hub blacksmith](../../game/scenes/locations/hub/merchants/mara/hub_blacksmith.tscn)
 - [x] [hub provisioner](../../game/scenes/locations/hub/merchants/brother_orun/hub_provisioner.tscn) · [Blender source](<../../source_assets/environments/cinderhold/merchants/brother_orun/Brother Orun.blend>)
-- [x] [hub ruined vault](../../game/scenes/locations/hub/architecture/ruined_vault/hub_ruined_vault.tscn) · [Blender source](<../../source_assets/environments/cinderhold/ruined_vault/Cinderhold vault.blend>)
+- [x] [Cinderhold Refuge architecture](../../game/scenes/locations/hub/architecture/refuge_architecture.blend) · Groined bays, round piers, chancel platform and one floor quad. Original leaded windows, ironwork, chancel arch, effigy and draped standards recovered and fitted into the new shell. Direct import and structural stone at 2.2 meters per tile. [Editing and verification](../world/location-scenes.md#cinderhold-architecture)
+- [x] [Earlier ruined vault](../../game/scenes/locations/hub/architecture/ruined_vault/hub_ruined_vault.tscn) · Retained asset and [Blender source](<../../source_assets/environments/cinderhold/ruined_vault/Cinderhold vault.blend>).
 - [x] [portal vortex](../../game/shared/world/portals/portal_vortex.tscn) · Existing particle effect retained.
 - [x] [torch flame](../../game/shared/world/effects/fire/torch_flame.tscn) · Existing particle effect retained.
 - [x] [coins](../../game/scenes/items/pickups/coins/coins.tscn)

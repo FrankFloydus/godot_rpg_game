@@ -12,6 +12,8 @@ The active roster starts at ID 57 with the Boneworn Magus, a ranged caster avail
 
 ## ImageGen concept art
 
+Use the [image reference workflow](../art/image-reference-workflow.md) to route creature and environment concepts to anatomy, geometry and native diffuse PNGs. For 3D equipment and items, use the [equipment style](../art/equipment-texture-style.md) and [orthographic Tripo workflow](../art/equipment-production.md#prepare-orthographic-tripo-inputs) first. Use native item or anatomy fit views for proportions and a matching material plate for the finish. The creature references below serve creature art.
+
 **For godot_rpg_game image generation or edits, pass the relevant files from the relevant [source_assets](../../source_assets/) owner as actual ImageGen image inputs.** Resolve the file paths and pass them through `referenced_image_paths`. In the prompt, say which image governs the design, pose, or texture. For a revision, also attach the current image as the edit target and describe the area to change.
 
 | ImageGen input | What to use it for |
@@ -87,7 +89,7 @@ Visible automated tests must leave the desktop pointer free. Use a `--script` fi
 ## Working contracts
 
 - Do Blender work in the actual source scene open in the user's visible Blender window. Confirm the active file before editing, use Blender MCP when connected, and make changes and pose checks in that same visible scene. Never use a working copy or a background Blender session for editing. Open the intended source in the visible window before starting work and protect any unsaved edits already open.
-- Export Blender-authored assets to GLB before publishing to Godot. Keep editable Blender files in the sibling [source_assets directory](../../source_assets/) grouped by owner. Leave **Filesystem → Import → Blender → Enabled** off in Project Settings. Follow the [GLB publishing workflow](../art/world-and-assets.md#publish-creature-and-equipment-glbs).
+- Export Blender-authored creatures and equipment to GLB before publishing to Godot. Keep their editable Blender files in the sibling [source_assets directory](../../source_assets/) grouped by owner. Keep Godot's Blender importer enabled for [Cinderhold's direct architecture source](../world/location-scenes.md#cinderhold-architecture). [GLB publishing workflow](../art/world-and-assets.md#publish-creature-and-equipment-glbs)
 - Size bipeds to approximately 1.8 m from the floor to the top of the character in their Blender rest pose, unless the user specifies a different height. Apply the character and rig transforms in Blender and verify the resulting height in the inherited Godot scene.
 - Keep authored UI layouts in editable PackedScenes. Bind runtime data and signals in scripts. Use the shared theme for general chrome and retain semantic feedback for gameplay states.
 - Store tunable gameplay values in the existing owner resources and Workbench routes. Follow common inventory and save transactions. Keep generated IDs, authored record IDs, scene interfaces, and saved-state compatibility stable.

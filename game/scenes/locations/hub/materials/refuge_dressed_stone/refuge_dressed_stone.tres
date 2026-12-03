@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c0k1k6eh12ttq"]
+
+[ext_resource type="Texture2D" uid="uid://3c7g83khysfp" path="res://scenes/locations/hub/materials/refuge_dressed_stone/ao/refuge_dressed_stone_ao.png" id="ao"]
+[ext_resource type="Texture2D" uid="uid://f2ujc16amkxb" path="res://scenes/locations/hub/materials/refuge_dressed_stone/diffuse/refuge_dressed_stone_diffuse.png" id="diffuse"]
+[ext_resource type="Texture2D" uid="uid://myirtx0vkngl" path="res://scenes/locations/hub/materials/refuge_dressed_stone/normal/refuge_dressed_stone_normal.png" id="normal"]
+[ext_resource type="Texture2D" uid="uid://dypm6mcurr4xd" path="res://scenes/locations/hub/materials/refuge_dressed_stone/roughness/refuge_dressed_stone_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Refuge Dressed Stone"
+albedo_texture = ExtResource("diffuse")
+metallic_specular = 0.16
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+texture_filter = 5

@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/dyed_banner/diffuse/dyed_banner_diffuse.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/dyed_banner/ao/dyed_banner_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/dyed_banner/normal/dyed_banner_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/dyed_banner/roughness/dyed_banner_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Dyed Banner"
+cull_mode = 2
+albedo_texture = ExtResource("albedo")
+metallic_specular = 0.42
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+texture_filter = 5

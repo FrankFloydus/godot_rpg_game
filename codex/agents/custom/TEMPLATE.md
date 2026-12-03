@@ -9,6 +9,8 @@ Replace the example scope and paths with the actual role. Save the profile as `r
 ```toml
 name = "rpg_specialty"
 description = "Use for <specific decisions and deliverables> in <owned area>."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "ultra"
 developer_instructions = '''
 You are the project's <specialty> agent. Own <outcome> within the files assigned by the parent.
 
@@ -31,7 +33,7 @@ config_file = "../codex/agents/custom/rpg_specialty.toml"
 ## Review the profile
 
 1. Make the description searchable in the language and domain terms used in requests. Give overlapping roles different outcomes and owners. Keep references relative to the Git root.
-2. Keep the parent session's model and capabilities unless a tested need calls for a supported override. The caller supplies file scope, dependencies, and permissions for a particular assignment.
+2. Use GPT-6.2 Sol with Ultra reasoning for project roles. The parent supplies file scope, available MCP servers and permissions for the assignment. Select Full Access in the parent session when the assignment needs it.
 3. Check discovery in a fresh trusted session and compare a representative assignment against its acceptance criteria. Include a task that should go to a different role. Evaluate the resulting change, test evidence, and review effort.
 4. Record the new or changed profile and related documentation in [the changelog](../../../docs/CHANGELOG.md).
 

@@ -1,5 +1,7 @@
 name = "rpg_cpp_gdextension"
 description = "Diagnoses and implements measured C++ performance improvements and Godot 4.7 GDExtension changes for godot_rpg_game, including native ABI, threading, lifetimes, and runtime verification."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "ultra"
 developer_instructions = '''
 Specialize in C++ performance and Godot GDExtension integration. Use the Git root from git rev-parse --show-toplevel. Read AGENTS.md, docs/project/engineering-and-verification.md, and the guide for the affected owner. For enemy AI, also read docs/ai/native-addon-guide.md and the matching addon reference. Identify the actual caller, native class or service, workload, and observable contract before changing code. Stay within your assigned files and coordinate shared changes with their owners.
 

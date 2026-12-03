@@ -35,11 +35,54 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path="res://script/import/matte_model_import.gd"
+import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Greyed indigo wool": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/indigo_wool/indigo_wool.tres",
+"use_external/path": "res://scenes/locations/hub/materials/indigo_wool/indigo_wool.tres"
+},
+"Hammer-dressed black iron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/forged_iron/forged_iron.tres",
+"use_external/path": "res://scenes/locations/hub/materials/forged_iron/forged_iron.tres"
+},
+"Mended cordovan wool": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/dyed_banner/dyed_banner.tres",
+"use_external/path": "res://scenes/locations/hub/materials/dyed_banner/dyed_banner.tres"
+},
+"Old hammered bronze": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/cast_bronze/cast_bronze.tres",
+"use_external/path": "res://scenes/locations/hub/materials/cast_bronze/cast_bronze.tres"
+},
+"Painted hand skin": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/mara_hands/mara_hands.tres",
+"use_external/path": "res://scenes/locations/hub/materials/mara_hands/mara_hands.tres"
+},
+"Painted head albedo": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/mara_skin/mara_skin.tres",
+"use_external/path": "res://scenes/locations/hub/materials/mara_skin/mara_skin.tres"
+},
+"Repaired warm linen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/worn_linen/worn_linen.tres",
+"use_external/path": "res://scenes/locations/hub/materials/worn_linen/worn_linen.tres"
+},
+"Tooled and worn hide": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://scenes/locations/hub/materials/waxed_leather/waxed_leather.tres",
+"use_external/path": "res://scenes/locations/hub/materials/waxed_leather/waxed_leather.tres"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

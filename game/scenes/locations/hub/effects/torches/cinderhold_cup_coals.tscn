@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://shared/world/effects/fire/coal_bed.tscn" id="1_coals"]
+[ext_resource type="Shader" path="res://scenes/locations/hub/effects/torches/cinderhold_coals.gdshader" id="2_cinder"]
+
+[sub_resource type="ShaderMaterial" id="Material_cinder"]
+resource_name = "Dark coals with residual heat"
+shader = ExtResource("2_cinder")
+
+[sub_resource type="SphereMesh" id="Mesh_extra_coal"]
+material = SubResource("Material_cinder")
+radius = 0.048
+height = 0.096
+radial_segments = 7
+rings = 3
+
+[node name="CinderholdCupCoals" instance=ExtResource("1_coals")]
+
+[node name="PackedFuel" parent="." index="0"]
+visible = false
+
+[node name="Coal1" parent="." index="1"]
+material_override = SubResource("Material_cinder")
+
+[node name="Coal2" parent="." index="2"]
+material_override = SubResource("Material_cinder")
+
+[node name="Coal3" parent="." index="3"]
+material_override = SubResource("Material_cinder")
+
+[node name="Coal4" parent="." index="4"]
+material_override = SubResource("Material_cinder")
+
+[node name="Coal5" parent="." index="5"]
+material_override = SubResource("Material_cinder")
+
+[node name="Coal6" parent="." index="6"]
+material_override = SubResource("Material_cinder")
+
+[node name="Coal7" type="MeshInstance3D" parent="."]
+position = Vector3(-0.091, 0.018, 0.063)
+rotation = Vector3(0.13, 0.56, -0.22)
+scale = Vector3(0.82, 0.56, 1.26)
+cast_shadow = 0
+mesh = SubResource("Mesh_extra_coal")
+
+[node name="Coal8" type="MeshInstance3D" parent="."]
+position = Vector3(-0.052, 0.010, -0.096)
+rotation = Vector3(-0.19, 0.48, 0.21)
+scale = Vector3(0.81, 0.41, 1.18)
+cast_shadow = 0
+mesh = SubResource("Mesh_extra_coal")
+
+[node name="Coal9" type="MeshInstance3D" parent="."]
+position = Vector3(0.092, 0.014, -0.002)
+rotation = Vector3(0.20, -0.69, -0.26)
+scale = Vector3(0.78, 0.52, 1.00)
+cast_shadow = 0
+mesh = SubResource("Mesh_extra_coal")

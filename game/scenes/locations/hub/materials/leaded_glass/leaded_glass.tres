@@ -1,0 +1,26 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/leaded_glass/diffuse/leaded_glass_diffuse.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/leaded_glass/ao/leaded_glass_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/leaded_glass/metallic/leaded_glass_metallic.png" id="metallic"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/leaded_glass/normal/leaded_glass_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://scenes/locations/hub/materials/leaded_glass/roughness/leaded_glass_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Leaded Glass"
+cull_mode = 2
+albedo_texture = ExtResource("albedo")
+metallic = 1.0
+metallic_specular = 0.52
+metallic_texture = ExtResource("metallic")
+roughness_texture = ExtResource("roughness")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.42
+emission_operator = 1
+emission_texture = ExtResource("albedo")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+texture_filter = 5

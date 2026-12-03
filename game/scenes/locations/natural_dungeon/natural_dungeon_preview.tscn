@@ -1,33 +1,26 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bftgeon5jv5jo"]
 
-[ext_resource type="Script" path="res://scenes/locations/natural_dungeon/natural_dungeon_preview.gd" id="1_preview"]
-[ext_resource type="Theme" path="res://shared/ui/theme/rpg_gear_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://c300ywqctb8an" path="res://scenes/locations/natural_dungeon/natural_dungeon_preview.gd" id="1_preview"]
+[ext_resource type="Theme" uid="uid://7u5runbdfaqf" path="res://shared/ui/theme/rpg_gear_theme.tres" id="2_theme"]
 
 [sub_resource type="Environment" id="Environment_cave"]
-background_mode = 1
-background_color = Color(0.018, 0.021, 0.021, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.73, 0.77, 0.80, 1)
-ambient_light_sky_contribution = 0.0
-ambient_light_energy = 0.76
-tonemap_mode = 2
-tonemap_white = 3.0
+ambient_light_source = 3
+tonemap_mode = 3
 ssao_enabled = true
 ssao_radius = 1.65
 ssao_intensity = 0.84
-fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.173, 0.20, 0.20, 1)
+fog_light_color = Color(0.173, 0.2, 0.2, 1)
 fog_density = 0.23
 fog_depth_begin = 9.0
 fog_depth_end = 48.0
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_fen"]
 sky_top_color = Color(0.265, 0.319, 0.35, 1)
-sky_horizon_color = Color(0.60, 0.645, 0.625, 1)
+sky_horizon_color = Color(0.6, 0.645, 0.625, 1)
 sky_curve = 0.52
 ground_bottom_color = Color(0.15, 0.176, 0.17, 1)
-ground_horizon_color = Color(0.60, 0.645, 0.625, 1)
+ground_horizon_color = Color(0.6, 0.645, 0.625, 1)
 sun_angle_max = 18.0
 sun_curve = 0.045
 
@@ -50,12 +43,12 @@ fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.485, 0.55, 0.535, 1)
 fog_density = 0.63
+fog_sky_affect = 0.15
 fog_depth_begin = 15.0
 fog_depth_end = 92.0
-fog_sky_affect = 0.15
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_canyon"]
-sky_top_color = Color(0.30, 0.347, 0.405, 1)
+sky_top_color = Color(0.3, 0.347, 0.405, 1)
 sky_horizon_color = Color(0.67, 0.666, 0.63, 1)
 sky_curve = 0.46
 ground_bottom_color = Color(0.22, 0.191, 0.184, 1)
@@ -82,26 +75,25 @@ fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.43, 0.45, 0.47, 1)
 fog_density = 0.32
+fog_sky_affect = 0.13
 fog_depth_begin = 20.0
 fog_depth_end = 130.0
-fog_sky_affect = 0.13
 
-[node name="NaturalExpeditionPreview" type="Node3D"]
+[node name="NaturalExpeditionPreview" type="Node3D" unique_id=372378709]
 script = ExtResource("1_preview")
 environments = Array[Environment]([SubResource("Environment_cave"), SubResource("Environment_fen"), SubResource("Environment_canyon")])
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1985158602]
 environment = SubResource("Environment_cave")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-visible = false
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=571962516]
 shadow_enabled = true
 directional_shadow_max_distance = 145.0
 
-[node name="Interface" type="CanvasLayer" parent="."]
+[node name="Interface" type="CanvasLayer" parent="." unique_id=1262669206]
 layer = 10
 
-[node name="ExplorationHUD" type="Control" parent="Interface"]
+[node name="ExplorationHUD" type="Control" parent="Interface" unique_id=828698080]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -113,7 +105,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_theme")
 
-[node name="Location" type="Label" parent="Interface/ExplorationHUD"]
+[node name="Location" type="Label" parent="Interface/ExplorationHUD" unique_id=1905934052]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 22.0
@@ -122,7 +114,7 @@ theme_override_colors/font_outline_color = Color(0.05, 0.057, 0.06, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 
-[node name="Prompt" type="Label" parent="Interface/ExplorationHUD"]
+[node name="Prompt" type="Label" parent="Interface/ExplorationHUD" unique_id=1077668276]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -134,11 +126,13 @@ offset_left = -158.0
 offset_top = 31.0
 offset_right = 158.0
 offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0.05, 0.057, 0.06, 1)
 theme_override_constants/outline_size = 6
 horizontal_alignment = 1
 
-[node name="Controls" type="Label" parent="Interface/ExplorationHUD"]
+[node name="Controls" type="Label" parent="Interface/ExplorationHUD" unique_id=711367706]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -148,22 +142,23 @@ offset_left = 22.0
 offset_top = -42.0
 offset_right = -22.0
 offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0.05, 0.057, 0.06, 1)
 theme_override_constants/outline_size = 6
 text = "WASD  Move     Shift  Sprint     Space  Jump     F1 / Esc  Expeditions"
 
-[node name="Selector" type="ColorRect" parent="Interface"]
+[node name="Selector" type="ColorRect" parent="Interface" unique_id=1720443506]
 unique_name_in_owner = true
-layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.015, 0.018, 0.022, 0.76)
 theme = ExtResource("2_theme")
+color = Color(0.015, 0.018, 0.022, 0.76)
 
-[node name="Center" type="CenterContainer" parent="Interface/Selector"]
+[node name="Center" type="CenterContainer" parent="Interface/Selector" unique_id=414278016]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -171,82 +166,82 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="Interface/Selector/Center"]
+[node name="Panel" type="PanelContainer" parent="Interface/Selector/Center" unique_id=1448086971]
 custom_minimum_size = Vector2(473, 0)
 layout_mode = 2
 
-[node name="Margins" type="MarginContainer" parent="Interface/Selector/Center/Panel"]
+[node name="Margins" type="MarginContainer" parent="Interface/Selector/Center/Panel" unique_id=369632255]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 13
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 13
 
-[node name="Layout" type="VBoxContainer" parent="Interface/Selector/Center/Panel/Margins"]
+[node name="Layout" type="VBoxContainer" parent="Interface/Selector/Center/Panel/Margins" unique_id=1601413067]
 layout_mode = 2
 theme_override_constants/separation = 9
 
-[node name="Title" type="Label" parent="Interface/Selector/Center/Panel/Margins/Layout"]
+[node name="Title" type="Label" parent="Interface/Selector/Center/Panel/Margins/Layout" unique_id=596857073]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Natural Expeditions"
 
-[node name="SeedRow" type="HBoxContainer" parent="Interface/Selector/Center/Panel/Margins/Layout"]
+[node name="SeedRow" type="HBoxContainer" parent="Interface/Selector/Center/Panel/Margins/Layout" unique_id=1317557060]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="SeedLabel" type="Label" parent="Interface/Selector/Center/Panel/Margins/Layout/SeedRow"]
+[node name="SeedLabel" type="Label" parent="Interface/Selector/Center/Panel/Margins/Layout/SeedRow" unique_id=2066195393]
 layout_mode = 2
 text = "Layout seed"
 
-[node name="Seed" type="SpinBox" parent="Interface/Selector/Center/Panel/Margins/Layout/SeedRow"]
+[node name="Seed" type="SpinBox" parent="Interface/Selector/Center/Panel/Margins/Layout/SeedRow" unique_id=409311692]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-min_value = -2147483648.0
+min_value = -2147483600.0
 max_value = 2147483647.0
 value = 731.0
 update_on_text_changed = true
 
-[node name="NewSeed" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout/SeedRow"]
+[node name="NewSeed" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout/SeedRow" unique_id=51623441]
 unique_name_in_owner = true
 layout_mode = 2
 text = "New Seed"
 
-[node name="Caverns" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout"]
+[node name="Caverns" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout" unique_id=749963879]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Limestone Caverns"
 
-[node name="Fen" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout"]
+[node name="Fen" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout" unique_id=289544740]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Drowned Fen"
 
-[node name="Canyon" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout"]
+[node name="Canyon" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout" unique_id=427730873]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Splitstone Canyon"
 
-[node name="Status" type="Label" parent="Interface/Selector/Center/Panel/Margins/Layout"]
+[node name="Status" type="Label" parent="Interface/Selector/Center/Panel/Margins/Layout" unique_id=1979280004]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 23)
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="Footer" type="HBoxContainer" parent="Interface/Selector/Center/Panel/Margins/Layout"]
+[node name="Footer" type="HBoxContainer" parent="Interface/Selector/Center/Panel/Margins/Layout" unique_id=884175513]
 layout_mode = 2
 alignment = 2
 
-[node name="Resume" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout/Footer"]
+[node name="Resume" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout/Footer" unique_id=521249396]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Resume"
 
-[node name="Leave" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout/Footer"]
+[node name="Leave" type="Button" parent="Interface/Selector/Center/Panel/Margins/Layout/Footer" unique_id=1835946464]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Close Preview"

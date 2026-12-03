@@ -1,0 +1,182 @@
+[
+  {
+    "id": "warm-metal-bronze",
+    "workflow": "PROP",
+    "subject": "Weathered bronze incense bowl",
+    "material": "bronze",
+    "view": "FRONT",
+    "prompt": "Original bronze incense bowl on a short foot. Use subdued warm cast metal, darker cool oxidation in the recessed join, and irregular warm rubbing on the outward lip. Keep the accents small and the broad cast faces quiet.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/metal/equipment_dwarven_helmet.png", "role": "Compare warm-metal body color, protected oxidation and rubbed angles. Assess the finish only."}]
+  },
+  {
+    "id": "wildlife-fur",
+    "workflow": "CREATURE",
+    "subject": "Timber wolf with fur",
+    "view": "SIDE",
+    "prompt": "Original lean highland wolf at rest in side view. Layer cool-gray fur over darker roots, with warm muted patches under the neck. Use compact directional tufts along the shoulder and flank. Keep the small surface texture quiet where fur lies flat.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/fur/item_wolf_pelt.png", "role": "Compare strand groups, darker roots, muted pigment changes and sparse highlights."}]
+  },
+  {
+    "id": "creature-skin",
+    "workflow": "CREATURE",
+    "subject": "Highland giant with bare skin",
+    "view": "FRONT",
+    "prompt": "Original tall humanlike hill giant standing in a relaxed A-pose. Keep exposed face, shoulders and arms readable with weathered gray-tan skin, milder pink-gray at joints and soft color changes around unevenly exposed surfaces. Build dark contact into old folds and little pigment marks into the surface.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/creatures/humanoid/diffuse/hagraven.png", "role": "Compare aged pigment and creases on exposed skin only. Read anatomy from the generation reference."}]
+  },
+  {
+    "id": "dragon-scales",
+    "workflow": "CREATURE",
+    "subject": "Mountain dragon",
+    "view": "SIDE",
+    "prompt": "Original narrow-bodied mountain dragon at rest in side view, wings folded enough to show the shoulder. Use differently sized dull gray-green scales that follow the anatomical forms. Define contact at real overlaps and a fine desaturated light on occasional scale edges. Keep the softer underside and wing membrane visibly distinct.",
+    "references": [{"path": "texture_style_references/skyrim/png/creatures/dragon/diffuse/alduin.png", "role": "Native reference for how scale color and local depth are organized across anatomy. Keep the original creature design."}],
+    "comparison": [{"path": "texture_style_references/skyrim/png/creatures/dragon/silhouette/alduin.png", "role": "Compare scale hierarchy and distinct membrane at equivalent zoom. Use original anatomy and silhouette."}]
+  },
+  {
+    "id": "bottle-glass",
+    "workflow": "PROP",
+    "subject": "Olive glass wine bottle",
+    "material": "glass",
+    "view": "FRONT",
+    "prompt": "Original small olive-green handblown wine bottle. Show muted glass color, noticeably thicker tinted glass at the base and lip, plus a restrained narrow light accent that follows the curvature. Present it centered from the front with its cork and worn plain collar.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/glass/item_potion_bottle_glass.png", "role": "Check restrained specular marks and transitions from thick rims to translucent glass faces."}]
+  },
+  {
+    "id": "faceted-gem",
+    "workflow": "PROP",
+    "subject": "Common violet cut gem",
+    "material": "gem",
+    "view": "FRONT",
+    "prompt": "Original modest faceted violet stone with a flat base and a few broad hand-cut planes. Separate neighboring facets with subdued purple and blue-gray values, with one small pale edge accent and a darker cloudy interior. Keep its silhouette simple and the planes legible.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/gem/item_grand_soul_gem.png", "role": "Compare face-value hierarchy, restrained internal color and small edge highlights rather than the original cut."}]
+  },
+  {
+    "id": "aged-paper",
+    "workflow": "PROP",
+    "subject": "Parchment scroll",
+    "material": "paper",
+    "view": "FRONT",
+    "prompt": "Original small partly opened parchment scroll with a single loose curl. Show warm gray-cream paper, subtle fibers and age discoloration, a dark close contact inside the roll and quieter color in the exposed field. Keep the surface matte and the edge thin. Leave the parchment blank.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/paper/item_book_paper.png", "role": "Compare parchment pigment, local age marks and restrained detail scale on the blank regions only."}]
+  },
+  {
+    "id": "glazed-ceramic",
+    "workflow": "PROP",
+    "subject": "Glazed ceramic jug",
+    "material": "ceramic",
+    "view": "FRONT",
+    "prompt": "Original rounded pottery jug with one loop handle and a small spout. Use subdued dark green glaze with irregular firing changes, restrained reflected light on curved glazed faces, and dull warm clay exposed at small chips and the foot. Paint tight contact where the handle joins the body.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/materials/ceramic/item_glazed_pottery_alt.png", "role": "Compare glazed versus exposed clay value, firing variance and restrained reflection."}]
+  },
+  {
+    "id": "snow-landscape",
+    "workflow": "SURFACE",
+    "subject": "Compacted open-land snow",
+    "material": "snow",
+    "view": "TOP",
+    "prompt": "Square seamless overhead diffuse of compact old snow, one meter across, covering the whole canvas. Start from the photo-sourced reference scale. Use off-white powder, cool gray low patches and irregular compact crust, with small diffuse contact in compressed spots. Keep the illumination even and edge features continuous.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/snow/snow02landscape.png", "role": "Compare powder and compact crust structure and the subtle range of snow values in repeat."}]
+  },
+  {
+    "id": "fractured-ice",
+    "workflow": "SURFACE",
+    "subject": "Dark fractured glacier ice",
+    "material": "ice",
+    "view": "TOP",
+    "prompt": "Square seamless overhead diffuse of dark compact blue-gray ice. Use cloudy layers and a few irregular narrow fractures that continue over the borders. Keep most areas calm, with muted pale boundaries where ice layers meet and consistent lighting across the image.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/ice/icefrozen02.png", "role": "Compare blue-gray cloudy structure and fracture scale. Test continuous edges in repeat."}]
+  },
+  {
+    "id": "weathered-timber-tile",
+    "workflow": "SURFACE",
+    "subject": "Weathered timber planks",
+    "material": "timber",
+    "view": "TOP",
+    "prompt": "Square top-down seamless diffuse of weathered wooden planks with restrained uneven widths and muted gray-brown grain running along their length. Paint thin dark joins, locally lighter rubbed edges and sparse irregular knots. Keep board joints and grain continuous across the tile.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/timber_planks/whwoodboards01.png", "role": "Compare directionality, believable board intervals and aged timber tones in repeat."}]
+  },
+  {
+    "id": "pine-bark-tile",
+    "workflow": "SURFACE",
+    "subject": "Weathered pine bark",
+    "material": "bark",
+    "view": "TOP",
+    "prompt": "Square seamless diffuse of weathered pine bark. Use the reference's irregular vertical growth lines and scale, with broader warm brown ridges and darker split seams that merge into each other. Keep the warm and cool patches subdued and produce a tile continuous on all four sides.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/bark/wrtreealivebark01.png", "role": "Compare real bark grain structure and broken narrow fissures. Inspect square tiling independently of the species atlas."}]
+  },
+  {
+    "id": "moss-lichen-grass",
+    "workflow": "SURFACE",
+    "subject": "Mossy ground with sparse grass and lichen",
+    "material": "moss, grass",
+    "view": "TOP",
+    "prompt": "Square seamless overhead ground diffuse. Use irregular dark green moss clusters, sparse matted grass and subdued gray-green lichen on small exposed patches. Give each growth type its own scale, keep the midtones natural and ensure the clusters continue over the edges.",
+    "references": [{"path": "texture_style_references/skyrim/png/environment/textures/grass_moss_lichen/frozenmarshlichen01.png", "role": "Use the gray-green lichen for the small exposed patches only. The moss remains dominant."}],
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/grass_moss_lichen/tundramoss01.png", "role": "Compare irregular growth distribution, exposed substrate and the scale of transitions in repeat."}]
+  },
+  {
+    "id": "sand-gravel",
+    "workflow": "SURFACE",
+    "subject": "Shore sand with embedded gravel",
+    "material": "sand, gravel",
+    "view": "TOP",
+    "prompt": "Square seamless overhead diffuse of dark umber-gray shore sand with locally grouped round gray-green gravel. Show mixed grain sizes, tight contacts against embedded pebble bases and compact areas of fine sand. Retain the natural reference scale and keep lighting even across the tile.",
+    "references": [{"path": "texture_style_references/skyrim/png/environment/textures/sand_gravel/coastbeach02.png", "role": "Use the quieter fine sand grain and the dark gray-brown range. Keep a new distribution of pebbles."}],
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/sand_gravel/coastoceanfloor01.png", "role": "Compare the small scale of grains and mineral color differences. Judge the authored shore surface against its own reference palette."}]
+  },
+  {
+    "id": "riverbank-mud",
+    "workflow": "SURFACE",
+    "subject": "Damp riverbank mud",
+    "material": "mud",
+    "view": "TOP",
+    "prompt": "Square seamless overhead diffuse of compact damp riverbank silt. Separate smooth muted patches from fine compacted clods with subdued cool and warm earth shifts. Add localized dark contact along uneven shallow channels. Keep the terrain evenly lit and continue the channels across the tile.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/mud_riverbed/whroughgroundwet.png", "role": "Compare silt versus packed-clod forms and restrained contact darks in repeat."}]
+  },
+  {
+    "id": "pine-forest-floor",
+    "workflow": "SURFACE",
+    "subject": "Pine forest floor with needles",
+    "material": "forest_floor",
+    "view": "TOP",
+    "prompt": "Square seamless overhead pine forest floor diffuse with dry needle clusters, compact darker soil and occasional small bark fragments. Keep the spacing irregular, use separate values for layered debris and the ground beneath, and carry the color and structure across all edges.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/forest_floor/pineforest02.png", "role": "Compare pine needle scale, irregular mulch coverage and subdued soil tones in repeat."}]
+  },
+  {
+    "id": "volcanic-ash",
+    "workflow": "SURFACE",
+    "subject": "Lowland volcanic ash",
+    "material": "ash",
+    "view": "TOP",
+    "prompt": "Square seamless overhead diffuse of weathered volcanic ash. Use close warm charcoal and cool desaturated gray values, compact dusty patches and occasional tiny trapped mineral fragments. Keep the material quiet between features and illumination even across the tile.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/ash/volcanic_ash_03.png", "role": "Compare low-contrast ash fields and natural mineral variation without conspicuous repeating marks."}]
+  },
+  {
+    "id": "natural-rock",
+    "workflow": "SURFACE",
+    "subject": "Mossy natural rock",
+    "material": "rock",
+    "view": "TOP",
+    "prompt": "Square seamless overhead diffuse of old exposed gray rock with irregular mineral strata. Put subtle moss in shaded cracks and protected pockets where patches grow together. Preserve exposed rock as the dominant surface, with even overall illumination and seams continuous on both axes.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/natural_rock/tundrarocks01.png", "role": "Compare the scale and directional structure of the exposed rock separate from patches of growth."}]
+  },
+  {
+    "id": "lime-plaster",
+    "workflow": "SURFACE",
+    "subject": "Aged matte lime plaster",
+    "material": "plaster",
+    "view": "TOP",
+    "prompt": "Square seamless overhead diffuse of old pale lime plaster at real wall scale. Use quiet chalky faces, a few uneven trowel patches and thin muted worn contacts at shallow chips. Shade individual chipped contacts locally and keep illumination even across the tile.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/plaster_stucco/wrplasterint01.png", "role": "Compare restrained trowel breakup, matte tone and amount of irregular exposed underlayer."}]
+  },
+  {
+    "id": "slate-roofing",
+    "workflow": "SURFACE",
+    "subject": "Weathered slate roof shingles",
+    "material": "roofing",
+    "view": "TOP",
+    "prompt": "Square seamless overhead diffuse of overlapping dark slate roof shingles. Keep the staggered courses continuous over the edges, with subdued cool mineral variation per shingle, narrow dark overlaps and occasional small naturally chipped corners. Match the reference's physical scale.",
+    "comparison": [{"path": "texture_style_references/skyrim/png/environment/textures/roofing/sroofslate01.png", "role": "Compare stagger, exposed slate and contact darkness, then check courses in a 3 by 3 repeat."}]
+  }
+]

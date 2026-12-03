@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dcno4nd7u5a46"]
+
+[ext_resource type="Texture2D" uid="uid://cpnvgducbetin" path="res://scenes/locations/hub/materials/refuge_flagstone/ao/refuge_flagstone_ao.png" id="ao"]
+[ext_resource type="Texture2D" uid="uid://c6wulaheaeds7" path="res://scenes/locations/hub/materials/refuge_flagstone/diffuse/refuge_flagstone_diffuse.png" id="diffuse"]
+[ext_resource type="Texture2D" uid="uid://chm07gmq872ow" path="res://scenes/locations/hub/materials/refuge_flagstone/normal/refuge_flagstone_normal.png" id="normal"]
+[ext_resource type="Texture2D" uid="uid://df5b88nw8pee7" path="res://scenes/locations/hub/materials/refuge_flagstone/roughness/refuge_flagstone_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "Refuge Flagstone"
+specular_mode = 1
+albedo_texture = ExtResource("diffuse")
+metallic_specular = 0.04
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_scale = 3.9
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+texture_filter = 5

@@ -55,6 +55,7 @@ settings = ExtResource("7_sway_settings")
 [node name="PlayerLamp" type="OmniLight3D" parent="Neck/Camera3D" unique_id=1827698301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.4781303, -0.03222263)
 light_color = Color(0.894118, 0.694118, 0.486275, 1)
+light_energy = 5.224
 
 [node name="CameraFeedback" parent="." unique_id=1914813802 instance=ExtResource("5_feedback")]
 

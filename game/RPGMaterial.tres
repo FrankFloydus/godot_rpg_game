@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://734ukufu82nl"]
+
+[ext_resource type="Texture2D" uid="uid://ds83o108nk4n7" path="res://RPGMaterial_BaseColor.png" id="1_ocyso"]
+[ext_resource type="Texture2D" uid="uid://bl8h831tmt6j" path="res://RPGMaterial_Metallic.png" id="2_3q4e3"]
+[ext_resource type="Texture2D" uid="uid://bsphocivy7dmk" path="res://RPGMaterial_Normal.png" id="3_wijwf"]
+[ext_resource type="Texture2D" uid="uid://8gsoxdvtekq0" path="res://RPGMaterial_Roughness.png" id="4_xwjg0"]
+
+[resource]
+resource_name = "RPGMaterial"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_ocyso")
+metallic = 1.0
+metallic_texture = ExtResource("2_3q4e3")
+roughness_texture = ExtResource("4_xwjg0")
+normal_enabled = true
+normal_texture = ExtResource("3_wijwf")

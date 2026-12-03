@@ -134,6 +134,10 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	_world = $ActiveWorld
 	hub = $ActiveWorld/Hub
+	# Main owns the editable composition. At runtime the fixtures follow their room.
+	for fixture in get_tree().get_nodes_in_group(&"refuge_composition"):
+		if fixture.get_parent() == self:
+			fixture.reparent(hub, true)
 	player = $Player
 	_set_combat_location(false)
 	player.light_ability_override = primary_ability

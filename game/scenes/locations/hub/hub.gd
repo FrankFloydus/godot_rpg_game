@@ -1,5 +1,5 @@
 extends Node3D
-## Static cloister geometry is authored in hub.tscn. This script handles interaction and nameplates.
+## Refuge interactions and nameplates. The architecture is a direct Blender scene instance.
 
 const NAMEPLATE_SCREEN_WIDTH := 192.0
 const APPROACH_FADE_SPEED := 8.0

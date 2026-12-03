@@ -1,0 +1,5530 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/amulet/ancient_nord_amulet.png",
+      "usage": "equipment_shape",
+      "category": "amulet",
+      "subject": "Ancient Nord Amulet",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/amuletsandrings/ancientnord/ancientnordamuletgo.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "3117e3ff3778eb99983f5ea3e0558e035c0257eb7f9332571da739e9446d7c8a",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ancientnord/ancientnord.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ancientnord/ancientnord_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        211,
+        62,
+        749,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/amuletsandrings/ancientnord/ancientnord.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 388,
+      "sha256": "8cdc6e42d06f4eab188519335ba06fe105c3371223200f3ae0b9b55b0e56f22c"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/amulet/julianos_amulet.png",
+      "usage": "equipment_shape",
+      "category": "amulet",
+      "subject": "Amulet of Julianos",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/amuletsandrings/julianos/julianosamuletgo.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.35,
+        -1,
+        0.6
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "ac8b59fb52e0782d322bf864c65596b6e793d65fdef94f495b542f5cee2357f3",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/julianos/amulet_julianos.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/julianos/amulet_julianos_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        75,
+        62,
+        885,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/amuletsandrings/julianos/amulet_julianos.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 436,
+      "sha256": "0a284cf3af23439e5f352a72b0ac72edc7a34537f8065de9afbeddadce696c60"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/amulet/mara_amulet.png",
+      "usage": "equipment_shape",
+      "category": "amulet",
+      "subject": "Amulet of Mara",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/amuletsandrings/mara/maraamuletgo.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "de5108d89da786721fe9a7c0bf8cffa3bb5cb7dc049bb351368d76ef2f763823",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/mara/maraamulet.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/mara/maraamulet_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        208,
+        62,
+        752,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/armor/amuletsandrings/mara/maraamulet.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 434,
+      "sha256": "f02cd5e18a40237f894cb492db707ff6222a79e85bf494245f7f077b0e441e82"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/amulet/talos_amulet.png",
+      "usage": "equipment_shape",
+      "category": "amulet",
+      "subject": "Amulet of Talos",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/amuletsandrings/talos/talosamuletgo.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "89c4b6c513a2f084ac7f4a30f8590ab57e72d65af2d65161a7c5085130822a9e",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/talos/talosamulet.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/talos/talosamulet_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        183,
+        62,
+        777,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/amuletsandrings/talos/talosamulet.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 399,
+      "sha256": "4f43a5935d3ac83cd855a236cdc90d5ea19cbe937c62facd1d42a661ff9c97d7"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/arrow/elven_arrow.png",
+      "usage": "equipment_shape",
+      "category": "arrow",
+      "subject": "Elven Arrow",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/elven/elvenarrowflight.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "reference_scope": "Isolated native projectile.",
+      "nif_sha256": "657619563b8a23301dcace3e153e6c48104eb73a01262bfe91d477cb9942d901",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/chitin_e_ebony.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/elven/arrow/quiver.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/elven/arrow/quiver_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/elven/arrow/quiver_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        252,
+        62,
+        708,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/elven/arrow/quiver.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 138,
+      "sha256": "f8fa8f7ffee51e8b387582e2c49d986628005eac0fa63a74b59250b21a785e0a"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/arrow/forsworn_arrow.png",
+      "usage": "equipment_shape",
+      "category": "arrow",
+      "subject": "Forsworn Arrow",
+      "material": "bone",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/forsworn/forswornarrowprojectile.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "reference_scope": "Isolated native projectile.",
+      "nif_sha256": "c63c4559e5c5f18f57b4acfb2f50367bd36e8452675b85105895502c5334e136",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/forsworn/forswornarrow.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/forsworn/forswornarrow_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        240,
+        69,
+        718,
+        895
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/forsworn/forswornarrow.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 332,
+      "sha256": "eb376310e8d9b5fc762873b7f127c7d588176f95a36b176cc35969f7a7e00514"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/arrow/iron_arrow.png",
+      "usage": "equipment_shape",
+      "category": "arrow",
+      "subject": "Iron Arrow",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/iron/ironarrowflight.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "reference_scope": "Isolated native projectile.",
+      "nif_sha256": "02bf3cb69895549dad5e5570da891e0b5b9cd3a3ca9e2bea96ec63fab73be46e",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/quiver.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/quiver_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        252,
+        62,
+        707,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/iron/quiver.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 216,
+      "sha256": "692d0ec9cda2e36140939d7e612a93086e56dd114e5ca0ae3ecc415f64dff75a"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/arrow/steel_arrow.png",
+      "usage": "equipment_shape",
+      "category": "arrow",
+      "subject": "Steel Arrow",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/steel/steelarrowflight.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "54490019616ebea309210c35494dcb0cb910d73812a58e08e96dd5668c8aa06f",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelarrow.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelarrow_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelarrow_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        247,
+        62,
+        714,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/steel/steelarrow.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 216,
+      "sha256": "d97d13b3ad2dec5b0d7215b9ffb8bf6a0c7254d6cc1522a0a8c18b1b2ff75c9c",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "reference_scope": "Isolated native projectile."
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/axe/dwarven_war_axe.png",
+      "usage": "equipment_shape",
+      "category": "axe",
+      "subject": "Dwarven War Axe",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/dwarven/dwarvenhandaxe.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "01d1b8f385d4086fe90328b1e38e848528e7cceed44efb37d7f27abd7b2e6afd",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/bronze_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenhandaxe.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenhandaxe_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenhandaxe_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenscabbard.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenscabbard_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenscabbard_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        226,
+        62,
+        733,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/dwarven/dwarvenhandaxe.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1210,
+      "sha256": "e2efde0512b0bc97606cfb4a44693388909e12e4eeaf4f4e496065757e9c0675"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/axe/iron_war_axe.png",
+      "usage": "equipment_shape",
+      "category": "axe",
+      "subject": "Iron War Axe",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/iron/waraxe.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "1d6976baabda2cad6836363b1759078b166237d44ae76175c6bf165442aa574c",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironscabbards_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironwaraxe.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironwaraxe_em.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironwaraxe_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        240,
+        62,
+        720,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/iron/ironwaraxe.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 422,
+      "sha256": "ecf1c83920ee4da5958ea0170d3cd7b7c650cc93ec633c296dc0d7c1c2caa5b5"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/axe/nordic_war_axe.png",
+      "usage": "equipment_shape",
+      "category": "axe",
+      "subject": "Nordic War Axe",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/dlc02/weapons/nordic/nordicwaraxe.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "3e7cae9579750bf354bbe86921ad9f3d4553a6b338dad20c03bde61a6a651daf",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc02/weapons/nordic/axe_small/axe_small_d.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc02/weapons/nordic/axe_small/axe_small_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc02/weapons/nordic/axe_small/axe_small_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        177,
+        62,
+        782,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/dlc02/weapons/nordic/axe_small/axe_small_d.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1974,
+      "sha256": "10eef8864933fdf9b4efb7db5006f5bd3fc22b9b537eb372ff0fc8a6a75008c1"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/axe/steel_war_axe.png",
+      "usage": "equipment_shape",
+      "category": "axe",
+      "subject": "Steel War Axe",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/steel/steelwaraxe.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "5727fb64031099d5e688a0b668a71ad350d3c4aed42db10a5bbbbe6fec46c820",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelwaraxe.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelwaraxe_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelwaraxe_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        215,
+        62,
+        745,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/steel/steelwaraxe.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 786,
+      "sha256": "eaa8bc451235de8b37a376f126f67e559f70434221f4efabf5788a3bfb6f88b9",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/battleaxe/ancient_nord_battleaxe.png",
+      "usage": "equipment_shape",
+      "category": "battleaxe",
+      "subject": "Ancient Nord Battleaxe",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/draugr/draugrbattleaxe.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "162f68c1df7dc95414f310c9640cf551b7b1d590db7ee4eac006cb3cd80e34a7",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_ebony_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/draugr/draugrbattleaxe.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/draugr/draugrbattleaxe_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/draugr/draugrbattleaxe_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        195,
+        64,
+        763,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/draugr/draugrbattleaxe.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1504,
+      "sha256": "b820a7d8f9647b906f17878063457cd218bfcd52a182a67e5b1bf4ad3b8c0d66"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/battleaxe/dragonbone_battleaxe.png",
+      "usage": "equipment_shape",
+      "category": "battleaxe",
+      "subject": "Dragonbone Battleaxe",
+      "material": "bone",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/dlc01/weapons/dragonbone/battleaxe.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "7645ef9af526f191d8a5c30d87d4573cbdd9bd2f1cdaaf681221b41e28049159",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/chitin_e_ebony.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/dlc01/cubemaps/dg_cubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/dragonbone/battleaxe.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/dragonbone/battleaxe_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/dragonbone/battleaxe_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        162,
+        62,
+        797,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/dlc01/weapons/dragonbone/battleaxe.dds"
+      ],
+      "mesh_parts": 3,
+      "faces": 2046,
+      "sha256": "6883133830eb7b7e272216a71685577cd4b2ec56a8d30a119b04e160bcd4c12b",
+      "opaque_diffuse": true
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/battleaxe/dwarven_battleaxe.png",
+      "usage": "equipment_shape",
+      "category": "battleaxe",
+      "subject": "Dwarven Battleaxe",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/dwarven/dwarvenbattleaxe.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "9e6b10b3debf4d657413458203272d9ba4350622b3e985e705fee2bff1bc300a",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/bronze_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenbattleaxe.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenbattleaxe_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenbattleaxe_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        242,
+        62,
+        718,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/dwarven/dwarvenbattleaxe.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1885,
+      "sha256": "aa5f85f2cd5fd02f65aab9377e2c39afafd0c24f2992baf60203c26a0b735597"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/battleaxe/iron_battleaxe.png",
+      "usage": "equipment_shape",
+      "category": "battleaxe",
+      "subject": "Iron Battleaxe",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/iron/ironbattleaxe.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "3876568677c8db2624f00e758873b02cc7c801e34410db5b4f97e121883500b0",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinybright_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironbattleaxe.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironbattleaxe_em.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironbattleaxe_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        191,
+        62,
+        769,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/iron/ironbattleaxe.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 518,
+      "sha256": "aba2696ce4ee6aff66f1d7f2990b4c5c8c9b6ad3b5d77e1b864b9fa23ea480cb"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/boots/steel_plate_boots.png",
+      "usage": "equipment_shape",
+      "category": "boots",
+      "subject": "Steel Plate Boots",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/nordplate/nordbootsm_1.nif",
+      "camera": "orthographic profile",
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "one_boot": true,
+      "nif_sha256": "8a802b08fe5aab0be7c3c597a7aeca1abd8ac14d5ecafd035cae08420dafb07d",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatebootsf.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatebootsf_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatebootsf_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/quickskydark_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        225,
+        62,
+        734,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/nordplate/nordplatebootsf.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 550,
+      "sha256": "5bff5f3fba14218f8bf9454dcfc4549812842dec7ea571f37ce8735f390febea",
+      "exposure": 0.75
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/boots/steel_plate_boots_oblique.png",
+      "usage": "equipment_shape",
+      "category": "boots",
+      "subject": "Steel Plate Boots",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/nordplate/nordbootsm_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        1,
+        -0.65,
+        0.18
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "one_boot": true,
+      "nif_sha256": "8a802b08fe5aab0be7c3c597a7aeca1abd8ac14d5ecafd035cae08420dafb07d",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatebootsf.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatebootsf_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatebootsf_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/quickskydark_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        287,
+        62,
+        672,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/nordplate/nordplatebootsf.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 550,
+      "sha256": "2a2028f95d94041203c118f220253db6e1eb5608a17ac46629c82c6e1cc98a85",
+      "supplementary_view": true,
+      "exposure": 0.75
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/boots/steel_boots.png",
+      "usage": "equipment_shape",
+      "category": "boots",
+      "subject": "Steel Boots",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/steel/boots_1.nif",
+      "camera": "orthographic profile",
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "one_boot": true,
+      "nif_sha256": "da2136a0c01890a337266385872633b2757c307af2f43caab44c813492743342",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/m/steelboot.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/m/steelboot_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/m/steelboot_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinybright_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        201,
+        62,
+        759,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/steel/m/steelboot.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 696,
+      "sha256": "93f593258149f6e502ae98db378ec6dbe5fd62f19162c60080838bad0bc53390",
+      "exposure": 0.75
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/boots/iron_boots.png",
+      "usage": "equipment_shape",
+      "category": "boots",
+      "subject": "Iron Boots",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/iron/male/boots_1.nif",
+      "camera": "orthographic profile",
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "one_boot": true,
+      "nif_sha256": "c56bb53914271c69132ce5eddd37dc8fa9b93cbc6d0841b62650050c9b469b7f",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/iron/m/bootsplate.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/iron/m/bootsplate_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        201,
+        62,
+        759,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/iron/m/bootsplate.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 567,
+      "sha256": "41ec52ad68100f93255c09a555f47717fd10db5d5d65523fc35ca7a8497462f2",
+      "exposure": 0.75
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/boots/thieves_guild_boots.png",
+      "usage": "equipment_shape",
+      "category": "boots",
+      "subject": "Thieves Guild Boots",
+      "material": "leather",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/thievesguild/m/boots_1.nif",
+      "camera": "orthographic profile",
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "one_boot": true,
+      "nif_sha256": "a96807ba711837afcb622b030185c39452c89b74b969e08a6be527731ee816e4",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/thievesguild/m/thievesguildarmorshoesm.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/thievesguild/m/thievesguildarmorshoesm_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        196,
+        62,
+        763,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/thievesguild/m/thievesguildarmorshoesm.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 490,
+      "sha256": "a66372851b9518ae56c9fcfaff01bf1a46753c3891b77c2d91e358fe465dd82e",
+      "exposure": 0.75
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/bow/auriel_bow.png",
+      "usage": "equipment_shape",
+      "category": "bow",
+      "subject": "Auriel's Bow",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/dlc01/weapons/auriel/aurielsbow.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "5bdb13db3f32928792459e3e8672ac37450bdf3b3d154efc6ad1d8b0d6c2fce8",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/chitin_e_ebony.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/auriel/aurielsbow.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/auriel/aurielsbow_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/auriel/aurielsbow_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        248,
+        62,
+        712,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/dlc01/weapons/auriel/aurielsbow.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 3946,
+      "sha256": "3d7445286015d792bcd69de73a6d5c218ce33b891ce398fd9765c09a328d6bc0"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/bow/hunting_bow.png",
+      "usage": "equipment_shape",
+      "category": "bow",
+      "subject": "Hunting Bow",
+      "material": "wood",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/wooden/woodenbow.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "d54be9e24f0dd513f81dcad0dd9125a78bf03ee70763c69a329b4c3f49618295",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/wooden/bow.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/wooden/bow_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        253,
+        62,
+        707,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/wooden/bow.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 832,
+      "sha256": "02e70d398ef9792670d7c624af7f39828d5af7a2d28840c8a2f46cfbc96552f8"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/bow/orcish_bow.png",
+      "usage": "equipment_shape",
+      "category": "bow",
+      "subject": "Orcish Bow",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/orcish/orcishbow.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "ba79eef5620c9fef2e76b1d8d66bfecd3c100de826bf451df2739a958bb3d8fe",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_obsidian_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishbow.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishbow_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishbow_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        248,
+        63,
+        712,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/orcish/orcishbow.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1188,
+      "sha256": "0efc525316c988109460afe4edf0922c21a18d600b843a0f1d81ccf69b4aaccf"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/bow/steel_bow.png",
+      "usage": "equipment_shape",
+      "category": "bow",
+      "subject": "Steel Bow",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/steel/steelbow.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "09f454bb5bd633930b8b3e39eb0fbcc7eaba7ddf9cf6bdd7758f788dd8cc2398",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelbow.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelbow_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelbow_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        242,
+        62,
+        718,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/steel/steelbow.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 2054,
+      "sha256": "f6a35e767359e277ed313db509964c22d92e2006e112fb06b8ba252f55b8b130",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/chest/steel_cuirass.png",
+      "usage": "equipment_shape",
+      "category": "chest",
+      "subject": "Steel Armor",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/steel/cuirass_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "ec9bbb42536633230f5bb3060e551a1cb6405d8f79b81c094a4243940221b2c7",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_s.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/m/steelarmor.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/m/steelarmor_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/m/steelarmor_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinybright_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        300,
+        62,
+        660,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/steel/m/steelarmor.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 6885,
+      "sha256": "7a8c16ad892653aabdab7cd5658b4d368e107e440fbea524e9aa58704357e372"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/chest/steel_plate_cuirass.png",
+      "usage": "equipment_shape",
+      "category": "chest",
+      "subject": "Steel Plate Armor",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/nordplate/nordcuirassm_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.64,
+        -1,
+        0.13
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "0168a0aa03e7056a8c3f924d677307ad3b35c3062c857e6a6dc0455b84293a71",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatem.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatem_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatem_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/quickskydark_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        279,
+        62,
+        680,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/nordplate/nordplatem.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 2684,
+      "sha256": "1e517400082b396d8778bbb53f6483885616f2efc7287c858339059d3d6af382",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/chest/thieves_guild_cuirass.png",
+      "usage": "equipment_shape",
+      "category": "chest",
+      "subject": "Thieves Guild Armor",
+      "material": "leather",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/thievesguild/m/torso_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "5b6845b3cc91ac5514d5efca0712ab2afbabade74bb4de0514cdfcaab34d78b9",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/thievesguild/m/thievesguildarmortorsom.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/thievesguild/m/thievesguildarmortorsom_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        276,
+        62,
+        684,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/thievesguild/m/thievesguildarmortorsom.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 4491,
+      "sha256": "c875dbaeded98f355973cc7c853279e0d116f78c7cd7f347437cafda4d4192a0"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/circlet/circlet_a.png",
+      "usage": "equipment_shape",
+      "category": "circlet",
+      "subject": "Copper Circlet",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/circlets/circlet1_go.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "38e054c50dee8c6dce3f2b90274945c9a9d286c107466a2ca6873e53b693ee36",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circlet.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circlet_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circlet_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletstones.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletstones_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/stones_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/opal_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_ebony_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        87,
+        62,
+        873,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/circlets/circlet.dds",
+        "textures/armor/circlets/circletstones.dds"
+      ],
+      "mesh_parts": 2,
+      "faces": 510,
+      "sha256": "fd797f029b3353504ebbd1595792d4534eec262a71bab5fadd423035b87be09d"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/circlet/circlet_b.png",
+      "usage": "equipment_shape",
+      "category": "circlet",
+      "subject": "Silver Circlet",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/circlets/circlet2_go.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "368c96ff3d194df19504a6ad964255f20dcd561e1782b569ac603a49eacfdb52",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circlet_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circlet_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletsilver.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletstones.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletstones_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/stones_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/opal_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_silver_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        87,
+        62,
+        873,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/circlets/circletsilver.dds",
+        "textures/armor/circlets/circletstones.dds"
+      ],
+      "mesh_parts": 2,
+      "faces": 516,
+      "sha256": "23fc7ffc1b076fc3515b084770def7d600568290495e8d1a515403e5d433f0c0"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/circlet/circlet_c.png",
+      "usage": "equipment_shape",
+      "category": "circlet",
+      "subject": "Gold Circlet",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/circlets/circlet3_go.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "c681b542c39c6ccf521477d67fb408ebcb108b9b6b8ecfd6eb12885fdd76952f",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circlet_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circlet_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletgold.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletstones.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletstones_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/stones_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/opal_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_gold_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        87,
+        62,
+        873,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/circlets/circletgold.dds",
+        "textures/armor/circlets/circletstones.dds"
+      ],
+      "mesh_parts": 3,
+      "faces": 478,
+      "sha256": "d319e888f49f7e1b4f523d965ffc6ed9eaa0b0c7e2d6962d3f0bf908824afc29"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/circlet/circlet_d.png",
+      "usage": "equipment_shape",
+      "category": "circlet",
+      "subject": "Corundum Circlet",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/circlets/circlet4_go.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "9003a871abd320398d55d85382addfbc57a77884485ef9b5aae11690fc297edc",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circlet_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circlet_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletcorondrum.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletstones.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/circletstones_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/circlets/stones_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/opal_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_gold_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        87,
+        62,
+        873,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/circlets/circletcorondrum.dds",
+        "textures/armor/circlets/circletstones.dds"
+      ],
+      "mesh_parts": 2,
+      "faces": 510,
+      "sha256": "9532257ff8183eab88c339d190948576aedd4c17681083299acc1281f0d3e7f6"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/crossbow/crossbow.png",
+      "usage": "equipment_shape",
+      "category": "crossbow",
+      "subject": "Crossbow",
+      "material": "wood",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/dlc01/weapons/crossbow/crossbow.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.34,
+        -0.85,
+        0.78
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "dfaae4b96ca88e75f0490f486b7fa2e0938d2d736acb57b1842ffdc13da2aeed",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydullds_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/crossbow/crossbow.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/crossbow/crossbow_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/crossbow/crossbow_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        63,
+        194,
+        897,
+        766
+      ],
+      "resolved_color_maps": [
+        "textures/dlc01/weapons/crossbow/crossbow.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1650,
+      "sha256": "7cfbda84191c7de719dad9f6e10c31dc716871202de05d8c7ca831f9cc516065"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/crossbow/crossbow_side.png",
+      "usage": "equipment_shape",
+      "category": "crossbow",
+      "subject": "Crossbow",
+      "material": "wood",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/dlc01/weapons/crossbow/crossbow.nif",
+      "camera": "orthographic profile",
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "reference_scope": "Complementary view. Skyrim Special Edition base game plus Dawnguard supplies two distinct handheld crossbow meshes.",
+      "supplementary_view": true,
+      "nif_sha256": "dfaae4b96ca88e75f0490f486b7fa2e0938d2d736acb57b1842ffdc13da2aeed",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydullds_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/crossbow/crossbow.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/crossbow/crossbow_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/crossbow/crossbow_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        407,
+        898,
+        553
+      ],
+      "resolved_color_maps": [
+        "textures/dlc01/weapons/crossbow/crossbow.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1650,
+      "sha256": "d368aebf722a283d7c7e37cf15a699c4ef41759e043c169e4ad382c19342e5ac"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/crossbow/dwarven_crossbow.png",
+      "usage": "equipment_shape",
+      "category": "crossbow",
+      "subject": "Dwarven Crossbow",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/dlc01/weapons/dwarven crossbow/dwarvencrossbow.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.34,
+        -0.85,
+        0.78
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "f87611e56a1d4fba2e71f81c2cf0c1108a488ee82d8495087dcdb2b95ad14c14",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/bronze_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/dwarvencrossbow/dwarvencrossbow.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/dwarvencrossbow/dwarvencrossbow_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/dwarvencrossbow/dwarvencrossbow_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        166,
+        898,
+        793
+      ],
+      "resolved_color_maps": [
+        "textures/dlc01/weapons/dwarvencrossbow/dwarvencrossbow.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 4592,
+      "sha256": "6a218fa49bec7c3ea5a33143d9310bdcaff4b79e72b5a74c042f9fa497d4c94c"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/dagger/ebony_dagger.png",
+      "usage": "equipment_shape",
+      "category": "dagger",
+      "subject": "Ebony Dagger",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/ebony/ebonydagger.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "12caac78914b4eb80d63057dd47922296eda005e67806e18b692615540e9186c",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/chitin_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/ebony/ebonydagger.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/ebony/ebonydagger_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/ebony/ebonydagger_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/ebony/ebonyscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/ebony/ebonyscabbards_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/ebony/ebonyscabbards_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        204,
+        62,
+        756,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/ebony/ebonydagger.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 555,
+      "sha256": "a6ecb1699a99e40872475945b990bc5bd9b108b42f56a2f6825cf1a0a39194af"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/dagger/elven_dagger.png",
+      "usage": "equipment_shape",
+      "category": "dagger",
+      "subject": "Elven Dagger",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/elven/elvendagger.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "cc7f001506d995f8820e34a6fb395542c3bc8bf5cc39c17ce3329501ebe49bad",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/chitin_e_ebony.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/elven/dagger/dagger_d.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/elven/dagger/dagger_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/elven/dagger/dagger_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/elven/scabbard/scabbard.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/elven/scabbard/scabbard_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/elven/scabbard/scabbard_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        184,
+        62,
+        776,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/elven/dagger/dagger_d.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 431,
+      "sha256": "3e22069ac8afd57d492468db6fd1c788eab4de6ebf43706d914bc64190cac0b7"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/dagger/iron_dagger.png",
+      "usage": "equipment_shape",
+      "category": "dagger",
+      "subject": "Iron Dagger",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/iron/irondagger.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "b8ff33680455b920ba9d671059759a458f56b7ec1d2a125c6cae1feb1d5e68ba",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/irondagger.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/irondagger_em.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/irondagger_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironscabbards_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        237,
+        62,
+        722,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/iron/irondagger.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 416,
+      "sha256": "8f97ea6987097df80e4cf63a146399bf2c4cd6e97a504c24da8ab9803c28e9da"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/dagger/steel_dagger.png",
+      "usage": "equipment_shape",
+      "category": "dagger",
+      "subject": "Steel Dagger",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/steel/steeldagger.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "3cea27be15d438da19550f2e0e43b5fad4c0c54e3c06627ede3e54755fa366d9",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steeldagger.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steeldagger_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steeldagger_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        247,
+        62,
+        714,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/steel/steeldagger.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 348,
+      "sha256": "94373cecee9babeb48f2be8a9b860db6044a9707b14f1ebf5634083f4cd63c99",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/gloves/ebony_gauntlets.png",
+      "usage": "equipment_shape",
+      "category": "gloves",
+      "subject": "Ebony Gauntlets",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/ebony/m/gauntlets_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.8,
+        -1,
+        0.3
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "isolate_positive_x": true,
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "f22a22a8993c95f6233498eb6dc763619abc675675a226ca8155750a29a9c145",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/ebonyarmor/m/ebonyarmorglovesm.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/ebonyarmor/m/ebonyarmorglovesm_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/ebonyarmor/m/ebonyarmorglovesm_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/chitin_e_ebony.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        325,
+        62,
+        636,
+        894
+      ],
+      "resolved_color_maps": [
+        "textures/armor/ebonyarmor/m/ebonyarmorglovesm.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1378,
+      "sha256": "68f7f9ecac49d8a344dc29104cb69b0ad56deeb743a4234791d4c643d4d4a851"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/gloves/hide_bracers.png",
+      "usage": "equipment_shape",
+      "category": "gloves",
+      "subject": "Hide Bracers",
+      "material": "leather",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/hide/m/gauntletslight_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.8,
+        -1,
+        0.3
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "isolate_positive_x": true,
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "eb815caf58d2acd4cbe2f86b4249f29f053f11c43113b6649f26a4c15c08f97c",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malehands_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malehands_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malehands_1_s.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malehands_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/hide/m/gauntletslight.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/hide/m/gauntletslight_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        194,
+        62,
+        765,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/armor/hide/m/gauntletslight.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 260,
+      "sha256": "c34aa4b1c91088b075424cd487f796ba28dd8a4efeaa2e249cf68b4695eb7615"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/gloves/steel_plate_gauntlets.png",
+      "usage": "equipment_shape",
+      "category": "gloves",
+      "subject": "Steel Plate Gauntlets",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/nordplate/nordgauntletsm_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.8,
+        -1,
+        0.3
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "c9d2e714837b8250b1fffb3e4f1e3edc7f3b4462c1c86e14cf61c34e23ccae3d",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplateglovesf.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplateglovesf_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplateglovesf_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/quickskydark_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        336,
+        62,
+        624,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/armor/nordplate/nordplateglovesf.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 588,
+      "sha256": "9787be470cbc51fc33242f7ea24ad3dd4d2b797042c3d0461daf2ff2dde3b474",
+      "isolate_positive_x": true,
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/gloves/thieves_guild_gloves.png",
+      "usage": "equipment_shape",
+      "category": "gloves",
+      "subject": "Thieves Guild Gloves",
+      "material": "leather",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/thievesguild/f/bracers_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.8,
+        -1,
+        0.3
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "52ed9fef9ccdde66a415753302a0f296e8d6436f420648d86e82018d1ba0f9cf",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/female/femalehands_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/female/femalehands_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/female/femalehands_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/thievesguild/m/thievesguildarmorglovesm.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/thievesguild/m/thievesguildarmorglovesm_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        321,
+        62,
+        639,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/armor/thievesguild/m/thievesguildarmorglovesm.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 546,
+      "sha256": "f736fd145dda2dfed58edc53e4a0fc71211138b1cd9f3677910308767dedf864",
+      "isolate_positive_x": true,
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/greatsword/ancient_nord_greatsword.png",
+      "usage": "equipment_shape",
+      "category": "greatsword",
+      "subject": "Ancient Nord Greatsword",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/draugr/draugrgreatsword.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "865b8df198e27d6a7de624f7388f6708293a4a08d1b0c9e22a49234fb337d948",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_ebony_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/draugr/draugrgreatssword.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/draugr/draugrgreatssword_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/draugr/draugrgreatssword_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        253,
+        63,
+        706,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/draugr/draugrgreatssword.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1218,
+      "sha256": "739c545f325ad63b9ae6a3ae7f67e7b809b9055eed4317047e49c55a2cd79deb"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/greatsword/ebony_greatsword.png",
+      "usage": "equipment_shape",
+      "category": "greatsword",
+      "subject": "Ebony Greatsword",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/ebony/ebonygreatsword.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "151af5379f67fda4811bbe7c00ca57485e6cdb435b8e26fef9021fe2686b253b",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/chitin_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/ebony/ebonygreatsword.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/ebony/ebonygreatsword_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/ebony/ebonygreatsword_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        216,
+        63,
+        746,
+        896
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/ebony/ebonygreatsword.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 816,
+      "sha256": "4451f1b8422569d046161d512b7e9413e4b4be292c78ffe0fc87ac2a06376708"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/greatsword/stalhrim_greatsword.png",
+      "usage": "equipment_shape",
+      "category": "greatsword",
+      "subject": "Stalhrim Greatsword",
+      "material": "ice",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/dlc02/weapons/stahlrim/stahlrimgreatsword.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "ce1340573406dbd4d517ea14985dd3a441fa7ed23f0f60a1aa87116f6704bdeb",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/caveicecubemap_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc02/weapons/stahlrim/stahlrimgreatsword_d.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc02/weapons/stahlrim/stahlrimgreatsword_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc02/weapons/stahlrim/stahlrimgreatsword_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        249,
+        62,
+        711,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/dlc02/weapons/stahlrim/stahlrimgreatsword_d.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1454,
+      "sha256": "d437703f8dbb241eb1865c82cd16f1608e84cc14dc5db2241bd86b15ac9322a4"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/greatsword/steel_greatsword.png",
+      "usage": "equipment_shape",
+      "category": "greatsword",
+      "subject": "Steel Greatsword",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/steel/steelgreatsword.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "799c5d476ee4f165c685f672f05cd7e5ae9da105ae3931f17c8073d091e2bffd",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelclaymore.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelclaymore_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelclaymore_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        240,
+        62,
+        719,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/steel/steelclaymore.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 892,
+      "sha256": "79b33e7e5e82711d3cddf33aaa31820009fa70d87a71626d4506dea823d26989",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/hat/chef_hat.png",
+      "usage": "equipment_shape",
+      "category": "hat",
+      "subject": "Chef Hat",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/chef/m/chefhat_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "9a3ad3a5fea684facf9ffdff31228e8da8216bf0cff867f4ad0e690204d66764",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/chef/m/chefhat.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/chef/m/chefhat_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        161,
+        898,
+        798
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/chef/m/chefhat.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 346,
+      "sha256": "d8574c4056ca5da6ca96f3c30c258a6a441ea39bc12a93f43c871d81d02f5129"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/hat/farm_clothes_hat.png",
+      "usage": "equipment_shape",
+      "category": "hat",
+      "subject": "Farm Clothes Hat",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/farmclothes01/hatm.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.68,
+        -1,
+        0.22
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "f9f689ee75715f39ec244def637ddb18f2d16513bec8383aee7f4d4d6ef525ea",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/farmclothes01/hatf_d.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/farmclothes01/hatf_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        164,
+        62,
+        796,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/farmclothes01/hatf_d.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 208,
+      "sha256": "bf31950c6bf5494ecf4c3aae2fbb48438b2d31460eee7e3e0df8133e7b5d840f",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/hat/farmer_hat.png",
+      "usage": "equipment_shape",
+      "category": "hat",
+      "subject": "Farmer Hat",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/farmclothes03/farmerhatm.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "120c613c3b2ad135795700b8b63dd1b17e83cc51cf28e9d8dc2c19b2a6520902",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/farmclothes03/torsom_d.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/farmclothes03/torsom_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        276,
+        35,
+        818,
+        871
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/farmclothes03/torsom_d.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 297,
+      "sha256": "7f6b379f58f0a122c4ac529873505dc4e21400dfa8941d567277fffd02bd80b3"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/hat/fine_hat.png",
+      "usage": "equipment_shape",
+      "category": "hat",
+      "subject": "Fine Clothes Hat",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/fineclothes02/hatm_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "57c05ba3c2719cc0fe4f72f969894d0af44d3fd85c0f45bef389b4519cad0f90",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/fineclothes03/fineclothes03hatm.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/fineclothes03/fineclothes03hatm_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        64,
+        898,
+        896
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/fineclothes03/fineclothes03hatm.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 252,
+      "sha256": "3ed36d08b371cb67a7fb3504358cd15c45b4b56ef507e371a884568566434507"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/helmet/hide_helmet.png",
+      "usage": "equipment_shape",
+      "category": "helmet",
+      "subject": "Hide Helmet",
+      "material": "leather",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/hide/m/helmetlightgnd.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "22907d57190de6c0b8ec2c94a3cd152a99f495d7e1a8f1b49c1caffd4136c0d1",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/hide/m/helmetlight.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/hide/m/helmetlight_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        105,
+        62,
+        855,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/hide/m/helmetlight.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 936,
+      "sha256": "8c4c9cbfec21197ed2ef6d659e9267c8979792abc042bb8bbd170707a39a4f97"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/helmet/imperial_helmet.png",
+      "usage": "equipment_shape",
+      "category": "helmet",
+      "subject": "Imperial Helmet (Closed)",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/imperial/helmetfullfacegnd.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "4ebe62068065d4575969021013d71bb83400fa91c26d518d4b5a8748bd2e3b7b",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/imperial/helmetfull.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/imperial/helmetfull_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        249,
+        63,
+        711,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/imperial/helmetfull.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1188,
+      "sha256": "b45cec84fa351946c220c7e3f9c372bbe4b264d8cd30924aa3a78432616ec1ee"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/helmet/iron_helmet.png",
+      "usage": "equipment_shape",
+      "category": "helmet",
+      "subject": "Iron Helmet",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/iron/male/helmetgnd.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "46c998f38b4a94535bbf38191197cdf16bf3a33e4a84a1e26a73badf7fe13114",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/iron/m/helmetplate01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/iron/m/helmetplate01_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        196,
+        898,
+        763
+      ],
+      "resolved_color_maps": [
+        "textures/armor/iron/m/helmetplate01.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1198,
+      "sha256": "3ddd12ec17dc3923494d41cb2dd2aa6a77accfdcd25f84ff00a241b56668696c"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/helmet/steel_plate_helmet.png",
+      "usage": "equipment_shape",
+      "category": "helmet",
+      "subject": "Steel Plate Helmet",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/nordplate/nordhelmm_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.68,
+        -1,
+        0.16
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "88400f07da10204c2f51240716766044c08bace26305030d4c14140b91af0762",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatehelmf.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatehelmf_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/nordplate/nordplatehelmf_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/quickskydark_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        216,
+        62,
+        744,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/nordplate/nordplatehelmf.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 774,
+      "sha256": "5ab6313996adb20acaa221b6e413ca66a92d3c01913aab83c4dc3dceb717f11a",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/hood/monk_hood.png",
+      "usage": "equipment_shape",
+      "category": "hood",
+      "subject": "Monk Hood",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/monk/monkhood_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.72,
+        -1,
+        0.24
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "be6d6f72b197249ad957a878d7656d7e84426c7340e25ec6ae02c653534a69ad",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/monk/hood.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/monk/hood_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        291,
+        62,
+        669,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/monk/hood.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1134,
+      "sha256": "762369f882d746abc5810c7c969b5827fde44b1b2681d3c29ce00fc8fec4212d",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/hood/necromancer_hood.png",
+      "usage": "equipment_shape",
+      "category": "hood",
+      "subject": "Necromancer Hood",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/necromancer/necromancerhood_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "079d915d620ddaee55b538e234c9dd22a11058d6d033f4de7f52875cda8a8743",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/necromancer/hood.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/necromancer/hood_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        308,
+        62,
+        653,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/necromancer/hood.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1134,
+      "sha256": "dd5f68c9e73f61596e30baf3b766ed183b11f10fcc08eca4f6400fedb79be270"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/hood/psiijic_hood.png",
+      "usage": "equipment_shape",
+      "category": "hood",
+      "subject": "Psijic Hood",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/psiijic/psiijichoodm_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "d786da8467924ad0b971c3d66964e66d1d66e5cd3c0a5b51f354d288360e3275",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/psiijic/psiijicrobes.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/psiijic/psiijicrobes_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/psiijic/psiijicrobes_rim.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        136,
+        62,
+        824,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/psiijic/psiijicrobes.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 287,
+      "sha256": "8c8a64b9ffe098cd2d700269449e4543f36a98c12d799da5f9ffd3ef75394cc3"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/hood/thalmor_hood.png",
+      "usage": "equipment_shape",
+      "category": "hood",
+      "subject": "Thalmor Hood",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/thalmor/thalmorhoodm_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "dc59646c4425f7046129bcc5af75de1ef110f902603a60e67a057c52b03e65a4",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/thalmor/thalmorrobes.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/thalmor/thalmorrobes_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        136,
+        62,
+        824,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/thalmor/thalmorrobes.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 365,
+      "sha256": "85deffaabb33b2d091cfd1437553a6e1ba908666cd4ee5afec47ad46db3a1174"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/mace/dwarven_mace.png",
+      "usage": "equipment_shape",
+      "category": "mace",
+      "subject": "Dwarven Mace",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/dwarven/dwarvenmace.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "9ab90288cc26e186779305a06b4480b94dd49efc8d7af4ade8237f7967b45d7c",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/bronze_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenmace.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenmace_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenmace_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        201,
+        62,
+        759,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/dwarven/dwarvenmace.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1131,
+      "sha256": "b5e3dd1980f653396ea2aeffde81a7945bc4825c341df590d7f612d08c50ce46"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/mace/iron_mace.png",
+      "usage": "equipment_shape",
+      "category": "mace",
+      "subject": "Iron Mace",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/iron/ironmace.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "b4b521886216aecc476cd41949ad1466c77f25881f7303964088c082af12182a",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironmace.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironmace_em.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironmace_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironscabbards_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        223,
+        62,
+        737,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/iron/ironmace.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 719,
+      "sha256": "11fa09c0ea8b38450d5f8627e1045ce4d779fe9f208985cdfa7dba069b2e2cc6"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/mace/orcish_mace.png",
+      "usage": "equipment_shape",
+      "category": "mace",
+      "subject": "Orcish Mace",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/orcish/orcishmace.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "e9a201f9e4def40df4fc89b692e007391c2484b69de7d6b4d792ba5785061dbb",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishmace.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishmace_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishmace_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishscabbards_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishscabbards_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        218,
+        62,
+        743,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/orcish/orcishmace.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1088,
+      "sha256": "4e51aa7ef6cb497bb02818b53ae0bedc8ac27b576cdd58de361f9a9ac4b66515"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/mace/steel_mace.png",
+      "usage": "equipment_shape",
+      "category": "mace",
+      "subject": "Steel Mace",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/steel/steelmace.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "d219cccf396d2e6c21cc2f8ca467971648cfa7fbd89ef1f228d16032472b6145",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelmace.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelmace_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelmace_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        239,
+        62,
+        720,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/steel/steelmace.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 824,
+      "sha256": "0ef4c1e2bd65a2db7681e34520fe28732e1453a5e8479d948ee42e0e369637f5",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/pants/farm_trousers_context.png",
+      "usage": "equipment_shape",
+      "category": "pants",
+      "subject": "Farm Clothes trousers detail",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/farmclothes03/farmerrobe_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "focus_z_range": [
+        0,
+        0.56
+      ],
+      "reference_scope": "Lower-body detail of the native outfit; intentional waist crop.",
+      "nif_sha256": "156eafa7b16e6bc8674137ffcac0afa7044bda76b9fe9c830cb5b83c825a9320",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_s.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/farmclothes03/pants03.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/farmclothes03/pants03_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/farmclothes03/torsom_d.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/farmclothes03/torsom_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        242,
+        0,
+        718,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/farmclothes03/pants03.dds",
+        "textures/clothes/farmclothes03/torsom_d.dds"
+      ],
+      "mesh_parts": 2,
+      "faces": 1748,
+      "sha256": "1677843680b68dc35f8e9dda71e9f007cfa23242cf5b1c2806a81461e3581eb8",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/pants/prisoner_trousers_context.png",
+      "usage": "equipment_shape",
+      "category": "pants",
+      "subject": "Prisoner Clothes trousers detail",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/prisoner/prisonerclothes_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "focus_z_range": [
+        0,
+        0.56
+      ],
+      "reference_scope": "Lower-body detail of the native outfit; intentional waist crop.",
+      "nif_sha256": "2bd034c9f31308c20c5d2150a5c5e5bc9afd4e8fc3c57ed1aea81dc20719e9e4",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_s.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/prisoner/m/clothes.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/prisoner/m/clothes_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        260,
+        0,
+        700,
+        888
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/prisoner/m/clothes.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 3915,
+      "sha256": "f5e6529101d5d8ed21ec7d14f69a124f8691ff73546960456100e1fc1aa10cdd",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/pants/ragged_trousers_context.png",
+      "usage": "equipment_shape",
+      "category": "pants",
+      "subject": "Ragged Trousers outfit detail",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/prisoner/prisonerrags_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "focus_z_range": [
+        0,
+        0.56
+      ],
+      "reference_scope": "Lower-body detail of the native outfit; intentional waist crop.",
+      "nif_sha256": "fc2e5f0d5dd61503524f7c21e930df8b2348f0b69f13770aae852eebcc1853ef",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_s.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/prisoner/m/clothes.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/prisoner/m/clothes_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        177,
+        0,
+        780,
+        883
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/prisoner/m/clothes.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 2132,
+      "sha256": "ccecfcac51605dea3c96deb5c1ebc355af8b148bb57d7b96153c1cb5b149d81a",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/ring/gold_ring.png",
+      "usage": "equipment_shape",
+      "category": "ring",
+      "subject": "Gold Ring",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/amuletsandrings/goldringgo.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "92816a6815d5c06e11e355e15f0ccdae222712137c04142567f6a3c90b77c730",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/genericrings.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/genericrings_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        70,
+        897,
+        890
+      ],
+      "resolved_color_maps": [
+        "textures/armor/amuletsandrings/genericrings.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 140,
+      "sha256": "6d13d70d04d6fab9da26e0967392dc1176079b3b053ab53f5f1c2024384c67a0"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/ring/ring.png",
+      "usage": "equipment_shape",
+      "category": "ring",
+      "subject": "Ring",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/amuletsandrings/ringgnd.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.6,
+        -1,
+        0.8
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "98fece37e00e8686081b09326425fe0f8acbedf8e15cfb965dcce4735ef515c1",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ring.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ring_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        119,
+        898,
+        840
+      ],
+      "resolved_color_maps": [
+        "textures/armor/amuletsandrings/ring.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 288,
+      "sha256": "faa0911908fbf16b20e85f9d2f2c225e44cca690b74fbb480b46f08f311907c5"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/ring/ring_of_hircine.png",
+      "usage": "equipment_shape",
+      "category": "ring",
+      "subject": "Ring of Hircine",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/amuletsandrings/ringofhircinego.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "5f6ccd64d0396af8143b57fe5a843021c8ccca2d7f9e0897e0425471a30085b9",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ringofhircine_d.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ringofhircine_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ringofhircine_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinybright_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        137,
+        898,
+        823
+      ],
+      "resolved_color_maps": [
+        "textures/armor/amuletsandrings/ringofhircine_d.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 184,
+      "sha256": "0249c482a1e495778e7f54c3aaf736ae1028a9141ede5378b2cdd28d7d3e0bec"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/ring/ring_of_namira.png",
+      "usage": "equipment_shape",
+      "category": "ring",
+      "subject": "Ring of Namira",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/amuletsandrings/ringofnamirago.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.26,
+        -0.64,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "8a4abd0c12f6caf49b4505d0cc5a9aa4b738d1fe72bfdf1d8a7d59d071a627da",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ringofnamira_d.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ringofnamira_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/amuletsandrings/ringofnamira_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinybright_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        66,
+        898,
+        893
+      ],
+      "resolved_color_maps": [
+        "textures/armor/amuletsandrings/ringofnamira_d.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 290,
+      "sha256": "0a9e7b993b5793189fc0f84c16ceec19a9300dc15213750c3021b0dd40211602"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/robe/journeyman_mage_robes.png",
+      "usage": "equipment_shape",
+      "category": "robe",
+      "subject": "Journeyman Mage Robes",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/magejourneyman/magejourneymanrobes_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "b665927d6bd1e3f8f06c4762c68e29c7f631dcaf32b4fc3221116e550f8dca73",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_s.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/magejourneyman/m/robe.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/clothes/magejourneyman/m/robe_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        269,
+        62,
+        691,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/magejourneyman/m/robe.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 3558,
+      "sha256": "2dd5a36dbe5a05e5e1627bd1ef89107e1cc8b780942cef275e977d27f6c52033"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/robe/monk_robes.png",
+      "usage": "equipment_shape",
+      "category": "robe",
+      "subject": "Monk Robes",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/monk/monkrobes_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.55,
+        -1,
+        0.12
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "e22dd3b9fb2274e37915618812bf8a9813a19f2d8cb178f7821763cf97bfdea2",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/monk/robes.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/monk/robes_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        255,
+        62,
+        705,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/monk/robes.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1434,
+      "sha256": "79c54153224dee121b06e9ce6498edb5fe085f10c7fb1c58241365d7217683a2",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/robe/necromancer_robes.png",
+      "usage": "equipment_shape",
+      "category": "robe",
+      "subject": "Necromancer Robes",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/necromancer/necromancerrobes_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "363f6bbced47bd3f3297aa7f37c3987e0d8a3878855a1bf7a293bed2bc7744bb",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/necromancer/robes.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/necromancer/robes_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        261,
+        62,
+        699,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/necromancer/robes.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1434,
+      "sha256": "3df05aee9ea83db4bf91434272a21c9e23aaac6a691203c9fa477778355f27b0"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/robe/psiijic_robes.png",
+      "usage": "equipment_shape",
+      "category": "robe",
+      "subject": "Psijic Robes",
+      "material": "cloth",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/clothes/psiijic/psiijicrobesm_0.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.62,
+        -1,
+        0.19
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "15a41607b7b69406fe3b6b9b05a8bb690208602f4b04d92ea8f3379df232dd76",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/psiijic/psiijicrobes.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/psiijic/psiijicrobes_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/clothes/psiijic/psiijicrobes_rim.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        252,
+        62,
+        708,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/clothes/psiijic/psiijicrobes.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 2333,
+      "sha256": "f2e5d3395c6f1c11ff355b821ab41b4998b2b8e7ff198fd931363a5de6e68280"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/shield/hide_shield.png",
+      "usage": "equipment_shape",
+      "category": "shield",
+      "subject": "Hide Shield",
+      "material": "leather",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/hide/hideshield.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.17,
+        -0.22,
+        -1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "ceab4250eecc23aef72e32df326ca90e1e57b25c1a52b03f0fe2a89436866c5b",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/hide/hideshield.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/hide/hideshield_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        75,
+        898,
+        885
+      ],
+      "resolved_color_maps": [
+        "textures/armor/hide/hideshield.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1178,
+      "sha256": "435ffb75a3925352b9758e4eec34880291412abe13259fa770769fe1a0859890"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/shield/imperial_shield.png",
+      "usage": "equipment_shape",
+      "category": "shield",
+      "subject": "Imperial Shield",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/imperial/imperialshield.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.17,
+        -0.22,
+        -1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "9d86c77f9a01e6c0dd2793175878f608b7ffae29d4d7c96e84150c8222187892",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/imperial/imperialshield.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/imperial/imperialshield_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        77,
+        62,
+        883,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/imperial/imperialshield.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1392,
+      "sha256": "ccf368e6271251bb06849611ed0cf46f0c7c1acd8d0629dba1c2576a9e94f3de"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/shield/orcish_shield.png",
+      "usage": "equipment_shape",
+      "category": "shield",
+      "subject": "Orcish Shield",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/orcish/orcishshield.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.17,
+        -0.22,
+        -1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "5dbfec3c2d55325ef96375cbe290f18545a560fde22497276c9bc2dcbce993ba",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/orcish/orcshield.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/orcish/orcshield_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/orcish/orcshield_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_obsidian_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        89,
+        62,
+        871,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/armor/orcish/orcshield.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 894,
+      "sha256": "6058c32706aa951a0c3a5686bea67de072118877822d58a599de71b7dfb9db68"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/shield/steel_shield.png",
+      "usage": "equipment_shape",
+      "category": "shield",
+      "subject": "Steel Shield",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/steel/shield.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.17,
+        -0.22,
+        -1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "14fe6dbcc948a650c48b3760d193fdc543e0cc57252160a7dbb0eac886dbe65a",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/steelshield.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/steelshield_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        78,
+        898,
+        881
+      ],
+      "resolved_color_maps": [
+        "textures/armor/steel/steelshield.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1124,
+      "sha256": "7cafa96596db6a1373680a3e9d5d1298cf13a94ea7bc1de4fa5b4c099e253f6a"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/shoulders/blades_pauldron_context.png",
+      "usage": "equipment_shape",
+      "category": "shoulders",
+      "subject": "Blades Armor shoulder detail",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/blades/bladesarmor_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.85,
+        -1,
+        0.27
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "focus_z_range": [
+        0.73,
+        1
+      ],
+      "reference_scope": "Shoulder construction on native full cuirass; intentional torso crop.",
+      "nif_sha256": "4de7235dce03c64cd265465d72dd5ae92725c2e8a382571de0be018b2c39fa62",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/blades/bladesarmor.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/blades/bladesarmor_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/blades/bladesarmor_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinybright_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        0,
+        145,
+        899,
+        960
+      ],
+      "resolved_color_maps": [
+        "textures/armor/blades/bladesarmor.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 6301,
+      "sha256": "86e5eecf95281badcd147b9eba0f4c699215b99b24448db5a0ea483ff6ed27b6",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/shoulders/ebony_pauldron_context.png",
+      "usage": "equipment_shape",
+      "category": "shoulders",
+      "subject": "Ebony Armor shoulder detail",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/ebony/m/cuirass_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.85,
+        -1,
+        0.27
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "focus_z_range": [
+        0.73,
+        1
+      ],
+      "reference_scope": "Shoulder construction on native full cuirass; intentional torso crop.",
+      "nif_sha256": "3a186ffdee44904117214b1f6642c916c4625d72b30e9c474d2bd3d2bfc5db8b",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/ebonyarmor/m/ebonyarmorbodym.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/ebonyarmor/m/ebonyarmorbodym_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/ebonyarmor/m/ebonyarmorbodym_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/chitin_e_ebony.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        0,
+        194,
+        897,
+        960
+      ],
+      "resolved_color_maps": [
+        "textures/armor/ebonyarmor/m/ebonyarmorbodym.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 5307,
+      "sha256": "2c03370e6ef960db9bf10ae17e231c91d0e45cdb913813cf9a95a885d6c0b359",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/shoulders/imperial_light_pauldron_context.png",
+      "usage": "equipment_shape",
+      "category": "shoulders",
+      "subject": "Imperial Light Armor leather shoulder detail",
+      "material": "leather",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/imperial/m/cuirasslight_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.9,
+        -1,
+        0.27
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "focus_z_range": [
+        0.73,
+        1
+      ],
+      "reference_scope": "Shoulder construction on native full cuirass; intentional torso crop.",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ],
+      "nif_sha256": "36e05735c0e3117b041ddc4c5465d2ce7f2c578b41a3ce81f9307da654c585e8",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_s.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/imperial/m/cuirasstrooper.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/imperial/m/cuirasstrooper_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        63,
+        238,
+        897,
+        960
+      ],
+      "resolved_color_maps": [
+        "textures/armor/imperial/m/cuirasstrooper.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1914,
+      "sha256": "10a6ca44a080ba7cb65401219cf82e0b896a6b6787d6160492c0dbb23da4988f"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/shoulders/orcish_pauldron_context.png",
+      "usage": "equipment_shape",
+      "category": "shoulders",
+      "subject": "Orcish Armor shoulder detail",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/orcish/cuirassm_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.85,
+        -1,
+        0.27
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "focus_z_range": [
+        0.73,
+        1
+      ],
+      "reference_scope": "Shoulder construction on native full cuirass; intentional torso crop.",
+      "nif_sha256": "10dc3d23cf302b89a853111d51054934654926cd5e84b4c1428f5e3d7173afb6",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/orcish/orc_armor_male_body_d.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/orcish/orc_armor_male_body_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        175,
+        898,
+        960
+      ],
+      "resolved_color_maps": [
+        "textures/armor/orcish/orc_armor_male_body_d.dds"
+      ],
+      "mesh_parts": 2,
+      "faces": 4312,
+      "sha256": "3df1b6b40ec320c646b8c30b6a59957f6e6e1ea9ddbda4444da052c1e0f15b4d",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/shoulders/steel_pauldron_context.png",
+      "usage": "equipment_shape",
+      "category": "shoulders",
+      "subject": "Steel Armor shoulder detail",
+      "material": "metal",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/armor/steel/cuirass_1.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.85,
+        -1,
+        0.27
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "focus_z_range": [
+        0.73,
+        1
+      ],
+      "reference_scope": "Shoulder construction on native full cuirass; intentional torso crop.",
+      "nif_sha256": "ec9bbb42536633230f5bb3060e551a1cb6405d8f79b81c094a4243940221b2c7",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_msn.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_s.dds"
+        },
+        {
+          "archive": "Skyrim - Textures0.bsa",
+          "member": "textures/actors/character/male/malebody_1_sk.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/m/steelarmor.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/m/steelarmor_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/armor/steel/m/steelarmor_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinybright_e.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        62,
+        161,
+        897,
+        960
+      ],
+      "resolved_color_maps": [
+        "textures/armor/steel/m/steelarmor.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 6885,
+      "sha256": "fafb81970dba272e0389366b05bc281d3492c26aa11226e95fe3479a543b4ebb",
+      "omit_texture_paths": [
+        "textures/actors/character/"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/staff/dragon_priest_staff.png",
+      "usage": "equipment_shape",
+      "category": "staff",
+      "subject": "Dragon Priest Staff",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/dragonpriest/dragonprieststaff.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "7d5d1588269bef47491b64e6190c439ab3fabd21a3241dcc34ff09fcf278994a",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dragon priest/dragonprieststaff.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dragon priest/dragonprieststaff_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        235,
+        62,
+        725,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/dragon priest/dragonprieststaff.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 676,
+      "sha256": "55958be41ddd2de02079103f99bd30e7250d4a9391309bbf1b2a49ac65b9c9cf"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/staff/dwarven_staff.png",
+      "usage": "equipment_shape",
+      "category": "staff",
+      "subject": "Dwarven Staff",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/dwarven/dwarvenstaff.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "0782768be4f6916d95593a9dd43f63df3e47f8bf998cf3d93bde96ee6e53196e",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/bronze_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenstaff.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenstaff_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/dwarven/dwarvenstaff_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        239,
+        62,
+        721,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/dwarven/dwarvenstaff.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 557,
+      "sha256": "2d57da6be2f85eacf73de666b573d6b9288b07dab4dc7c6e9931a6641173cd9a"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/staff/forsworn_staff.png",
+      "usage": "equipment_shape",
+      "category": "staff",
+      "subject": "Forsworn Staff",
+      "material": "wood",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/forsworn/forswornstaff.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "d53042fb9349d7a52e1292e64963baf227d56f0d62c79276ca0ee19975bfff42",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/forsworn/forswornstaff.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/forsworn/forswornstaff_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        240,
+        63,
+        719,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/forsworn/forswornstaff.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 980,
+      "sha256": "1c2d0df1deadcbaafb594517f0ccad7db2f90437dce23959a7444353554887ba",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/staff/staff_of_magnus.png",
+      "usage": "equipment_shape",
+      "category": "staff",
+      "subject": "Staff of Magnus",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/staffofmagnus/staffofmagnus.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "a28aaba172943e39173acc635f5ee3429e1c49a57ccec1007261eb8a42901d36",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/bronze_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/staffofmagnus/staffofmagnus.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/staffofmagnus/staffofmagnus_g.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/staffofmagnus/staffofmagnus_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/staffofmagnus/staffofmagnus_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        237,
+        62,
+        723,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/staffofmagnus/staffofmagnus.dds"
+      ],
+      "mesh_parts": 2,
+      "faces": 1853,
+      "sha256": "e922020fdf93bf9d02d75668a8ef9cd2f35606df14477b44e52d602ac63817e4"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/sword/blades_sword.png",
+      "usage": "equipment_shape",
+      "category": "sword",
+      "subject": "Blades Sword",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/akaviri/bladessword.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "1741c22411ef5f29bd9c257492a142bcc54c01ab94d3a19d717c57746e837461",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/akaviri/bladessword.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/akaviri/bladessword_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/akaviri/bladessword_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        216,
+        62,
+        743,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/akaviri/bladessword.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1457,
+      "sha256": "98ed399405f4bf26e1f61c7c4d65ebb186fee8b653eff6d3a2a8df5f8f105d36"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/sword/glass_sword.png",
+      "usage": "equipment_shape",
+      "category": "sword",
+      "subject": "Glass Sword",
+      "material": "glass",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/glass/glasssword.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "a23d98e52dca69313438edd39707e4949936adbf77bdce207cec4783dc37a3a1",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/opal_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_gold_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinybright_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/glass/glasssword.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/glass/glasssword_envmask.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/glass/glasssword_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/glass/swordholder.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/glass/swordholder_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/glass/swordholder_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        244,
+        62,
+        715,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/glass/glasssword.dds",
+        "textures/weapons/glass/swordholder.dds"
+      ],
+      "mesh_parts": 3,
+      "faces": 2172,
+      "sha256": "47777bcd93ac463eecbd538f490350db421e449454cdc3c7bdd7948a02e2ee28"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/sword/iron_sword.png",
+      "usage": "equipment_shape",
+      "category": "sword",
+      "subject": "Iron Sword",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/iron/longsword.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "876d2351ab5583180552f8b986b5193abd82385f12feaa603db330928ee0faf6",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironlongsword.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironlongsword_em.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironlongsword_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/iron/ironscabbards_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        240,
+        62,
+        720,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/iron/ironlongsword.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 425,
+      "sha256": "abe76e656b63c920e94fc9ab2bdbf957421ac00b10ff6c2ca2cbcc9957af56a7"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/sword/steel_sword.png",
+      "usage": "equipment_shape",
+      "category": "sword",
+      "subject": "Steel Sword",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/steel/steelsword.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "b98e378fb9dc412e73e60731fa6243c1a14e4fab9aad1f88dc61e02b93ceaf34",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelscabbards_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelsword.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelsword_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelsword_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        238,
+        62,
+        722,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/steel/steelsword.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 366,
+      "sha256": "9ffbd25c5816afee46d22874edc6985a645b0c6eb4be7becb288d519238667cb",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ]
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/warhammer/dragonbone_warhammer.png",
+      "usage": "equipment_shape",
+      "category": "warhammer",
+      "subject": "Dragonbone Warhammer",
+      "material": "bone",
+      "archive": "Skyrim - Meshes0.bsa",
+      "member": "meshes/dlc01/weapons/dragonbone/warhammer.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "ec8f28a418ea93e15ce3651876da9c3aa2e7b996304e20b846a1b92181448b7e",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/chitin_e_ebony.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/dlc01/cubemaps/dg_cubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/dragonbone/warhammer.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/dragonbone/warhammer_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures4.bsa",
+          "member": "textures/dlc01/weapons/dragonbone/warhammer_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        238,
+        62,
+        722,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/dlc01/weapons/dragonbone/warhammer.dds"
+      ],
+      "mesh_parts": 2,
+      "faces": 1704,
+      "sha256": "7469b8eda1e8ae2f58914a985a4a08a78ded775adb709103fb7d50de4206d05e",
+      "opaque_diffuse": true
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/warhammer/glass_warhammer.png",
+      "usage": "equipment_shape",
+      "category": "warhammer",
+      "subject": "Glass Warhammer",
+      "material": "glass",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/glass/glasswarhammer.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "621258f92ba9a2de92baf8f93d1cb4e09363b3b2afd97da6711d7796021a036f",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/opal_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/ore_gold_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/glass/glasshammer.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/glass/glasshammer_envmask.dds"
+        },
+        {
+          "archive": "Skyrim - Textures7.bsa",
+          "member": "textures/weapons/glass/glasshammer_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        197,
+        63,
+        749,
+        894
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/glass/glasshammer.dds"
+      ],
+      "mesh_parts": 2,
+      "faces": 1020,
+      "sha256": "4a77e2b67535c2b0c5aad6e812f8297c4589aacca1ba9cab676ffc1d953e9757"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/warhammer/orcish_warhammer.png",
+      "usage": "equipment_shape",
+      "category": "warhammer",
+      "subject": "Orcish Warhammer",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/orcish/orcishwarhammer.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ],
+      "nif_sha256": "815eed843333ebcc3b8d0bbb6356ef3dab05091d54c359632f8ecf7a919f90a9",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodedge01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishwarhammer.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishwarhammer_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/orcish/orcishwarhammer_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        199,
+        62,
+        760,
+        897
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/orcish/orcishwarhammer.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 1047,
+      "sha256": "046d42e46cb7098bec51f9ce22ba935d76b9910960a82e9011aa588d860dfe1a"
+    },
+    {
+      "output": "texture_style_references/skyrim/png/equipment_mesh_views/warhammer/steel_warhammer.png",
+      "usage": "equipment_shape",
+      "category": "warhammer",
+      "subject": "Steel Warhammer",
+      "material": "metal",
+      "archive": "Skyrim - Meshes1.bsa",
+      "member": "meshes/weapons/steel/steelwarhammer.nif",
+      "camera": "orthographic oblique",
+      "direction": [
+        0.13,
+        -0.25,
+        1
+      ],
+      "width": 960,
+      "height": 960,
+      "texture_mode": "Blender Workbench with native NIF diffuse",
+      "nif_sha256": "c7a963200b2c2c951dc9c6a4a9c701e88b98dd69fd410ef8cfdacaa076078b57",
+      "texture_sources": [
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01_n.dds"
+        },
+        {
+          "archive": "Skyrim - Textures2.bsa",
+          "member": "textures/blood/bloodhitdecals01add.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/eyecubemap.dds"
+        },
+        {
+          "archive": "Skyrim - Textures3.bsa",
+          "member": "textures/cubemaps/shinydull_e.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelwarhammer.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelwarhammer_m.dds"
+        },
+        {
+          "archive": "Skyrim - Textures8.bsa",
+          "member": "textures/weapons/steel/steelwarhammer_n.dds"
+        }
+      ],
+      "foreground_bounds_px": [
+        187,
+        62,
+        773,
+        898
+      ],
+      "resolved_color_maps": [
+        "textures/weapons/steel/steelwarhammer.dds"
+      ],
+      "mesh_parts": 1,
+      "faces": 560,
+      "sha256": "7b26d9d80a6bbbb6ffb6be9e60cf2e737bd40cacc442b0e63ec11099f10f0611",
+      "omit_texture_paths": [
+        "sheath",
+        "scabbard"
+      ]
+    }
+  ]
+}

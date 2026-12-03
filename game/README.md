@@ -8,7 +8,7 @@ godot_rpg_game is a first-person dark fantasy action RPG. Manage your equipment 
 2. Import [project.godot](project.godot) in the Godot project manager. Let the first asset import finish.
 3. Press **F6** with [scenes/game/main.tscn](scenes/game/main.tscn) open, or **F5** to run the project's main scene. Use Forward+ for the intended rendering.
 
-Godot imports the checked-in model exports. Find the editable Blender files, source meshes, reference views and artist handoffs in the sibling [source_assets directory](../source_assets/). Running the game requires Godot and the bundled addon binaries. [Model catalogue](../docs/art/model-catalogue.md) · [GLB publishing workflow](../docs/art/world-and-assets.md#publish-creature-and-equipment-glbs)
+Godot imports the checked-in model exports and the [Cinderhold architecture Blender file](scenes/locations/hub/architecture/refuge_architecture.blend). Install Blender for the first editor import and subsequent architecture updates. Find the other editable Blender files, source meshes, reference views and artist handoffs in the sibling [source_assets directory](../source_assets/). Running the imported game requires Godot and the bundled addon binaries. [Windows setup](../docs/project/portable-setup.md) · [Model catalogue](../docs/art/model-catalogue.md)
 
 ## Start playing
 

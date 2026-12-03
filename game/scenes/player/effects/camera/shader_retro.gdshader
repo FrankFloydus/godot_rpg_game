@@ -8,6 +8,7 @@ uniform float pixel_size : hint_range(1.0, 1920.0, 1.0) = 768.0;
 uniform bool posterization = true;
 uniform int color_depth : hint_range(1, 12) = 5;
 uniform bool preserve_posterization_detail = true;
+uniform bool soften_posterization_transitions = false;
 
 group_uniforms ColorMerge;
 uniform bool merge_similar_colors = false;
@@ -132,7 +133,9 @@ vec4 sample_scene(vec2 uv, vec2 footprint, float cell_span) {
 }
 
 vec4 local_color_adjustments(vec3 source, vec2 cell, vec2 grid, vec2 footprint,
-        float cell_span, float band_width, bool keep_detail, bool merge_colors) {
+        float cell_span, float band_width, bool keep_detail, bool merge_colors,
+        bool measure_variation, out float local_variation) {
+    local_variation = 0.0;
     float center_luma = dot(source, LUMINANCE_WEIGHTS);
     if (center_luma <= 0.00001 || max(source.r, max(source.g, source.b)) >= 1.0) {
         return vec4(0.0);
@@ -155,13 +158,19 @@ vec4 local_color_adjustments(vec3 source, vec2 cell, vec2 grid, vec2 footprint,
 
     // Merge at a broader scale that stays visible with pixelization on or off.
     float merge_radius = max(4.0, round(grid.y * 0.024));
-    int tap_count = merge_colors ? 12 : 8;
+    int tap_count = merge_colors ? 12 : (keep_detail ? 8 : 4);
     for (int i = 0; i < tap_count; i++) {
         float radius = i < 4 ? 1.0 : (i < 8 ? 2.0 : merge_radius);
         float proximity = i < 4 ? 1.0 : 0.55;
         vec2 tap = clamp(uv + NEIGHBOR_DIRECTIONS[i % 4] * texel * radius, first, last);
         vec3 neighbor = sample_scene(tap, footprint, cell_span).rgb;
         float neighbor_luma = dot(neighbor, LUMINANCE_WEIGHTS);
+        if (measure_variation && i < 4) {
+            // Protect local changes in hue as well as brightness.
+            vec3 delta = abs(neighbor - source);
+            float channel_delta = max(max(delta.r, delta.g), delta.b);
+            local_variation = max(local_variation, channel_delta * display_scale);
+        }
         if (keep_detail && i < 8) {
             float delta = linear_to_display(neighbor_luma) - display_luma;
             float weight = proximity * (1.0 - smoothstep(edge_range * 0.4, edge_range, abs(delta)));
@@ -202,7 +211,8 @@ vec3 apply_color_merge(vec3 color, vec3 chroma_delta) {
     return merged * (luma / max(dot(merged, LUMINANCE_WEIGHTS), 0.00001));
 }
 
-vec3 quantize_luminance(vec3 color, vec2 cell, float intervals, float detail, bool use_dither) {
+vec3 quantize_luminance(vec3 color, vec2 cell, float intervals, float detail,
+        bool use_dither, float transition_half_width) {
     float original = dot(color, LUMINANCE_WEIGHTS);
     float peak = max(color.r, max(color.g, color.b));
     if (original <= 0.00001 || peak >= 1.0) {
@@ -220,7 +230,17 @@ vec3 quantize_luminance(vec3 color, vec2 cell, float intervals, float detail, bo
         }
     }
     float band = display_luma * intervals;
-    float stepped = clamp((floor(band) + step(threshold, fract(band))) / intervals + detail, 0.0, 1.0);
+    float position = fract(band);
+    float next_level = step(threshold, position);
+    if (transition_half_width > 0.0) {
+        // High dither strengths can move the threshold close to a band endpoint.
+        // Reach both original levels before the fractional band position wraps.
+        float half_width = min(transition_half_width, min(threshold, 1.0 - threshold));
+        if (half_width > 0.0) {
+            next_level = smoothstep(threshold - half_width, threshold + half_width, position);
+        }
+    }
+    float stepped = clamp((floor(band) + next_level) / intervals + detail, 0.0, 1.0);
     // Retain the darkest lighting detail and roll into the original emissive highlights.
     float weight = smoothstep(0.0, 0.035, display_luma) * (1.0 - smoothstep(0.82, 1.0, peak));
     float luma = mix(original, display_to_linear(stepped), weight);
@@ -324,13 +344,15 @@ void fragment() {
     bool band_luminance = posterization && !use_custom_palette;
     bool use_dither = dithering && dither_strength > 0.0;
     bool keep_detail = band_luminance && preserve_posterization_detail;
+    bool soften_transitions = band_luminance && soften_posterization_transitions;
     bool merge_colors = merge_similar_colors && color_merge_strength > 0.0;
     // Seven bits gives standalone dithering a fine, roughly two-code step on an 8-bit display.
     float intervals = band_luminance ? exp2(float(color_depth)) - 1.0 : 127.0;
     float detail = 0.0;
-    if (keep_detail || merge_colors) {
+    float local_variation = 0.0;
+    if (keep_detail || merge_colors || soften_transitions) {
         vec4 adjustment = local_color_adjustments(source.rgb, cell, grid, footprint, cell_span,
-            1.0 / intervals, keep_detail, merge_colors);
+            1.0 / intervals, keep_detail, merge_colors, soften_transitions, local_variation);
         detail = adjustment.a;
         if (merge_colors) {
             color.rgb = apply_color_merge(color.rgb, adjustment.rgb);
@@ -340,7 +362,12 @@ void fragment() {
         color.rgb = grade_cartoon(color.rgb);
     }
     if (band_luminance || use_dither) {
-        color.rgb = quantize_luminance(color.rgb, cell, intervals, detail, use_dither);
+        float transition_half_width = 0.0;
+        if (soften_transitions) {
+            transition_half_width = 0.25 * (1.0 - smoothstep(0.006, 0.030, local_variation));
+        }
+        color.rgb = quantize_luminance(color.rgb, cell, intervals, detail, use_dither,
+            transition_half_width);
     }
     if (posterization && use_custom_palette) {
         color.rgb = apply_custom_palette(color.rgb);
